@@ -10,6 +10,10 @@
 # Rules are longest-match (RFC 9309): `Allow: /$` (2 chars) beats `Disallow: /` (1) for the start
 # page only, and every Allow below is longer than `/`, so it wins for its own paths.
 #
+# /matches/live and /matches/lobbies are deliberately not here: their data arrives over a websocket,
+# which Google's renderer does not open, so it only ever saw "Loading..." (Rich Results Test,
+# 2026-11-26) -- and the content changes by the minute anyway.
+#
 # Impolite crawlers ignore this file; those go on the Cloudflare IP list `scraper` instead.
 
 # SEO crawler, not a search engine: ~100k requests/day on aoe2 in November 2026.
@@ -21,8 +25,6 @@ Disallow: /
 
 Allow: /$
 Allow: /statistics/leaderboard$
-Allow: /matches/live$
-Allow: /matches/lobbies$
 # Only our own ladder data. /competitive itself and /competitive/tournaments/* stay closed: their
 # tournaments, brackets and matches come from Liquipedia, so indexing them here would only be a
 # duplicate of liquipedia.net.
