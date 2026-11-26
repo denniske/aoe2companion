@@ -1,9 +1,32 @@
 # Served by both web front ends (www.aoe2companion.com, www.aoe4companion.com).
 #
-# AhrefsBot is an SEO crawler, not a search engine: ~100k requests/day on aoe2 in November 2026,
-# more than every AI crawler combined, for an index nobody here uses.
+# Closed by default, with a whitelist of pages worth finding in a search engine: the start page,
+# the overviews, and the fixed reference content under /explore. Player and match pages stay
+# closed -- there are hundreds of thousands of them, and walking them is exactly what the bulk
+# crawlers did (Exa fetched /players/<id> ~1.2M times a week). Ported from the old Next.js front
+# end's robots.txt (aoe2frontend, 2025-08-05) with today's routes.
+#
+# Rules are longest-match (RFC 9309): `Allow: /$` (2 chars) beats `Disallow: /` (1) for the start
+# page only, and every Allow below is longer than `/`, so it wins for its own paths.
+#
+# Impolite crawlers ignore this file; those go on the Cloudflare IP list `scraper` instead.
+
+# SEO crawler, not a search engine: ~100k requests/day on aoe2 in November 2026.
 User-agent: AhrefsBot
 Disallow: /
 
 User-agent: *
-Disallow:
+Disallow: /
+
+Allow: /$
+Allow: /statistics/leaderboard$
+Allow: /matches/live$
+Allow: /matches/lobbies$
+Allow: /competitive
+Allow: /explore
+
+# The allowed pages are rendered in the browser, so a search engine also needs the scripts, styles
+# and fonts to see anything on them.
+Allow: /_expo/
+Allow: /assets/
+Allow: /favicon.ico
