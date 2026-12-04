@@ -24,7 +24,7 @@ export const FitPath: React.FC<FitPathProps> = ({
     const bounds = path.getBounds();
 
     return (
-        <FitBox fit="contain" src={rect(0, 0, bounds.width, bounds.height)} dst={rect(-(width/2) + x, -(height/2) + y, width, height)}>
+        <FitBox fit="contain" src={rect(bounds.x, bounds.y, bounds.width, bounds.height)} dst={rect(-(width/2) + x, -(height/2) + y, width, height)}>
             <Path
                 path={path}
                 color={color}

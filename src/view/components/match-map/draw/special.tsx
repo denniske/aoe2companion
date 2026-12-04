@@ -45,6 +45,15 @@ export default function Special(props: Props) {
         'Watch Tower': Skia.Path.MakeFromSVGString(
             'M32 192L32 48c0-8.8 7.2-16 16-16l64 0c8.8 0 16 7.2 16 16l0 40c0 4.4 3.6 8 8 8l32 0c4.4 0 8-3.6 8-8l0-40c0-8.8 7.2-16 16-16l64 0c8.8 0 16 7.2 16 16l0 40c0 4.4 3.6 8 8 8l32 0c4.4 0 8-3.6 8-8l0-40c0-8.8 7.2-16 16-16l64 0c8.8 0 16 7.2 16 16l0 144c0 10.1-4.7 19.6-12.8 25.6L352 256l16 144L80 400 96 256 44.8 217.6C36.7 211.6 32 202.1 32 192zm176 96l32 0c8.8 0 16-7.2 16-16l0-48c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 48c0 8.8 7.2 16 16 16zM22.6 473.4L64 432l320 0 41.4 41.4c4.2 4.2 6.6 10 6.6 16c0 12.5-10.1 22.6-22.6 22.6L38.6 512C26.1 512 16 501.9 16 489.4c0-6 2.4-11.8 6.6-16z',
         )!,
+        // Bulgarian Krepost: a tall crenellated keep with a smaller cone-roofed tower in
+        // front at the side, joined by a low wall, like the in-game model.
+        'Krepost': Skia.Path.MakeFromSVGString(
+            'M40 496L40 224L24 224L96 112L168 224L152 224L152 320L208 320L208 104L192 88L192 24L232 24L232 64L274 64L274 24L314 24L314 64L356 64L356 24L396 24L396 64L440 64L440 24L480 24L480 88L464 104L464 496L376 496L376 416A40 40 0 0 0 296 416L296 496Z',
+        )!,
+        // Sicilian Donjon: a tall keep with a lean-to annex, slimmer than the Watch Tower rook.
+        'Donjon': Skia.Path.MakeFromSVGString(
+            'M48 496L48 320L176 256L176 136L160 120L160 32L200 32L200 72L236 72L236 32L276 32L276 72L312 72L312 32L352 32L352 120L336 136L336 496L288 496L288 432A32 32 0 0 0 224 432L224 496Z',
+        )!,
     }
 
     const x = coord(unit.position.x);
@@ -65,6 +74,12 @@ export default function Special(props: Props) {
     }
     if (unit.unit === 'Castle') {
         scale = 1.2;
+    }
+    if (unit.unit === 'Krepost') {
+        scale = 1.0;
+    }
+    if (unit.unit === 'Donjon') {
+        scale = 0.9;
     }
 
     const size = 15*scale;

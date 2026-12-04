@@ -136,7 +136,7 @@ export default function MatchMap(props: Props) {
     const specials = compact(
         analysis.players.flatMap((p) => {
             return p.queuedBuildings
-                ?.filter((o) => ['Town Center', 'Castle', 'Watch Tower'].includes(o.unit))
+                ?.filter((o) => ['Town Center', 'Castle', 'Krepost', 'Donjon', 'Watch Tower'].includes(o.unit))
                 ?.map((o) => ({
                     time: getTimestampMs(o.timestamp),
                     position: o.position,

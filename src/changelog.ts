@@ -427,6 +427,12 @@ export const changelog4: IChangelog = {
 };
 
 export const changelog: IChangelog = {
+    '229.0.0': [
+        {
+            type: 'minor',
+            title: 'Show Krepost and Donjon icons on the match analysis map',
+        },
+    ],
     '228.0.0': [
         {
             type: 'bugfix',
