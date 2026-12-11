@@ -8,6 +8,9 @@ import React from 'react';
 import { View } from 'react-native';
 import { MetaCiv, MIN_CELL_GAMES, useMeta } from '@app/api/meta';
 import { format } from 'date-fns';
+import zhCN from 'date-fns/locale/zh-CN';
+import { getLanguage } from '@nex/data';
+import { useTranslation } from '@app/helper/translate';
 import { cellLookup, indexBy, MIN_RANKED_GAMES, ratingGroupLabel } from './meta-helpers';
 import { BalanceBar, CivIcon, EdgeText, goldAlpha, MapThumb, MetaPlaceholder, ShareBar, WinRateHeatmap } from './stats-ui';
 
@@ -21,7 +24,9 @@ export const TeaserCard: React.FC<{ title: string; href?: Href; linkLabel?: stri
     linkLabel,
     className,
     children,
-}) => (
+}) => {
+    const getTranslation = useTranslation();
+    return (
     // md:flex-1 only: on mobile the cards stack in a column, where flex-1's zero basis
     // shrinks the card below its content and the link spills out under the border.
     // The whole card is the link, so the label below is plain text: anchors can't nest.
@@ -31,11 +36,12 @@ export const TeaserCard: React.FC<{ title: string; href?: Href; linkLabel?: stri
         <View className="grow">{children}</View>
         {href && (
             <Text variant="label-sm" className="self-start text-gold-700! dark:text-gold-400! group-hover:underline">
-                {linkLabel ?? 'Show more'} →
+                {linkLabel ?? getTranslation('statistics.showMore')} →
             </Text>
         )}
     </Card>
-);
+    );
+};
 
 // By default bars are scaled from 80% of the series minimum, not zero: hourly activity
 // never drops near zero, so a zero baseline flattens the daily curve into a solid block.
@@ -80,6 +86,8 @@ const ActivityBars: React.FC<{ values: number[]; labels: string[]; fromZero?: bo
 };
 
 export const StatsTotals: React.FC = () => {
+    const getTranslation = useTranslation();
+    const weekdayLocale = getLanguage().startsWith('zh') ? zhCN : undefined;
     const { data, error } = useMeta('activity');
     if (!data) {
         return (
@@ -96,18 +104,21 @@ export const StatsTotals: React.FC = () => {
                 <View className="flex-row items-center gap-2">
                     <View className="w-2 h-2 rounded-full bg-gold-500" />
                     <Text variant="label-sm" color="subtle" className="uppercase">
-                        In matches · last hour
+                        {getTranslation('statistics.overview.lastHour')}
                     </Text>
                 </View>
                 <Text variant="header-lg" className="tabular-nums">
                     {(hourly[hourly.length - 1] ?? 0).toLocaleString()}
                 </Text>
-                <ActivityBars values={hourly} labels={['48h ago', '24h ago', '1h ago']} />
+                <ActivityBars
+                    values={hourly}
+                    labels={[getTranslation('statistics.overview.ago48'), getTranslation('statistics.overview.ago24'), getTranslation('statistics.overview.ago1')]}
+                />
             </View>
             <View className="hidden md:flex w-px bg-border" />
             <View className="flex-1 gap-2">
                 <Text variant="label-sm" color="subtle" className="uppercase">
-                    Matches today
+                    {getTranslation('statistics.overview.matchesToday')}
                 </Text>
                 <Text variant="header-lg" className="tabular-nums">
                     {(today?.matches ?? 0).toLocaleString()}
@@ -115,7 +126,7 @@ export const StatsTotals: React.FC = () => {
                 <ActivityBars
                     fromZero
                     values={data.daily.map((d) => d.matches)}
-                    labels={data.daily.map((d) => format(new Date(`${d.day}T12:00:00Z`), 'EEE'))}
+                    labels={data.daily.map((d) => format(new Date(`${d.day}T12:00:00Z`), 'EEE', { locale: weekdayLocale }) as string)}
                 />
             </View>
         </Card>
@@ -137,26 +148,27 @@ const CivEdgeRow: React.FC<{ civ: MetaCiv; winRate: number }> = ({ civ, winRate 
 );
 
 export const CivWinratesTeaser: React.FC = () => {
+    const getTranslation = useTranslation();
     const { data, error } = useMeta('civs');
     const byWinRate = [...(data?.civs ?? [])].filter((c) => c.games >= MIN_RANKED_GAMES).sort((a, b) => b.winRate - a.winRate);
     return (
         <TeaserCard
-            title="Winrates"
+            title={getTranslation('winrates.title')}
             href="/statistics/winrates"
-            linkLabel="All winrates"
+            linkLabel={getTranslation('statistics.overview.allWinrates')}
         >
             {!data ? (
                 <MetaPlaceholder error={error} />
             ) : (
                 <>
                     <Text variant="label-xs" color="subtle" className="uppercase mb-1">
-                        Strongest
+                        {getTranslation('statistics.overview.strongest')}
                     </Text>
                     {byWinRate.slice(0, 4).map((c) => (
                         <CivEdgeRow key={c.civ} civ={c} winRate={c.winRate} />
                     ))}
                     <Text variant="label-xs" color="subtle" className="uppercase mt-3 mb-1">
-                        Weakest
+                        {getTranslation('statistics.overview.weakest')}
                     </Text>
                     {byWinRate
                         .slice(-3)
@@ -171,12 +183,17 @@ export const CivWinratesTeaser: React.FC = () => {
 };
 
 export const MatchupsTeaser: React.FC = () => {
+    const getTranslation = useTranslation();
     const { data, error } = useMeta('matchups');
     const civById = indexBy(data?.civs ?? [], (c) => c.civ);
     const value = cellLookup(data?.matchups ?? [], (m) => m.civ, (m) => m.opponent);
     const civs = (data?.civs ?? []).slice(0, 6).map((c) => c.civ);
     return (
-        <TeaserCard title="Civ Matchups" href="/statistics/matchups" linkLabel="Full matchup table">
+        <TeaserCard
+            title={getTranslation('statistics.matchups.title')}
+            href="/statistics/matchups"
+            linkLabel={getTranslation('statistics.matchups.fullTable')}
+        >
             {!data ? (
                 <MetaPlaceholder error={error} />
             ) : (
@@ -195,11 +212,16 @@ export const MatchupsTeaser: React.FC = () => {
 };
 
 export const MapCivTeaser: React.FC = () => {
+    const getTranslation = useTranslation();
     const { data, error } = useMeta('maps');
     const civById = indexBy(data?.civs ?? [], (c) => c.civ);
     const maxGames = data?.maps[0]?.games ?? 1;
     return (
-        <TeaserCard title="Maps" href="/statistics/maps" linkLabel="All maps">
+        <TeaserCard
+            title={getTranslation('maps.title')}
+            href="/statistics/maps"
+            linkLabel={getTranslation('statistics.maps.allMaps')}
+        >
             {!data ? (
                 <MetaPlaceholder error={error} />
             ) : (
@@ -214,7 +236,7 @@ export const MapCivTeaser: React.FC = () => {
                                         {map.mapName}
                                     </Text>
                                     <Text variant="body-xs" color="subtle" className="tabular-nums">
-                                        {(map.playRate * 100).toFixed(0)}% of games
+                                        {getTranslation('statistics.maps.playRatePercent', { percent: (map.playRate * 100).toFixed(0) })}
                                     </Text>
                                 </View>
                                 <ShareBar fraction={map.games / maxGames} />
@@ -236,9 +258,10 @@ export const MapCivTeaser: React.FC = () => {
 };
 
 export const RatingGroupsTeaser: React.FC = () => {
+    const getTranslation = useTranslation();
     const { data, error } = useMeta('rating-groups');
     return (
-        <TeaserCard title="Skill Levels" href="/statistics/rating" linkLabel="Civs by rating">
+        <TeaserCard title="Skill Levels" href="/statistics/rating" linkLabel={getTranslation('statistics.rating.civsByRating')}>
             {!data ? (
                 <MetaPlaceholder error={error} />
             ) : (
@@ -269,7 +292,7 @@ export const RatingGroupsTeaser: React.FC = () => {
                                 </>
                             ) : (
                                 <Text variant="body-xs" color="subtle" className="flex-1">
-                                    Not enough games
+                                    {getTranslation('statistics.rating.notEnoughGames')}
                                 </Text>
                             )}
                         </View>
@@ -281,11 +304,17 @@ export const RatingGroupsTeaser: React.FC = () => {
 };
 
 export const CountriesTeaser: React.FC<{ className?: string }> = ({ className }) => {
+    const getTranslation = useTranslation();
     const { data, error } = useMeta('countries');
     const top = (data?.countries ?? []).slice(0, 7);
     const max = top[0]?.players ?? 1;
     return (
-        <TeaserCard title="Countries" href="/statistics/countries" linkLabel="All countries" className={className}>
+        <TeaserCard
+            title={getTranslation('statistics.countries.title')}
+            href="/statistics/countries"
+            linkLabel={getTranslation('statistics.countries.allCountries')}
+            className={className}
+        >
             {!data ? (
                 <MetaPlaceholder error={error} />
             ) : (

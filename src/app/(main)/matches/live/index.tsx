@@ -70,7 +70,9 @@ export default function LiveAllPage() {
 
                     {!isLoading && connected ? (
                         <Text variant="label">
-                            There are {filteredMatches.length} ongoing matches{search ? ' that match your search' : ''}
+                            {search
+                                ? getTranslation('matches.live.countSearch', { n: filteredMatches.length })
+                                : getTranslation('matches.live.count', { n: filteredMatches.length })}
                         </Text>
                     ) : null}
 

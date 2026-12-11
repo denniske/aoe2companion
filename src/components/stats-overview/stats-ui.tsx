@@ -1,6 +1,7 @@
 import { Text } from '@app/components/text';
 import { MetaCiv, MetaMap } from '@app/api/meta';
 import { cdnImageUrl } from '@app/helper/maps';
+import { useTranslation } from '@app/helper/translate';
 import React from 'react';
 import { ActivityIndicator, Image, ScrollView, View } from 'react-native';
 
@@ -193,10 +194,12 @@ export function WinRateHeatmap<R extends string, C extends string>({
 }
 
 /** The heatmap key: a strip from below 50% to above it. */
-export const EdgeLegend: React.FC = () => (
+export const EdgeLegend: React.FC = () => {
+    const getTranslation = useTranslation();
+    return (
     <View className="flex-row items-center gap-2">
         <Text variant="body-xs" color="subtle">
-            below 50%
+            {getTranslation('statistics.matchups.below50')}
         </Text>
         <View className="flex-row rounded overflow-hidden">
             {[-0.08, -0.05, -0.02, 0, 0.02, 0.05, 0.08].map((edge) => (
@@ -204,7 +207,8 @@ export const EdgeLegend: React.FC = () => (
             ))}
         </View>
         <Text variant="body-xs" color="subtle">
-            above 50% · win rate
+            {getTranslation('statistics.matchups.above50')}
         </Text>
     </View>
-);
+    );
+};

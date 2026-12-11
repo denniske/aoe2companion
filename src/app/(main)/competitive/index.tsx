@@ -339,7 +339,7 @@ export default function Competitive() {
                 )}
             </View>
             <Text variant="body-sm" className="px-4 text-center mt-6">
-                Tournament data provided by{' '}
+                {getTranslation('tournaments.liquipediadisclaimer')}{' '}
                 <Link variant="body-sm" href="https://liquipedia.net/ageofempires">
                     liquipedia.net
                 </Link>

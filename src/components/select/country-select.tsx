@@ -40,7 +40,7 @@ export function CountrySelect({ country = null, onCountryChange, style = { width
             return getTranslation('country.following');
         }
         if (x.startsWith('Clan')) {
-            return x;
+            return getTranslation('clan.title', { clan: x.slice('Clan '.length) });
         }
         return getCountryName(x as Country);
         // return true ? getCountryName(x as Country) : x?.toUpperCase();

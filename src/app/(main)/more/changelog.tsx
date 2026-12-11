@@ -66,8 +66,8 @@ export default function ChangelogPage() {
     const renderItem = ({ version, changes }: IChangelogEntry) => (
         <View key={version} className="my-2 gap-y-2">
             <View className="flex-row gap-y-2">
-                <Text variant="header-xs">Version {version}</Text>
-                {changelogLastVersionRead && lt(changelogLastVersionRead, version) && <Text variant="header-xs" color="subtle"> (new)</Text>}
+                <Text variant="header-xs">{getTranslation('changelog.version', { version })}</Text>
+                {changelogLastVersionRead && lt(changelogLastVersionRead, version) && <Text variant="header-xs" color="subtle">{getTranslation('changelog.new')}</Text>}
             </View>
             <View className="gap-y-2">
                 {changes.map((change) => (
@@ -79,7 +79,12 @@ export default function ChangelogPage() {
                             <Text variant="label">{formatTitle(change.title)}</Text>
                             {!!change.content && <Text>{formatTitle(change.content)}</Text>}
                             {
-                                !!change.author && <Text className="italic">by {formatTitle(change.author)}</Text>
+                                !!change.author && (
+                                    <Text className="italic">
+                                        {getTranslation('changelog.by', { author: '' })}
+                                        {formatTitle(change.author)}
+                                    </Text>
+                                )}
                             }
                         </View>
                     </View>

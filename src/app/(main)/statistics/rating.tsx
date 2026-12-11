@@ -4,11 +4,13 @@ import { ratingGroupLabel } from '@app/components/stats-overview/meta-helpers';
 import { StatsPage } from '@app/components/stats-overview/stats-page';
 import { BalanceBar, CivIcon, EdgeText, goldAlpha, MetaPlaceholder, SectionTitle } from '@app/components/stats-overview/stats-ui';
 import { Text } from '@app/components/text';
+import { useTranslation } from '@app/helper/translate';
 import ButtonPicker from '@app/view/components/button-picker';
 import React, { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
 export default function RatingPage() {
+    const getTranslation = useTranslation();
     const { data, error } = useMeta('rating-groups');
     const [groupIndex, setGroupIndex] = useState(1);
     const [showAll, setShowAll] = useState(false);
@@ -30,7 +32,7 @@ export default function RatingPage() {
         return ranks;
     }, [data]);
 
-    const description = 'Civilizations rise and fall with skill level. Pick a rating group to see its ranking. Groups use the average rating of both players.';
+    const description = getTranslation('statistics.rating.description');
 
     if (!data) {
         return (
@@ -61,11 +63,11 @@ export default function RatingPage() {
 
             <Card className="flex-wrap gap-6">
                 {[
-                    ['Rating', label.range],
-                    ['Players', group.players.toLocaleString()],
-                    ['Games', group.games.toLocaleString()],
-                    ['Avg rating', group.avgRating != null ? String(group.avgRating) : '–'],
-                    ['Avg game', group.avgDurationMinutes != null ? `${Math.round(group.avgDurationMinutes)} min` : '–'],
+                    [getTranslation('statistics.rating.colRating'), label.range],
+                    [getTranslation('statistics.rating.colPlayers'), group.players.toLocaleString()],
+                    [getTranslation('statistics.rating.colGames'), group.games.toLocaleString()],
+                    [getTranslation('statistics.rating.colAvgRating'), group.avgRating != null ? String(group.avgRating) : '–'],
+                    [getTranslation('statistics.rating.colAvgGame'), group.avgDurationMinutes != null ? `${Math.round(group.avgDurationMinutes)} min` : '–'],
                 ].map(([title, value]) => (
                     <View key={title} className="min-w-24">
                         <Text variant="label-xs" color="subtle" className="uppercase">
@@ -78,18 +80,18 @@ export default function RatingPage() {
                 ))}
             </Card>
 
-            <SectionTitle title={`Civilizations at ${label.name}`} />
+            <SectionTitle title={getTranslation('statistics.rating.civsAt', { 'label.name': label.name })} />
             <Card direction="vertical" className="gap-0">
                 <View className="flex-row items-end gap-3 pb-2 border-b border-border">
                     <Text variant="label-xs" color="subtle" className="w-8">
                         #
                     </Text>
                     <Text variant="label-xs" color="subtle" className="flex-1">
-                        Civilization · edge over 50%
+                        {getTranslation('statistics.rating.civEdgeOver50')}
                     </Text>
                     <View className="hidden md:flex items-center gap-1">
                         <Text variant="label-xs" color="subtle">
-                            Rank in each group
+                            {getTranslation('statistics.rating.rankInEachGroup')}
                         </Text>
                         <View className="flex-row gap-1">
                             {data.groups.map((g, i) => (
@@ -108,7 +110,7 @@ export default function RatingPage() {
                 </View>
                 {ranked.length === 0 && (
                     <Text variant="body-sm" color="subtle" className="py-3">
-                        Not enough games in this group yet.
+                        {getTranslation('statistics.rating.notEnoughGamesInGroup')}
                     </Text>
                 )}
                 {ranked.slice(0, showAll ? undefined : 15).map((civ, rank) => (
@@ -142,7 +144,9 @@ export default function RatingPage() {
                 ))}
                 {ranked.length > 15 && (
                     <Text variant="label-sm" className="pt-3 self-center text-gold-700! dark:text-gold-400!" onPress={() => setShowAll(!showAll)}>
-                        {showAll ? 'Show top 15' : `Show all ${ranked.length} civs`}
+                        {showAll
+                            ? getTranslation('statistics.rating.showTop15')
+                            : getTranslation('statistics.rating.showAllCivs', { n: ranked.length })}
                     </Text>
                 )}
             </Card>

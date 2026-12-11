@@ -18,6 +18,7 @@ import { PlayerModal } from './player-modal';
 import { StatsModal } from './stats-modal';
 import { Button } from '@app/components/button';
 import { END_DATE } from '../dates';
+import { useTranslation } from '@app/helper/translate';
 
 const leaderboardId = 'ew_1v1_redbullwololo';
 const maxRatingOverrides: Record<number, number> = {
@@ -40,6 +41,7 @@ export function PlayerList({
     rotatingBar?: boolean;
     animationSpeed?: number;
 }) {
+    const getTranslation = useTranslation();
     const [connectionsCount, setConnectionsCount] = useState(0);
     const [refetchInterval, setRefetchInterval] = useState(60 * 1000);
     const [time, setTime] = useState<Date>();
@@ -387,15 +389,15 @@ export function PlayerList({
                                         ) : (
                                             <p className="text-xs italic text-right">
                                                 {isConnecting
-                                                    ? 'Connecting to live updates server...'
-                                                    : 'Live updates are disabled (refresh to enable)'}
+                                                    ? getTranslation('redbull.overlay.connecting')
+                                                    : getTranslation('redbull.overlay.disabled')}
                                             </p>
                                         )}
                                     </div>
                                 )}
                             </div>
                         ) : (
-                            <p className="text-center md:text-right">Updating leaderboard</p>
+                            <p className="text-center md:text-right">{getTranslation('redbull.overlay.updating')}</p>
                         )}
 
                         {!isPastDeadline && <button onClick={() => refetch()} disabled={isFetching} className="cursor-pointer">
@@ -514,7 +516,7 @@ export function PlayerList({
             {hideHeader ? null : (
                 <div className="flex flex-col lg:flex-row gap-6 justify-center py-6">
                     <div className="flex flex-col md:flex-row gap-4 justify-center items-center relative z-50">
-                        <p className="text-lg">Looking for a specific player?</p>
+                        <p className="text-lg">{getTranslation('redbull.overlay.findPlayer')}</p>
                         <InlinePlayerSearch iconColor="accent-white" onSelect={selectPlayer} position="top" showViewAll={false} />
                     </div>
 
@@ -522,7 +524,7 @@ export function PlayerList({
 
                     <div className="flex flex-col md:flex-row gap-4 justify-center items-center relative z-50">
                         <p className="text-lg">Want to see statistics for the ladder?</p>
-                        <Button onPress={() => setShowStats(true)}>View Statistics</Button>
+                        <Button onPress={() => setShowStats(true)}>{getTranslation('redbull.overlay.viewStatistics')}</Button>
                     </div>
                 </div>
             )}

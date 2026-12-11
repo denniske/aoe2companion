@@ -1,4 +1,5 @@
 import { MetaRatingGroup, MIN_CELL_GAMES } from '@app/api/meta';
+import { getTranslationInternal } from '@app/helper/translate';
 
 /** Games a civ or pairing needs before it can headline a card ("strongest", "most one-sided"). */
 export const MIN_RANKED_GAMES = 200;
@@ -30,6 +31,9 @@ const GROUP_NAMES: Record<string, string> = {
 export function ratingGroupLabel(group: Pick<MetaRatingGroup, 'key' | 'min' | 'max'>) {
     return {
         name: GROUP_NAMES[group.key] ?? group.key,
-        range: group.max == null ? `${group.min}+` : `${group.min}–${group.max}`,
+        range:
+            group.max == null
+                ? getTranslationInternal('statistics.rating.rangeMinPlus', { min: group.min })
+                : getTranslationInternal('statistics.rating.rangeMinMax', { min: group.min, max: group.max }),
     };
 }

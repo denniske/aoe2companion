@@ -412,7 +412,7 @@ export default function TournamentDetail() {
 
                                 {!!(tournament.prizePool) && (
                                     <Text variant="label-lg" align="center">
-                                        Prize Pool - {formatPrizePool(tournament.prizePool)}
+                                        {getTranslation('tournaments.prizepool')} - {formatPrizePool(tournament.prizePool)}
                                     </Text>
                                 )}
 

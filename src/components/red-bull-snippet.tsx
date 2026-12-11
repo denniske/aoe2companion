@@ -86,7 +86,7 @@ export const RedBullSnippet: React.FC = () => {
             </View>
 
             <ExpoLink className="flex rounded" href="/red-bull-wololo-live-standings" target="_blank">
-                <Button>{isPastDeadline ? 'View Final Standings' : 'View Live Standings'}</Button>
+                <Button>{getTranslation(isPastDeadline ? 'redbull.snippet.viewFinal' : 'redbull.snippet.viewLive')}</Button>
             </ExpoLink>
         </Card>
     );
