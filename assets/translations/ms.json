@@ -615,6 +615,8 @@
     "match.teamTogether": "Pasukan Bersebelahan",
     "match.map": "Peta",
     "match.mapsize": "Saiz Peta",
+    "match.mapseed": "Benih peta",
+    "match.mapseed.random": "Rawak (-1)",
     "match.aidifficulty": "Kesukaran AI",
     "match.resources": "Sumber",
     "match.population": "Populasi",

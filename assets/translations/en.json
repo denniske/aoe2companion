@@ -637,6 +637,8 @@
     "match.teamTogether": "Team Together",
     "match.map": "Map",
     "match.mapsize": "Map Size",
+    "match.mapseed": "Map Seed",
+    "match.mapseed.random": "Random (-1)",
     "match.aidifficulty": "AI Difficulty",
     "match.resources": "Resources",
     "match.population": "Population",

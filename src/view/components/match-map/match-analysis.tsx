@@ -95,6 +95,7 @@ export default function MatchAnalysis(props: Props) {
                         match,
                         analysis,
                         analysisSvgUrl,
+                        hideSeed: true,
                     }}
                 />
             )}

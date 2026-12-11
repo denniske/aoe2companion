@@ -9,6 +9,7 @@ import { appConfig } from '@nex/dataset';
 import { Image } from '@/src/components/uniwind/image';
 import { faCheckSquare, faSquare } from '@fortawesome/sharp-regular-svg-icons';
 import { Icon } from '@app/components/icon';
+import { useMatchAnalysis } from '@app/queries/all';
 
 interface Props {
     match: IMatchNew;
@@ -38,6 +39,10 @@ export default function MatchOptions(props: Props) {
     const { match } = props;
     const getTranslation = useTranslation();
     const theme = useAppTheme();
+    // Same query and enabled flag as useMatchWithReplayColors, so this never fetches on its own; it
+    // also picks up an analysis started with the Analyze button, which fills the same cache entry.
+    const { data: analysis } = useMatchAnalysis(match.matchId, !!match.analysisSource);
+    const seed = analysis?.map.seed;
 
     return (
         <Card direction="vertical">
@@ -88,6 +93,13 @@ export default function MatchOptions(props: Props) {
                         <Text className="w-[50%] flex-none ml-5">{getTranslation('match.mapsize')}:</Text>
                         <Text className="flex-1 -ml-5">{match.mapSizeName}</Text>
                     </View>
+                    {seed != null && (
+                        <View className="flex-row items-center gap-1">
+                            <Text className="w-[50%] flex-none ml-5">{getTranslation('match.mapseed')}:</Text>
+                            {/* -1: the lobby's Seed setting was left unset, so the game rolled one it does not record. */}
+                            <Text className="flex-1 -ml-5">{seed === -1 ? getTranslation('match.mapseed.random') : seed}</Text>
+                        </View>
+                    )}
                     <View className="flex-row items-center gap-1">
                         <Image source={require('../../../assets/explorer/match-icons/difficulty.png')} className="w-4 h-4" />
                         <Text className="w-[50%] flex-none">{getTranslation('match.aidifficulty')}:</Text>

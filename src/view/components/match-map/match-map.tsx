@@ -30,6 +30,8 @@ interface Props {
     match?: IMatchNew;
     analysis?: IAnalysis;
     analysisSvgUrl?: string;
+    /** Match pages show the seed in MatchOptions, under the map size; only the upload page, which has no options card, shows it here. */
+    hideSeed?: boolean;
 }
 
 // The same actions the eAPM chart counts, over the whole match. A player who resigned early is
@@ -42,7 +44,7 @@ function getAverageEapm(eapmPerMinute: Record<string, number> | undefined, durat
 
 export default function MatchMap(props: Props) {
     const getTranslation = useTranslation();
-    const { match, analysis, analysisSvgUrl } = props;
+    const { match, analysis, analysisSvgUrl, hideSeed } = props;
     const darkMode = useDarkMode();
 
     const time = useSharedValue<number>(0);
@@ -422,7 +424,7 @@ export default function MatchMap(props: Props) {
                     <Legend time={time} legendInfo={teams as any} match={match} />
                 </View>
                 <TimeScrubber time={time} duration={duration}></TimeScrubber>
-                {analysis.map.seed != null && (
+                {!hideSeed && analysis.map.seed != null && (
                     <Text variant="body-sm" color="subtle" className="text-center">
                         {/* -1: the lobby's Seed setting was left unset, so the game rolled one it does not record. */}
                         {analysis.map.seed === -1

@@ -615,6 +615,8 @@
     "match.teamTogether": "Đội cạnh nhau",
     "match.map": "Bản đồ",
     "match.mapsize": "Kích thước bản đồ",
+    "match.mapseed": "Seed bản đồ",
+    "match.mapseed.random": "Ngẫu nhiên (-1)",
     "match.aidifficulty": "Độ khó AI",
     "match.resources": "Tài nguyên",
     "match.population": "Dân số",
