@@ -481,7 +481,7 @@ export default function MatchMap(props: Props) {
                     list of actions made by each player e.g. create unit/building, research technology, etc.
                 </Text>
                 <Text>As we cannot use the game engine to replay the match, there are some limitations:</Text>
-                <Text>- There is no way to know when Buildings are destroyed so they will still be shown on the map.</Text>
+                <Text>There is no way to know when Buildings are destroyed so they will still be shown on the map.</Text>
                 <Text>The analysis is not 100% accurate and may contain errors. New patches might break the match analysis feature.</Text>
             </Card>
         </View>
