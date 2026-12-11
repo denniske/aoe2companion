@@ -20,17 +20,18 @@ export function cellLookup<T extends { games: number; winRate: number }>(cells: 
     };
 }
 
-const GROUP_NAMES: Record<string, string> = {
-    beginner: 'Beginner',
-    intermediate: 'Intermediate',
-    advanced: 'Advanced',
-    expert: 'Expert',
-    master: 'Master',
+const GROUP_KEYS: Record<string, string> = {
+    beginner: 'statistics.rating.group.beginner',
+    intermediate: 'statistics.rating.group.intermediate',
+    advanced: 'statistics.rating.group.advanced',
+    expert: 'statistics.rating.group.expert',
+    master: 'statistics.rating.group.master',
 };
 
 export function ratingGroupLabel(group: Pick<MetaRatingGroup, 'key' | 'min' | 'max'>) {
+    const groupKey = GROUP_KEYS[group.key];
     return {
-        name: GROUP_NAMES[group.key] ?? group.key,
+        name: groupKey ? getTranslationInternal(groupKey as any) : group.key,
         range:
             group.max == null
                 ? getTranslationInternal('statistics.rating.rangeMinPlus', { min: group.min })

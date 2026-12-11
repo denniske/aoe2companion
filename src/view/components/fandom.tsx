@@ -1,8 +1,9 @@
-import {Linking, StyleSheet} from "react-native";
+import {StyleSheet} from "react-native";
 import React from "react";
 import {MyText} from "./my-text";
 import {createStylesheet} from '../../theming-new';
 import {openLink} from "../../helper/url";
+import { useTranslation } from "@app/helper/translate";
 
 
 interface FandomProps {
@@ -13,17 +14,18 @@ interface FandomProps {
 export default function Fandom(props: FandomProps) {
     const styles = useStyles();
     const { articleName, articleLink } = props;
+    const getTranslation = useTranslation();
     return (
         <MyText style={styles.container}>
-            <MyText style={styles.text}>This article uses material from the </MyText>
+            <MyText style={styles.text}>{getTranslation('fandom.from')}</MyText>
             <MyText style={styles.link} onPress={() => openLink(articleLink)}>{articleName}</MyText>
-            <MyText style={styles.text}> article on the </MyText>
+            <MyText style={styles.text}>{getTranslation('fandom.onArticle')}</MyText>
             <MyText style={styles.link} onPress={() => openLink('https://ageofempires.fandom.com/wiki/Age_of_Empires_II:Portal')}>Age of Empires II Wiki</MyText>
-            <MyText style={styles.text}> at </MyText>
+            <MyText style={styles.text}>{getTranslation('fandom.atFandom')}</MyText>
             <MyText style={styles.link} onPress={() => openLink('https://www.fandom.com/')}>Fandom</MyText>
-            <MyText style={styles.text}> and is licensed under the </MyText>
+            <MyText style={styles.text}>{getTranslation('fandom.licensedUnder')}</MyText>
             <MyText style={styles.link} onPress={() => openLink('https://creativecommons.org/licenses/by-sa/3.0/')}>Creative Commons Attribution-Share Alike License</MyText>
-            <MyText style={styles.text}>.</MyText>
+            <MyText style={styles.text}>{getTranslation('fandom.licenseTail')}</MyText>
         </MyText>
     );
 }

@@ -261,7 +261,7 @@ export const RatingGroupsTeaser: React.FC = () => {
     const getTranslation = useTranslation();
     const { data, error } = useMeta('rating-groups');
     return (
-        <TeaserCard title="Skill Levels" href="/statistics/rating" linkLabel={getTranslation('statistics.rating.civsByRating')}>
+        <TeaserCard title={getTranslation('statistics.rating.title')} href="/statistics/rating" linkLabel={getTranslation('statistics.rating.civsByRating')}>
             {!data ? (
                 <MetaPlaceholder error={error} />
             ) : (

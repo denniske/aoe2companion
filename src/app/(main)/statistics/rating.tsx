@@ -36,7 +36,7 @@ export default function RatingPage() {
 
     if (!data) {
         return (
-            <StatsPage title="Skill Levels" description={description}>
+            <StatsPage title={getTranslation('statistics.rating.title')} description={description}>
                 <MetaPlaceholder error={error} height={400} />
             </StatsPage>
         );
@@ -47,7 +47,7 @@ export default function RatingPage() {
     const ranked = group.civs.filter((c) => c.games >= MIN_CELL_GAMES);
 
     return (
-        <StatsPage title="Skill Levels" description={description} matches={data.matches}>
+        <StatsPage title={getTranslation('statistics.rating.title')} description={description} matches={data.matches}>
             {/* Five groups do not fit a phone's width; wrap onto a second row instead of overflowing. */}
             <ButtonPicker
                 wrap

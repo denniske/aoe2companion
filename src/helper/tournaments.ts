@@ -2,6 +2,7 @@ import { differenceInMinutes, endOfDay, isPast, startOfDay } from 'date-fns';
 import { Match, Playoff, PlayoffMatch, Tournament, TournamentCategory, TournamentDetail } from '@app/api/liquipedia.types';
 import { orderBy } from 'lodash';
 import { formatCurrency } from 'react-native-format-currency';
+import { getTranslationInternal } from '@app/helper/translate';
 
 export const sortedTiers: TournamentCategory[] = [
     TournamentCategory.TierS,
@@ -16,17 +17,30 @@ export const sortedTiers: TournamentCategory[] = [
     TournamentCategory.Miscellaneous,
 ];
 
-const tierNames: Record<TournamentCategory, string> = {
-    [TournamentCategory.TierS]: 'S Tier',
-    [TournamentCategory.TierA]: 'A Tier',
-    [TournamentCategory.TierB]: 'B Tier',
-    [TournamentCategory.TierC]: 'C Tier',
-    [TournamentCategory.Weekly]: 'Weekly',
-    [TournamentCategory.Monthly]: 'Monthly',
-    [TournamentCategory.ShowMatches]: 'Show Matches',
-    [TournamentCategory.Qualifiers]: 'Qualifier',
-    [TournamentCategory.FFA]: 'FFA',
-    [TournamentCategory.Miscellaneous]: 'Miscellaneous',
+const tierKeys: Record<TournamentCategory, string> = {
+    [TournamentCategory.TierS]: 'tournaments.tier.s',
+    [TournamentCategory.TierA]: 'tournaments.tier.a',
+    [TournamentCategory.TierB]: 'tournaments.tier.b',
+    [TournamentCategory.TierC]: 'tournaments.tier.c',
+    [TournamentCategory.Weekly]: 'tournaments.tier.weekly',
+    [TournamentCategory.Monthly]: 'tournaments.tier.monthly',
+    [TournamentCategory.ShowMatches]: 'tournaments.tier.show',
+    [TournamentCategory.Qualifiers]: 'tournaments.tier.qualifier',
+    [TournamentCategory.FFA]: 'tournaments.tier.ffa',
+    [TournamentCategory.Miscellaneous]: 'tournaments.tier.misc',
+};
+
+const tierShortKeys: Record<TournamentCategory, string> = {
+    [TournamentCategory.TierS]: 'tournaments.tier.short.s',
+    [TournamentCategory.TierA]: 'tournaments.tier.short.a',
+    [TournamentCategory.TierB]: 'tournaments.tier.short.b',
+    [TournamentCategory.TierC]: 'tournaments.tier.short.c',
+    [TournamentCategory.Weekly]: 'tournaments.tier.short.weekly',
+    [TournamentCategory.Monthly]: 'tournaments.tier.short.monthly',
+    [TournamentCategory.ShowMatches]: 'tournaments.tier.short.show',
+    [TournamentCategory.Qualifiers]: 'tournaments.tier.short.qualifier',
+    [TournamentCategory.FFA]: 'tournaments.tier.short.ffa',
+    [TournamentCategory.Miscellaneous]: 'tournaments.tier.short.misc',
 };
 
 export const sortByTier = (tournament: Tournament) => {
@@ -52,7 +66,7 @@ export const tournamentAbbreviation = (string: string) =>
 export const formatPrizePool = (prizePool: NonNullable<Tournament['prizePool']>) =>
     formatCurrency({ ...prizePool, amount: Math.round(prizePool.amount) })[0].replace(/(,\d{3})/i, 'K');
 
-export const formatTier = (tier: TournamentCategory) => tierNames[tier] ?? tier;
+export const formatTier = (tier: TournamentCategory) => getTranslationInternal(tierKeys[tier] as any) ?? tier;
 
 export const getMatches = (playoffs: Playoff[] | undefined) =>
     orderBy(
@@ -101,7 +115,7 @@ export const findTournamentMatch = (match: Omit<Match, 'tournament'>, tournament
     );
 };
 
-export const formatTierShort = (tier: TournamentCategory) => formatTier(tier).replace('ellaneous', '').replace('Show Matches', 'SM');
+export const formatTierShort = (tier: TournamentCategory) => getTranslationInternal(tierShortKeys[tier] as any) ?? tier;
 
 export const tournamentStatus = (tournament: Tournament): 'ongoing' | 'upcoming' | 'past' => timeStatus(tournament.start, tournament.end);
 

@@ -10,12 +10,20 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import { FlatList } from '@app/components/flat-list';
 import { useTranslation } from '@app/helper/translate';
 import { changelog, changelog4, IChange } from '@app/changelog';
+import { changelogZh } from '@app/changelog.zh';
+import { getLanguage } from '@nex/data';
 import { Text } from '@app/components/text';
 
 interface IChangelogEntry {
     version: string;
     changes: IChange[];
 }
+
+const changelogTypeKeys: Record<IChange['type'], string> = {
+    feature: 'changelog.type.feature',
+    bugfix: 'changelog.type.bugfix',
+    minor: 'changelog.type.minor',
+};
 
 export type IChangelogPageParams = {
     changelogLastVersionRead?: string
@@ -73,7 +81,7 @@ export default function ChangelogPage() {
                 {changes.map((change) => (
                     <View key={change.title} className="flex-row gap-x-3">
                         <View style={labelStyle(change)} className="self-start items-center px-2 py-0 w-[90px] rounded-full">
-                            <Text variant="header-xs" color="white" className="!text-[13px]">{change.type}</Text>
+                            <Text variant="header-xs" color="white" className="!text-[13px]">{getTranslation(changelogTypeKeys[change.type] as any)}</Text>
                         </View>
                         <View className="flex-1">
                             <Text variant="label">{formatTitle(change.title)}</Text>
@@ -93,7 +101,14 @@ export default function ChangelogPage() {
         </View>
     );
 
-    const changelogEntries = Object.entries(appConfig.game === 'aoe2' ? changelog : changelog4).map(([version, changes]) => ({ version, changes }));
+    const isZh = appConfig.game === 'aoe2' && getLanguage() === 'zh-hans';
+    const changelogEntries = Object.entries(appConfig.game === 'aoe2' ? changelog : changelog4).map(([version, changes]) => ({
+        version,
+        changes:
+            isZh && changelogZh[version]
+                ? changes.map((change, index) => ({ ...change, ...(changelogZh[version][index] ?? {}) }))
+                : changes,
+    }));
     const filteredChangelogEntries = changelogEntries.filter((e) => !e.version.includes('+'));
 
     return (

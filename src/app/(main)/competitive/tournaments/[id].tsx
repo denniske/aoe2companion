@@ -418,7 +418,7 @@ export default function TournamentDetail() {
 
                                 {!!(tournament.tier) && (
                                     <Text variant="label-lg" align="center">
-                                        Tier - {formatTier(tournament.tier)}
+                                        {getTranslation('tournaments.tier.heading')} - {formatTier(tournament.tier)}
                                     </Text>
                                 )}
 
