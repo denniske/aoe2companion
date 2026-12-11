@@ -115,6 +115,8 @@ export default function TimeScrubber({time, duration} : Props) {
                     style={{
                         fontSize: 16,
                         fontWeight: 'bold',
+                        // Equal-width digits, so the text does not shift sideways while the time runs.
+                        fontVariant: ['tabular-nums'],
                         color: theme.textNoteColor,
                         flex: 1,
                     }}
