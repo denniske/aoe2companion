@@ -2041,7 +2041,7 @@ export const techList: ITech[] = [
         "dataId": "921",
         "name": "Fereters",
         "civ": "Armenians",
-        "age": 'CastleAge',
+        "age": 'ImperialAge',
     },
     {
         "dataId": "923",
@@ -2053,7 +2053,7 @@ export const techList: ITech[] = [
         "dataId": "924",
         "name": "AznauriCavalry",
         "civ": "Georgians",
-        "age": 'CastleAge',
+        "age": 'ImperialAge',
     },
     {
         "dataId": "883",
@@ -2125,12 +2125,6 @@ export const techList: ITech[] = [
         "dataId": "455",
         "name": "Detinets",
         "civ": "Slavs",
-        "age": 'CastleAge',
-    },
-    {
-        "dataId": "454",
-        "name": "Counterweights",
-        "civ": "Saracens",
         "age": 'CastleAge',
     },
 
