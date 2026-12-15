@@ -615,6 +615,8 @@
     "match.teamTogether": "チームを隣接配置",
     "match.map": "マップ",
     "match.mapsize": "マップサイズ",
+    "match.mapseed": "マップシード",
+    "match.mapseed.random": "ランダム (-1)",
     "match.aidifficulty": "AIの難易度",
     "match.resources": "資源",
     "match.population": "人口",

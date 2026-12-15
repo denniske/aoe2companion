@@ -624,6 +624,8 @@
     "match.teamTogether": "Team zusammen",
     "match.map": "Karte",
     "match.mapsize": "Kartengröße",
+    "match.mapseed": "Map-Seed",
+    "match.mapseed.random": "Zufällig (-1)",
     "match.aidifficulty": "KI-Schwierigkeit",
     "match.resources": "Rohstoffe",
     "match.population": "Bevölkerung",

@@ -615,6 +615,8 @@
     "match.teamTogether": "隊友相鄰",
     "match.map": "地圖",
     "match.mapsize": "地圖大小",
+    "match.mapseed": "地圖種子",
+    "match.mapseed.random": "隨機 (-1)",
     "match.aidifficulty": "AI 難度",
     "match.resources": "資源",
     "match.population": "人口",

@@ -615,6 +615,8 @@
     "match.teamTogether": "Takımlar Bir Arada",
     "match.map": "Harita",
     "match.mapsize": "Harita Boyutu",
+    "match.mapseed": "Harita tohumu",
+    "match.mapseed.random": "Rastgele (-1)",
     "match.aidifficulty": "YZ Zorluğu",
     "match.resources": "Kaynaklar",
     "match.population": "Nüfus",

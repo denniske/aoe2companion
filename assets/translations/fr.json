@@ -625,6 +625,8 @@
     "match.teamTogether": "Équipes groupées",
     "match.map": "Carte",
     "match.mapsize": "Taille de la carte",
+    "match.mapseed": "Graine de la carte",
+    "match.mapseed.random": "Aléatoire (-1)",
     "match.aidifficulty": "Difficulté de l'IA",
     "match.resources": "Ressources",
     "match.population": "Population",

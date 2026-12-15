@@ -625,6 +625,8 @@
     "match.teamTogether": "Squadre unite",
     "match.map": "Mappa",
     "match.mapsize": "Dimensione mappa",
+    "match.mapseed": "Seed della mappa",
+    "match.mapseed.random": "Casuale (-1)",
     "match.aidifficulty": "Difficoltà IA",
     "match.resources": "Risorse",
     "match.population": "Popolazione",

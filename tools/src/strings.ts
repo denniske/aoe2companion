@@ -51,6 +51,14 @@ const aoe2techtreeLanguageMap = {
     'tw': 'zh-hant',
 };
 
+// The game breaks some long tech names by hand for its narrow tech tree tiles ("Counter- weights"),
+// and aoe2techtree copies them as they are. Everywhere we show them there is room for the whole word.
+// Only a value that is nothing but one broken word: in running text "- " is a suspended hyphen
+// ("Spearman- and Militia-line") and has to stay.
+function joinBrokenWord(value: string) {
+    return /^\S+- \S+$/.test(value) ? value.replace('- ', '') : value;
+}
+
 async function loadStringsAoE2TechTreeForLanguage(language: keyof typeof aoe2techtreeLanguageMap) {
     const dirPath = path.resolve(__dirname, '..', '..', 'assets', 'data', aoe2techtreeLanguageMap[language]);
     const filePath = path.resolve(__dirname, '..', '..', 'assets', 'data', aoe2techtreeLanguageMap[language], 'strings.json');
@@ -60,7 +68,8 @@ async function loadStringsAoE2TechTreeForLanguage(language: keyof typeof aoe2tec
         fs.mkdirSync(dirPath);
     }
 
-    const json = await response.json();
+    const strings: Record<string, string> = await response.json();
+    const json = Object.fromEntries(Object.entries(strings).map(([key, value]) => [key, joinBrokenWord(value)]));
     fs.writeFileSync(filePath, JSON.stringify(json, null, 4));
 }
 

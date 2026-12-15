@@ -643,6 +643,8 @@
     "match.teamTogether": "Drużyny razem",
     "match.map": "Mapa",
     "match.mapsize": "Rozmiar mapy",
+    "match.mapseed": "Ziarno mapy",
+    "match.mapseed.random": "Losowe (-1)",
     "match.aidifficulty": "Poziom trudności SI",
     "match.resources": "Zasoby",
     "match.population": "Populacja",

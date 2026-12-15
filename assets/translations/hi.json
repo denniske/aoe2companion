@@ -617,6 +617,8 @@
     "match.teamTogether": "टीमें साथ",
     "match.map": "मानचित्र",
     "match.mapsize": "मानचित्र आकार",
+    "match.mapseed": "मैप सीड",
+    "match.mapseed.random": "रैंडम (-1)",
     "match.aidifficulty": "AI कठिनाई",
     "match.resources": "संसाधन",
     "match.population": "जनसंख्या",

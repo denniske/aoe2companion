@@ -615,6 +615,8 @@
     "match.teamTogether": "팀 인접 배치",
     "match.map": "지도",
     "match.mapsize": "지도 크기",
+    "match.mapseed": "맵 시드",
+    "match.mapseed.random": "무작위 (-1)",
     "match.aidifficulty": "AI 난이도",
     "match.resources": "자원",
     "match.population": "인구",

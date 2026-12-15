@@ -633,6 +633,8 @@
     "match.teamTogether": "Команды рядом",
     "match.map": "Карта",
     "match.mapsize": "Размер карты",
+    "match.mapseed": "Сид карты",
+    "match.mapseed.random": "Случайный (-1)",
     "match.aidifficulty": "Сложность ИИ",
     "match.resources": "Ресурсы",
     "match.population": "Население",
