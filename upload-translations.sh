@@ -11,9 +11,10 @@
 #
 # It also uploads the changelog translations, assets/changelog/<game>/*.json to
 # changelog/<game>/. Before anything else it runs scripts/translate-changelog.ts,
-# which translates new or edited entries of src/changelog.ts with Claude
-# (ANTHROPIC_API_KEY from the environment or doppler). Commit the files it
-# writes, like the UI translations. --no-translate skips that step and uploads
+# which translates new or edited entries of src/changelog.ts through the Claude
+# Code CLI on its Claude subscription. Without a CLI logged in to a subscription
+# it warns and skips, and the upload carries on with what is already translated.
+# Commit the files it writes, like the UI translations. --no-translate skips that step and uploads
 # whatever is in assets/changelog; --dry-run only reports what it would translate.
 #
 # By default the upload has to be purely additive: if it would remove or change

@@ -18,18 +18,24 @@
  * Without --prune nothing is ever removed: an edited entry leaves its old key behind,
  * which keeps the upload additive (upload-translations.sh refuses removals by default).
  *
- * The API key is ANTHROPIC_API_KEY from the environment, or else the same name from
- * doppler (aoecompanion / dev_aoe2).
+ * Translation runs through the Claude Code CLI (`claude -p`) on its logged-in Claude
+ * subscription, not on API credits: one call per language and chunk of up to
+ * CHUNK_SIZE texts, never one per text. If no `claude` is found, or it is logged in
+ * with an API key rather than a subscription, the script warns and exits 0, so
+ * `yarn upload:translations` still uploads what is already translated.
+ * Log in with `claude` then `/login` (or `claude setup-token`) to a Claude
+ * subscription. CLAUDE_BIN overrides where the CLI is looked for.
  */
-import Anthropic from '@anthropic-ai/sdk';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
+import os from 'node:os';
 import fs from 'node:fs';
 import path from 'node:path';
 import { changelog, changelog4, IChangelog } from '../src/changelog';
 import { changelogHash, CHANGELOG_TRANSLATIONS_URL } from '../src/changelog-hash';
 
-const MODEL = 'claude-opus-5-5';
-const CHUNK_SIZE = 40;
+const MODEL = 'opus';
+const EFFORT = 'medium';
+const CHUNK_SIZE = 60;
 const LANGUAGE_CONCURRENCY = 4;
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -140,25 +146,89 @@ function problemWith(source: string, translated: string): string | undefined {
 
 // ---------------------------------------------------------------------------- claude
 
-let client: Anthropic | undefined;
-function getClient() {
-    if (client) return client;
-    let apiKey = process.env.ANTHROPIC_API_KEY;
-    if (!apiKey) {
-        try {
-            apiKey = execFileSync('doppler', ['secrets', 'get', 'ANTHROPIC_API_KEY', '-p', 'aoecompanion', '-c', 'dev_aoe2', '--plain'], {
-                encoding: 'utf8',
-                stdio: ['ignore', 'pipe', 'ignore'],
-            }).trim();
-        } catch {
-            // fall through to the error below
+/** `claude` on PATH, the usual install locations, or the copy bundled with the Claude desktop app. */
+function findClaude(): string | undefined {
+    const candidates = [process.env.CLAUDE_BIN];
+    try {
+        candidates.push(execFileSync('which', ['claude'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim());
+    } catch {
+        // not on PATH
+    }
+    const home = os.homedir();
+    candidates.push(path.join(home, '.claude/local/claude'), path.join(home, '.local/bin/claude'));
+    const desktop = path.join(home, 'Library/Application Support/Claude/claude-code');
+    if (fs.existsSync(desktop)) {
+        const versions = fs.readdirSync(desktop).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+        for (const v of versions) {
+            for (const build of fs.readdirSync(path.join(desktop, v))) {
+                candidates.push(path.join(desktop, v, build, 'claude.app/Contents/MacOS/claude'));
+            }
         }
     }
-    if (!apiKey) {
-        throw new Error('No ANTHROPIC_API_KEY: set it in the environment or in doppler (aoecompanion / dev_aoe2).');
+    return candidates.find((c) => !!c && fs.existsSync(c));
+}
+
+/**
+ * The CLI must not pick up credentials meant for something else: an ANTHROPIC_API_KEY
+ * in the shell would bill API credits, and when this runs inside a Claude Code session
+ * the inherited session variables would route the call through that session.
+ * CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`) is a subscription token, so it stays.
+ */
+function cleanEnv(): NodeJS.ProcessEnv {
+    const env = {} as NodeJS.ProcessEnv;
+    for (const [k, v] of Object.entries(process.env)) {
+        if (v === undefined) continue;
+        if (k === 'CLAUDE_CODE_OAUTH_TOKEN' || !/^(ANTHROPIC_|CLAUDE_CODE_|CLAUDECODE$|CLAUDE_AGENT_SDK_)/.test(k)) env[k] = v;
     }
-    client = new Anthropic({ apiKey });
-    return client;
+    return env;
+}
+
+/** Why the CLI cannot translate on a subscription, or undefined when it can. */
+function subscriptionProblem(claude: string): string | undefined {
+    if (process.env.CLAUDE_CODE_OAUTH_TOKEN) return undefined;
+    try {
+        const status = JSON.parse(execFileSync(claude, ['auth', 'status'], { encoding: 'utf8', env: cleanEnv(), stdio: ['ignore', 'pipe', 'ignore'] }));
+        if (!status.loggedIn) return 'the Claude Code CLI is not logged in';
+        if (status.authMethod === 'api_key') return 'the Claude Code CLI is logged in with an API key, not a Claude subscription';
+        return undefined;
+    } catch (e) {
+        return `could not read the CLI's login (${(e as Error).message.split('\n')[0]})`;
+    }
+}
+
+let claudeBin: string | undefined;
+
+function runClaude(system: string, input: string): Promise<string> {
+    const args = [
+        '-p',
+        '--output-format', 'json',
+        '--model', MODEL,
+        '--effort', EFFORT,
+        '--system-prompt', system,
+        '--json-schema', JSON.stringify(OUTPUT_SCHEMA),
+        '--tools', '',
+        '--strict-mcp-config',
+        '--no-session-persistence',
+    ];
+    return new Promise((resolve, reject) => {
+        const child = spawn(claudeBin!, args, { env: cleanEnv(), cwd: os.tmpdir() });
+        let out = '';
+        let err = '';
+        child.stdout.on('data', (d) => (out += d));
+        child.stderr.on('data', (d) => (err += d));
+        child.on('error', reject);
+        child.on('close', (code) => {
+            let result: { is_error?: boolean; result?: string; structured_output?: unknown };
+            try {
+                result = JSON.parse(out);
+            } catch {
+                return reject(new Error(`claude exited ${code}: ${(err || out).slice(0, 300)}`));
+            }
+            if (result.is_error || !result.structured_output) return reject(new Error(`claude: ${result.result ?? 'no structured output'}`));
+            resolve(JSON.stringify(result.structured_output));
+        });
+        child.stdin.end(input);
+    });
 }
 
 function systemPrompt(game: Game, lang: string) {
@@ -195,19 +265,7 @@ const OUTPUT_SCHEMA = {
 };
 
 async function translateChunk(game: Game, lang: string, items: { id: string; text: string }[]): Promise<Translations> {
-    const stream = getClient().beta.messages.stream({
-        model: MODEL,
-        max_tokens: 64000,
-        betas: ['server-side-fallback-2026-07-01'],
-        fallbacks: 'default',
-        output_config: { effort: 'medium', format: { type: 'json_schema', schema: OUTPUT_SCHEMA } },
-        system: systemPrompt(game, lang),
-        messages: [{ role: 'user', content: JSON.stringify(items, null, 1) }],
-    });
-    const message = await stream.finalMessage();
-    if (message.stop_reason === 'refusal') throw new Error(`refused: ${message.stop_details?.explanation ?? 'no details'}`);
-    if (message.stop_reason === 'max_tokens') throw new Error('hit max_tokens');
-    const text = message.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join('');
+    const text = await runClaude(systemPrompt(game, lang), JSON.stringify(items, null, 1));
     const parsed = JSON.parse(text) as { translations: { id: string; text: string }[] };
     const out: Translations = {};
     for (const t of parsed.translations) out[t.id] = t.text;
@@ -285,6 +343,15 @@ async function runLanguage(lang: string) {
 }
 
 async function main() {
+    if (!DRY_RUN) {
+        claudeBin = findClaude();
+        const problem = claudeBin ? subscriptionProblem(claudeBin) : 'no Claude Code CLI (`claude`) found';
+        if (problem) {
+            console.warn(`⚠️  Skipping changelog translation: ${problem}.`);
+            console.warn('   Log the CLI in to a Claude subscription (`claude`, then /login, or `claude setup-token`) to translate new entries.');
+            return;
+        }
+    }
     console.log(`${DRY_RUN ? '[dry run] ' : ''}Translating the changelog of ${games.join(', ')} into ${languages.join(', ')}`);
     const queue = [...languages];
     const errors: string[] = [];

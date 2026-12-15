@@ -129,7 +129,6 @@
         "websocket": "^1.0.34"
     },
     "devDependencies": {
-        "@anthropic-ai/sdk": "^1.18.0",
         "@biomejs/biome": "2.5.4",
         "@types/compression": "^1",
         "@types/d3-scale": "^4.0.9",
