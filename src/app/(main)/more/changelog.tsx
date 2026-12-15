@@ -11,6 +11,9 @@ import { FlatList } from '@app/components/flat-list';
 import { useTranslation } from '@app/helper/translate';
 import { changelog, changelog4, IChange } from '@app/changelog';
 import { Text } from '@app/components/text';
+import { useQuery } from '@tanstack/react-query';
+import { useLanguage } from '@app/queries/all';
+import { changelogHash, CHANGELOG_TRANSLATIONS_URL } from '@app/changelog-hash';
 
 interface IChangelogEntry {
     version: string;
@@ -27,8 +30,30 @@ export type IChangelogPageParams = {
     changelogLastVersionRead?: string
 }
 
+/**
+ * Machine translations of the entry texts, keyed by a hash of the English text
+ * (written by scripts/translate-changelog.ts). Anything missing - the file, a
+ * key, or the whole request - falls back to the English text, so this never
+ * holds the page back: it renders in English and switches when the file arrives.
+ */
+function useChangelogTranslations(language?: string) {
+    const { data } = useQuery({
+        queryKey: ['changelog-translations', appConfig.game, language],
+        queryFn: async (): Promise<Record<string, string>> => {
+            const response = await fetch(`${CHANGELOG_TRANSLATIONS_URL}/${appConfig.game}/${language}.json`);
+            if (!response.ok) return {};
+            return await response.json();
+        },
+        enabled: !!language && language !== 'en',
+        staleTime: 60 * 60 * 1000,
+        retry: 1,
+    });
+    return (text: string) => data?.[changelogHash(text)] ?? text;
+}
+
 export default function ChangelogPage() {
     const getTranslation = useTranslation();
+    const translateEntry = useChangelogTranslations(useLanguage());
     const appStyles = useTheme(appVariants);
     const { changelogLastVersionRead } = useLocalSearchParams<IChangelogPageParams>();
 
@@ -82,8 +107,8 @@ export default function ChangelogPage() {
                             <Text variant="header-xs" color="white" className="!text-[13px]">{getTranslation(changelogTypeKeys[change.type] as any)}</Text>
                         </View>
                         <View className="flex-1">
-                            <Text variant="label">{formatTitle(change.title)}</Text>
-                            {!!change.content && <Text>{formatTitle(change.content)}</Text>}
+                            <Text variant="label">{formatTitle(translateEntry(change.title))}</Text>
+                            {!!change.content && <Text>{formatTitle(translateEntry(change.content))}</Text>}
                             {!!change.author && (() => {
                                 // Split the template around the placeholder: the author can contain markdown links.
                                 const [before = '', after = ''] = getTranslation('changelog.by').split('{author}');
