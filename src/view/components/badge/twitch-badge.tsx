@@ -10,6 +10,7 @@ import { IPlayerNew } from '@app/api/helper/api.types';
 import { MyText } from '@app/view/components/my-text';
 import { Icon } from '@app/components/icon';
 import { faTwitch } from '@fortawesome/free-brands-svg-icons';
+import { useTranslation } from '@app/helper/translate';
 
 interface Props {
     channel?: string;
@@ -18,6 +19,7 @@ interface Props {
 }
 
 export default function TwitchBadge(props: Props) {
+    const getTranslation = useTranslation();
     const { channelUrl, channel, condensed } = props;
 
     const { data: playerTwitchLive } = useQuery({
@@ -35,7 +37,9 @@ export default function TwitchBadge(props: Props) {
         content = playerTwitchLive?.viewer_count ? `` : '';
     } else {
         label = 'Twitch';
-        content = playerTwitchLive?.viewer_count ? `${playerTwitchLive.viewer_count} watching` : '';
+        content = playerTwitchLive?.viewer_count
+            ? getTranslation('badge.watching', { n: playerTwitchLive.viewer_count })
+            : '';
     }
 
     return (

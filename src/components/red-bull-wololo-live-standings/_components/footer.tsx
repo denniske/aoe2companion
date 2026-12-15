@@ -1,11 +1,13 @@
 import { Image } from '@app/components/uniwind/image';
 import { appConfig, dataset } from '@nex/dataset';
 import { Link } from 'expo-router';
-import { Pressable } from 'react-native';
+import { useTranslation } from '@app/helper/translate';
 
-export const Footer = ({ className }: { className?: string }) => (
+export const Footer = ({ className }: { className?: string }) => {
+    const getTranslation = useTranslation();
+    return (
     <div className={`select-text ${className}`}>
-        <p className="text-xs text-center italic">Part of</p>
+        <p className="text-xs text-center italic">{getTranslation('redbull.overlay.footer.partOf')}</p>
         <Link className="flex-row items-center gap-4 flex px-4 justify-center hover:underline" href="/" target="_blank">
             <Image source={dataset.appIconData} className="w-8 h-8 rounded shadow-blue-50 shadow-xs dark:shadow-none" />
 
@@ -35,7 +37,7 @@ export const Footer = ({ className }: { className?: string }) => (
             </Link>
         </div>
 
-        <p className="text-center mb-4 italic">For bug reports or suggestions, join the Discord below</p>
+        <p className="text-center mb-4 italic">{getTranslation('redbull.overlay.footer.bugReports')}</p>
         <div className="flex gap-2 justify-center mb-4">
             <a href="https://discord.gg/gCunWKx" target="_blank" rel="noreferrer">
                 <img src="https://img.shields.io/discord/727175083977736262.svg?label=Discord&logo=discord&logoColor=ffffff&labelColor=7289DA&color=2c2f33" />
@@ -46,15 +48,16 @@ export const Footer = ({ className }: { className?: string }) => (
             </a>
         </div>
         <p className="text-xs text-center">
-            Age of Empires II© Microsoft Corporation. {appConfig.hostAoeCompanion} was created under Microsoft&apos;s &quot;
+            {getTranslation('legal.disclaimer.prefix', { app: appConfig.hostAoeCompanion })}
             <a className="text-gray-500" href="https://www.xbox.com/en-US/developers/rules" rel="noreferrer noopener">
                 Game Content Usage Rules
             </a>
-            &quot; using assets from{' '}
+            {getTranslation('legal.disclaimer.middle')}
             <a className="text-gray-500" href={appConfig.ms.url} rel="noreferrer noopener">
                 {appConfig.ms.name}
             </a>
-            , and it is not endorsed by or affiliated with Microsoft.
+            {getTranslation('legal.disclaimer.suffix')}
         </p>
     </div>
-);
+    );
+};

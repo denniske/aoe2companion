@@ -1,13 +1,15 @@
 import { isPast } from 'date-fns';
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 import { Footer } from './_components/footer';
 import { PlayerList } from './_components/player-list';
 import { statuses } from './statuses';
 import { Image } from '../uniwind/image';
 import { EndDateCountdown } from './_components/end-date-countdown';
 import { END_DATE } from './dates';
+import { useTranslation } from '@app/helper/translate';
 
 export default function Page() {
+    const getTranslation = useTranslation();
     const [isPastDeadline, setIsPastDeadline] = useState(isPast(END_DATE));
 
     return (
@@ -61,7 +63,7 @@ export default function Page() {
                     </div>
 
                     <div className="flex flex-col gap-6 justify-between py-4">
-                        {Object.entries(statuses).map(([status, { color, title, description, isHidden }]) => {
+                        {Object.entries(statuses).map(([status, { color, titleKey, descKey, isHidden }]) => {
                             if (isHidden) {
                                 return null;
                             }
@@ -71,14 +73,9 @@ export default function Page() {
                                     <div className="w-6 h-6 bg-[#F6EAD3]" style={{ backgroundColor: color }} />
                                     <div>
                                         <p className="text-sm md:text-xs text-lg:text-sm uppercase font-semibold inline-block pt-1 whitespace-nowrap">
-                                            {title?.split('Qualification').map((segment, index) => (
-                                                <Fragment key={segment}>
-                                                    {index === 0 ? null : <span className="md:hidden lg:inline">Qualification</span>}
-                                                    {segment}
-                                                </Fragment>
-                                            ))}
+                                            {titleKey ? getTranslation(titleKey as any) : null}
                                         </p>
-                                        <p className="text-xs md:hidden lg:block">{description}</p>
+                                        <p className="text-xs md:hidden lg:block">{descKey ? getTranslation(descKey as any) : null}</p>
                                     </div>
                                 </div>
                             );

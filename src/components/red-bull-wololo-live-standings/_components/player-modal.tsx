@@ -20,6 +20,18 @@ import { Field } from '@app/components/field';
 import { Link } from 'expo-router';
 import { START_DATE } from '../dates';
 import { RatingDiff } from './rating-diff';
+import { useTranslation } from '@app/helper/translate';
+
+const tabKeys: Record<string, string> = {
+    Civilizations: 'redbull.modal.tab.civ',
+    Maps: 'redbull.modal.tab.map',
+    Opponents: 'redbull.modal.tab.opponent',
+};
+const tabSingularKeys: Record<string, string> = {
+    Civilizations: 'redbull.modal.tab.civSingular',
+    Maps: 'redbull.modal.tab.mapSingular',
+    Opponents: 'redbull.modal.tab.opponentSingular',
+};
 
 // The modal is always drawn on the dark overlay background.
 const chartTheme: ChartTheme = {
@@ -48,6 +60,7 @@ export const PlayerModal = ({
     selectPlayer?: (player: { name: string; profileId: number }) => void;
     onViewStats?: () => void;
 }) => {
+    const getTranslation = useTranslation();
     const [activityValue, setActivityValue] = useState(localStorage.getItem('activityValue') ?? 'today');
     const [text, setText] = useState('');
     const debouncedSearch = useDebounce(text, 600);
@@ -246,7 +259,7 @@ export const PlayerModal = ({
                                         </DialogTitle>
 
                                         <Link className="flex rounded mb-1" href={`/players/${player.profileId}`} target="_blank">
-                                            <Button size="small">View Full Profile</Button>
+                                            <Button size="small">{getTranslation('redbull.modal.viewFullProfile')}</Button>
                                         </Link>
                                     </div>
 
@@ -257,14 +270,14 @@ export const PlayerModal = ({
 
                                 <div className="flex flex-col lg:flex-row gap-4 items-center lg:items-stretch px-px">
                                     <div className="flex-1 flex flex-col gap-3">
-                                        <h3 className="text-lg font-bold -mb-2">Statistics</h3>
+                                        <h3 className="text-lg font-bold -mb-2">{getTranslation('profilemodal.statistics')}</h3>
 
                                         {!player.rank && (isProfileLoading || !profile) ? (
                                             <div className="flex items-center justify-center py-4">
                                                 {isProfileLoading ? (
                                                     <Icon className="animate-spin [animation-duration:1s]" icon={faSpinner} color="white" size={32} />
                                                 ) : (
-                                                    <p>Unable to fetch profile</p>
+                                                    <p>{getTranslation('redbull.modal.unableProfile')}</p>
                                                 )}
                                             </div>
                                         ) : (
@@ -272,24 +285,26 @@ export const PlayerModal = ({
                                                 <div className="flex flex-wrap gap-3 justify-center">
                                                     {[
                                                         {
-                                                            name: player.rank ? 'Rank' : 'Current Rank',
-                                                            value: rank ? `#${rank}` : 'Unranked',
+                                                            name: player.rank ? getTranslation('main.profile.heading.rank') : getTranslation('redbull.modal.currentRank'),
+                                                            value: rank ? `#${rank}` : getTranslation('redbull.modal.unranked'),
                                                             desc: player.rank
-                                                                ? `${rank > 4 ? `${rank - 4} Below Qualifying` : 'Qualified Position'}`
+                                                                ? rank > 4
+                                                                    ? getTranslation('redbull.modal.belowQualifying', { n: rank - 4 })
+                                                                    : getTranslation('redbull.modal.qualifiedPosition')
                                                                 : rating && rank
-                                                                ? `${minRatingToQualify - rating} points to be in qualified position`
+                                                                ? getTranslation('redbull.modal.pointsToQualify', { n: minRatingToQualify - rating })
                                                                 : games && rating
-                                                                ? '10 match minimum'
+                                                                ? getTranslation('redbull.modal.minGames')
                                                                 : undefined,
                                                         },
                                                         {
-                                                            name: 'Highest Rating',
-                                                            value: `${player.maxRating ?? leaderboardPlayer?.maxRating ?? 'N/A'}`,
-                                                            desc: rating ? `Current Rating ${rating}` : undefined,
+                                                            name: getTranslation('leaderboard.heading.highestrating'),
+                                                            value: `${player.maxRating ?? leaderboardPlayer?.maxRating ?? getTranslation('redbull.modal.na')}`,
+                                                            desc: rating ? getTranslation('redbull.modal.currentRating', { rating }) : undefined,
                                                         },
                                                         {
-                                                            name: 'Streak',
-                                                            value: streak ? formatStreakShort(player.streak ?? leaderboardPlayer?.streak) : 'N/A',
+                                                            name: getTranslation('main.profile.heading.streak'),
+                                                            value: streak ? formatStreakShort(player.streak ?? leaderboardPlayer?.streak) : getTranslation('redbull.modal.na'),
                                                             desc: lastTenMatchesWon ? (
                                                                 <LastFiveMatches
                                                                     playerNames={playerNames}
@@ -299,9 +314,9 @@ export const PlayerModal = ({
                                                             ) : undefined,
                                                         },
                                                         {
-                                                            name: 'Games Played',
-                                                            value: `${games ?? 'N/A'}`,
-                                                            desc: games ? `${wins} Wins, ${losses} Losses` : undefined,
+                                                            name: getTranslation('redbull.modal.gamesPlayed'),
+                                                            value: `${games ?? getTranslation('redbull.modal.na')}`,
+                                                            desc: games ? getTranslation('redbull.modal.winsLosses', { wins, losses }) : undefined,
                                                         },
                                                     ].map((stat) => (
                                                         <div
@@ -319,7 +334,7 @@ export const PlayerModal = ({
                                                     {recentRatings ? (
                                                         <div className="flex bg-blue-800 rounded-lg border border-gray-800 px-3 py-2 items-center w-75 justify-between">
                                                             <div className="text-sm font-medium">
-                                                                Activity from
+                                                                {getTranslation('redbull.modal.activityFrom')}
                                                                 <br />
                                                                 <select
                                                                     className="p-0 appearance-none underline bg-blue-800"
@@ -329,44 +344,44 @@ export const PlayerModal = ({
                                                                     }}
                                                                     value={activityValue}
                                                                 >
-                                                                    <option value="today">Today</option>
-                                                                    <option value="yesterday">Yesterday</option>
-                                                                    <option value="24">Past 24 hours</option>
-                                                                    <option value="48">Past 48 hours</option>
-                                                                    <option value="week">Past Week</option>
+                                                                    <option value="today">{getTranslation('redbull.modal.today')}</option>
+                                                                    <option value="yesterday">{getTranslation('redbull.modal.yesterday')}</option>
+                                                                    <option value="24">{getTranslation('redbull.modal.past24')}</option>
+                                                                    <option value="48">{getTranslation('redbull.modal.past48')}</option>
+                                                                    <option value="week">{getTranslation('redbull.modal.pastWeek')}</option>
                                                                 </select>
                                                             </div>
                                                             <div className="flex flex-col items-center group relative cursor-pointer">
                                                                 <div className="text-2xl -mt-1">{recentRatings.length}</div>
-                                                                <div className="text-xs">{recentRatings.length === 1 ? 'Game' : 'Games'}</div>
+                                                                <div className="text-xs">{recentRatings.length === 1 ? getTranslation('redbull.modal.game') : getTranslation('statistics.rating.colGames')}</div>
 
                                                                 <div className="absolute top-12 left-1/2 -translate-x-1/2 mx-auto scale-0 bg-black rounded-lg border-gray-800 px-3 py-2 group-hover:scale-100 z-10 text-sm shadow-2xl transition-transform text-center 2xl:whitespace-nowrap w-56 2xl:w-auto invisible group-hover:visible">
                                                                     <div className="h-0 w-0 border-x-8 border-x-transparent border-b-8 border-black absolute -top-2 mx-auto left-0 right-0"></div>
-                                                                    {recentWins?.length} {recentWins?.length === 1 ? 'win' : 'wins'}
+                                                                    {recentWins?.length} {recentWins?.length === 1 ? getTranslation('redbull.modal.win') : getTranslation('redbull.modal.wins')}
                                                                     <br />
-                                                                    {recentLosses?.length} {recentLosses?.length === 1 ? 'loss' : 'losses'}
+                                                                    {recentLosses?.length} {recentLosses?.length === 1 ? getTranslation('redbull.modal.loss') : getTranslation('redbull.modal.losses')}
                                                                 </div>
                                                             </div>
                                                             <div className="flex flex-col items-center group relative cursor-pointer">
                                                                 <div className="text-2xl -mt-1">
                                                                     <RatingDiff ratingDiff={recentDiff ?? 0} />
                                                                 </div>
-                                                                <div className="text-xs">Points</div>
+                                                                <div className="text-xs">{getTranslation('redbull.modal.points')}</div>
 
                                                                 <div className="absolute top-12 left-1/2 -translate-x-1/2 mx-auto scale-0 bg-black rounded-lg border-gray-800 px-3 py-2 group-hover:scale-100 z-10 text-sm shadow-2xl transition-transform text-center 2xl:whitespace-nowrap w-56 2xl:w-auto invisible group-hover:visible">
                                                                     <div className="h-0 w-0 border-x-8 border-x-transparent border-b-8 border-black absolute -top-2 mx-auto left-0 right-0"></div>
-                                                                    Biggest Win:{' '}
+                                                                    {getTranslation('redbull.modal.biggestWin')}
                                                                     {biggestWin?.ratingDiff ? (
                                                                         <RatingDiff ratingDiff={biggestWin.ratingDiff} />
                                                                     ) : (
-                                                                        'N/A'
+                                                                        getTranslation('redbull.modal.na')
                                                                     )}
                                                                     <br />
-                                                                    Biggest Loss:{' '}
+                                                                    {getTranslation('redbull.modal.biggestLoss')}
                                                                     {biggestLoss?.ratingDiff ? (
                                                                         <RatingDiff ratingDiff={biggestLoss.ratingDiff} />
                                                                     ) : (
-                                                                        'N/A'
+                                                                        getTranslation('redbull.modal.na')
                                                                     )}
                                                                 </div>
                                                             </div>
@@ -384,7 +399,7 @@ export const PlayerModal = ({
                                                         series={[
                                                             {
                                                                 id: ratingHistory.leaderboardId,
-                                                                label: 'Rating',
+                                                                label: getTranslation('statistics.rating.colRating'),
                                                                 color: '#D00E4D',
                                                                 scatter: true,
                                                                 scatterRadius: 1.5,
@@ -401,14 +416,14 @@ export const PlayerModal = ({
                                     </div>
                                     <div className="flex-1 flex flex-col gap-3 h-[564px] lg:overflow-y-scroll px-px">
                                         <div className="flex flex-row items-center justify-between -mb-2">
-                                            <h3 className="text-lg font-bold">Statistics</h3>
+                                            <h3 className="text-lg font-bold">{getTranslation('profilemodal.statistics')}</h3>
                                         </div>
                                         {isProfileLoading || !stats ? (
                                             <div className="flex items-center justify-center py-4">
                                                 {isProfileLoading ? (
                                                     <Icon className="animate-spin [animation-duration:1s]" icon={faSpinner} color="white" size={32} />
                                                 ) : (
-                                                    <p>Unable to fetch Statistics</p>
+                                                    <p>{getTranslation('redbull.modal.unableStats')}</p>
                                                 )}
                                             </div>
                                         ) : (
@@ -422,19 +437,19 @@ export const PlayerModal = ({
                                                             }`}
                                                             key={t}
                                                         >
-                                                            {t}
+                                                            {getTranslation(tabKeys[t] as any)}
                                                         </button>
                                                     ))}
                                                 </div>
 
                                                 <div className="flex flex-col gap-1">
                                                     <div className="flex text-xs font-bold">
-                                                        <div className="flex-1">{tab.replace(/(s)$/, '')}</div>
-                                                        <div className="w-12 text-right">Games</div>
-                                                        <div className="w-16 text-right">Won</div>
+                                                        <div className="flex-1">{getTranslation(tabSingularKeys[tab] as any)}</div>
+                                                        <div className="w-12 text-right">{getTranslation('statistics.rating.colGames')}</div>
+                                                        <div className="w-16 text-right">{getTranslation('main.profile.heading.won')}</div>
                                                     </div>
 
-                                                    {tabData.length === 0 && <p className="text-center">No {tab.toLowerCase()} found</p>}
+                                                    {tabData.length === 0 && <p className="text-center">{getTranslation('redbull.modal.noTabFound', { tab: getTranslation(tabKeys[tab] as any) })}</p>}
 
                                                     {tabData.map((row) => (
                                                         <div key={row.key} className="flex items-center h-7">
@@ -472,9 +487,9 @@ export const PlayerModal = ({
                                         )}
                                     </div>
                                     <div className="flex-1 flex flex-col gap-3 h-[564px] lg:overflow-y-scroll px-px">
-                                        <h3 className="text-lg font-bold -mb-2">Recent Games</h3>
+                                        <h3 className="text-lg font-bold -mb-2">{getTranslation('redbull.modal.recentGames')}</h3>
 
-                                        <Field value={text} onChangeText={setText} placeholder="Search by opponent" />
+                                        <Field value={text} onChangeText={setText} placeholder={getTranslation('redbull.modal.searchOpponent')} />
 
                                         {isLoading || !data?.pages.length ? (
                                             <div className="flex items-center justify-center py-4">
@@ -486,9 +501,9 @@ export const PlayerModal = ({
                                                         size={32}
                                                     />
                                                 ) : !data ? (
-                                                    <p>Unable to fetch recent games</p>
+                                                    <p>{getTranslation('redbull.modal.unableRecent')}</p>
                                                 ) : (
-                                                    <p>No recent games</p>
+                                                    <p>{getTranslation('redbull.modal.noRecentGames')}</p>
                                                 )}
                                             </div>
                                         ) : (
@@ -526,7 +541,7 @@ export const PlayerModal = ({
                                                     hasNextPage && (
                                                         <div className="flex flex-row justify-center">
                                                             <Button className="mt-1" size="small" onPress={() => fetchNextPage()}>
-                                                                Load More
+                                                                {getTranslation('footer.loadMore')}
                                                             </Button>
                                                         </div>
                                                     )

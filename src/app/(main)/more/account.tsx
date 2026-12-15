@@ -99,7 +99,7 @@ export default function AccountPage() {
         try {
             await accountRefreshAvatar();
         } catch (error: any) {
-            showAlert('Error refreshing avatar', error.message);
+            showAlert(getTranslation('account.error.refreshAvatar'), error.message);
         }
         await authProfileQuery.refetch();
     };

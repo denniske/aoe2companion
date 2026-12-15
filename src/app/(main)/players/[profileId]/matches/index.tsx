@@ -9,12 +9,14 @@ import { LeaderboardsSelect } from '@app/components/select/leaderboards-select';
 import { Skeleton } from '@app/components/skeleton';
 import { useState } from 'react';
 import { View } from 'react-native';
+import { useTranslation } from '@app/helper/translate';
 
 type UserPageParams = {
     profileId: string;
 };
 
 export default function Matches() {
+    const getTranslation = useTranslation();
     const showTabBar = useShowTabBar();
     const params = useLocalSearchParams<UserPageParams>();
     const profileId = !Number.isInteger(Number(params.profileId)) ? NaN : Number(params.profileId);
@@ -34,8 +36,8 @@ export default function Matches() {
         <View className='py-4'>
             <Stack.Screen
                 options={{
-                    title: profile?.name ? 'Matches' : undefined,
-                    headerTitle: () => <HeaderTitle title={profile?.name ?? true} subtitle={profile?.name ? 'Matches' : null} />,
+                    title: profile?.name ? getTranslation('matches.title') : undefined,
+                    headerTitle: () => <HeaderTitle title={profile?.name ?? true} subtitle={profile?.name ? getTranslation('matches.title') : null} />,
                     header: (props) => <Header {...props} paramReplacements={{ profileId: profile?.name || null }} />,
                     headerRight: () =>
                         profile ? (

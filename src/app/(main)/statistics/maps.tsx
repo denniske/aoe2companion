@@ -15,6 +15,7 @@ import {
     WinRateHeatmap,
 } from '@app/components/stats-overview/stats-ui';
 import { Text } from '@app/components/text';
+import { useTranslation } from '@app/helper/translate';
 import ButtonPicker from '@app/view/components/button-picker';
 import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
@@ -24,6 +25,7 @@ const TILE_COUNT = 15;
 const CIV_OPTIONS = [10, 0];
 
 export default function MapsPage() {
+    const getTranslation = useTranslation();
     const { data, error } = useMeta('maps');
     const civStats = useMeta('civs');
     const [selectedChoice, setSelected] = useState<string | null>(null);
@@ -31,7 +33,7 @@ export default function MapsPage() {
 
     if (!data) {
         return (
-            <StatsPage title="Maps" description="How often each map is played, and which civilizations it favours.">
+            <StatsPage title={getTranslation('maps.title')} description={getTranslation('statistics.maps.description')}>
                 <MetaPlaceholder error={error} height={400} />
             </StatsPage>
         );
@@ -49,7 +51,7 @@ export default function MapsPage() {
     const ranked = data.mapCivs.filter((c) => c.map === selected?.map && c.games >= MIN_CELL_GAMES).sort((a, b) => b.winRate - a.winRate);
 
     return (
-        <StatsPage title="Maps" description="How often each map is played, and which civilizations it favours." matches={data.matches}>
+        <StatsPage title={getTranslation('maps.title')} description={getTranslation('statistics.maps.description')} matches={data.matches}>
             {/* Map tiles: pick one to see its civ ranking below. */}
             <View className="flex-row flex-wrap gap-3">
                 {data.maps.slice(0, TILE_COUNT).map((map) => {
@@ -84,20 +86,22 @@ export default function MapsPage() {
                         <View className="flex-1">
                             <Text variant="header-sm">{selected.mapName}</Text>
                             <Text variant="body-sm" color="subtle">
-                                {selected.games.toLocaleString()} games · {(selected.playRate * 100).toFixed(1)}% of all games
-                                {selected.avgDurationMinutes != null ? ` · average ${Math.round(selected.avgDurationMinutes)} minutes` : ''}
+                                {getTranslation('statistics.maps.mapGames', { games: selected.games.toLocaleString(), pct: (selected.playRate * 100).toFixed(1) })}
+                                {selected.avgDurationMinutes != null
+                                    ? ` · ${getTranslation('statistics.maps.avgMinutes', { n: Math.round(selected.avgDurationMinutes) })}`
+                                    : ''}
                             </Text>
                         </View>
                     </View>
                     {ranked.length < 2 ? (
                         <Text variant="body-sm" color="subtle">
-                            Not enough games on this map to rank civilizations.
+                            {getTranslation('statistics.maps.notEnoughGames')}
                         </Text>
                     ) : (
                         <View className="gap-6 md:flex-row">
                             {[
-                                { title: 'Best civs here', list: ranked.slice(0, 6) },
-                                { title: 'Worst civs here', list: ranked.slice(-6).reverse() },
+                                { title: getTranslation('statistics.maps.bestCivs'), list: ranked.slice(0, 6) },
+                                { title: getTranslation('statistics.maps.worstCivs'), list: ranked.slice(-6).reverse() },
                             ].map(({ title, list }) => (
                                 <View key={title} className="flex-1">
                                     <Text variant="label-xs" color="subtle" className="uppercase mb-1">
@@ -122,15 +126,20 @@ export default function MapsPage() {
                 </Card>
             )}
 
-            <SectionTitle title="Map × civilization table" />
+            <SectionTitle title={getTranslation('statistics.maps.table')} />
             <View className="flex-row flex-wrap gap-3 items-center">
-                <ButtonPicker value={civCount} values={CIV_OPTIONS} formatter={(v) => (v === 0 ? 'All civs' : `${v} civs`)} onSelect={setCivCount} />
+                <ButtonPicker
+                    value={civCount}
+                    values={CIV_OPTIONS}
+                    formatter={(v) => (v === 0 ? getTranslation('statistics.matchups.allCivs') : getTranslation('statistics.matchups.civsCount', { value: v }))}
+                    onSelect={setCivCount}
+                />
                 <View className="flex-1" />
                 <EdgeLegend />
             </View>
             <Card direction="vertical">
                 <Text variant="body-xs" color="subtle">
-                    Empty cells have fewer than {MIN_CELL_GAMES} games.
+                    {getTranslation('statistics.maps.emptyHint', { n: MIN_CELL_GAMES })}
                 </Text>
                 <WinRateHeatmap<string, string>
                     rows={maps}

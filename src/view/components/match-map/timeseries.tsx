@@ -9,6 +9,7 @@ import { Text } from '@app/components/text';
 import { Icon } from '@app/components/icon';
 import { faInfoCircle } from '@fortawesome/sharp-solid-svg-icons';
 import { showAlert } from '@app/helper/alert';
+import { useTranslation } from '@app/helper/translate';
 
 interface Props {
     teams: ILegendInfo;
@@ -19,6 +20,7 @@ interface Props {
 }
 
 export default function Timeseries({ teams, metric, title, description, explanation }: Props) {
+    const getTranslation = useTranslation();
 
     const series = useMemo<ChartSeries[]>(() => {
         if (!teams) return [];
@@ -37,7 +39,7 @@ export default function Timeseries({ teams, metric, title, description, explanat
     }, [teams, metric]);
 
     const showExplanation = () => {
-        showAlert(title, explanation || 'No additional explanation available.');
+        showAlert(title, explanation || getTranslation('matchanalysis.noExplanation'));
     };
 
     const hasData = series.some((s) => s.data.length > 0);

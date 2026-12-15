@@ -4,6 +4,7 @@ import Badge from './badge';
 import { discordOnline } from '../../../api/following';
 import { openLink } from '../../../helper/url';
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from '@app/helper/translate';
 
 interface Props {
     invitation: string;
@@ -11,6 +12,7 @@ interface Props {
 }
 
 export default function DiscordBadge(props: Props) {
+    const getTranslation = useTranslation();
     const { invitationUrl, invitation } = props;
 
     const { data: info } = useQuery({
@@ -21,7 +23,7 @@ export default function DiscordBadge(props: Props) {
 
     let content = undefined;
     if (info?.approximate_presence_count) {
-        content = `${info?.approximate_presence_count} online`;
+        content = getTranslation('badge.online', { n: info?.approximate_presence_count });
     }
 
     return (

@@ -1,5 +1,6 @@
 import { ScrollView } from '@app/components/scroll-view';
 import { Text } from '@app/components/text';
+import { useTranslation } from '@app/helper/translate';
 import { Stack } from 'expo-router';
 import React from 'react';
 import { View } from 'react-native';
@@ -13,18 +14,22 @@ export const StatsPage: React.FC<{ title: string; description: string; matches?:
     matches,
     mirrorsExcluded = true,
     children,
-}) => (
-    <ScrollView contentContainerClassName="py-4 gap-4 px-4">
-        <Stack.Screen options={{ title }} />
-        <View className="gap-1">
-            <Text variant="body" color="subtle">
-                {description}
-            </Text>
-            <Text variant="body-xs" color="subtle">
-                Ranked 1v1 · last 30 days{matches ? ` · ${matches.toLocaleString()} matches` : ''}
-                {mirrorsExcluded ? ' · mirror matches excluded' : ''}
-            </Text>
-        </View>
-        {children}
-    </ScrollView>
-);
+}) => {
+    const getTranslation = useTranslation();
+    return (
+        <ScrollView contentContainerClassName="py-4 gap-4 px-4">
+            <Stack.Screen options={{ title }} />
+            <View className="gap-1">
+                <Text variant="body" color="subtle">
+                    {description}
+                </Text>
+                <Text variant="body-xs" color="subtle">
+                    {getTranslation('statistics.scope.ranked1v1Last30')}
+                    {matches ? ` · ${getTranslation('statistics.scope.matchCount', { matches: matches.toLocaleString() })}` : ''}
+                    {mirrorsExcluded ? ` · ${getTranslation('statistics.scope.mirrorsExcluded')}` : ''}
+                </Text>
+            </View>
+            {children}
+        </ScrollView>
+    );
+};

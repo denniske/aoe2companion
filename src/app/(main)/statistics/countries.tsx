@@ -3,6 +3,7 @@ import { useMeta } from '@app/api/meta';
 import { StatsPage } from '@app/components/stats-overview/stats-page';
 import { MetaPlaceholder, pct, ShareBar } from '@app/components/stats-overview/stats-ui';
 import { Text } from '@app/components/text';
+import { useTranslation } from '@app/helper/translate';
 import { getCountryName } from '@app/helper/flags';
 import ButtonPicker from '@app/view/components/button-picker';
 import { CountryImage } from '@app/view/components/country-image';
@@ -12,16 +13,21 @@ import React, { useState } from 'react';
 import { View } from 'react-native';
 
 type SortKey = 'players' | 'games' | 'avgRating';
-const SORT_LABELS: Record<SortKey, string> = { players: 'Players', games: 'Games', avgRating: 'Avg rating' };
+const SORT_LABEL_KEY: Record<SortKey, string> = {
+    players: 'statistics.rating.colPlayers',
+    games: 'statistics.rating.colGames',
+    avgRating: 'statistics.rating.colAvgRating',
+};
 
 export default function CountriesPage() {
+    const getTranslation = useTranslation();
     const { data, error } = useMeta('countries');
     const [sort, setSort] = useState<SortKey>('players');
-    const description = 'Where ranked 1v1 players come from and how they perform. The top 100 countries by players.';
+    const description = getTranslation('statistics.countries.description');
 
     if (!data) {
         return (
-            <StatsPage title="Countries" description={description} mirrorsExcluded={false}>
+            <StatsPage title={getTranslation('statistics.countries.title')} description={description} mirrorsExcluded={false}>
                 <MetaPlaceholder error={error} height={400} />
             </StatsPage>
         );
@@ -31,9 +37,9 @@ export default function CountriesPage() {
     const max = Math.max(...rows.map((r) => r[sort] ?? 0));
 
     return (
-        <StatsPage title="Countries" description={description} mirrorsExcluded={false}>
+        <StatsPage title={getTranslation('statistics.countries.title')} description={description} mirrorsExcluded={false}>
             <View className="flex-row">
-                <ButtonPicker value={sort} values={Object.keys(SORT_LABELS) as SortKey[]} formatter={(key) => SORT_LABELS[key]} onSelect={setSort} />
+                <ButtonPicker value={sort} values={Object.keys(SORT_LABEL_KEY) as SortKey[]} formatter={(key) => getTranslation(SORT_LABEL_KEY[key] as any)} onSelect={setSort} />
             </View>
             <Card direction="vertical" className="gap-0">
                 {/* The extra columns only fit from md up; a phone keeps flag, name and the sorted value. */}
@@ -42,25 +48,25 @@ export default function CountriesPage() {
                         #
                     </Text>
                     <Text variant="label-xs" color="subtle" className="flex-1">
-                        Country
+                        {getTranslation('statistics.countries.colCountry')}
                     </Text>
                     <Text variant="label-xs" color="subtle" className="hidden md:flex w-20" align="right">
-                        Players
+                        {getTranslation('statistics.rating.colPlayers')}
                     </Text>
                     <Text variant="label-xs" color="subtle" className="hidden md:flex w-20" align="right">
-                        Games
+                        {getTranslation('statistics.rating.colGames')}
                     </Text>
                     <Text variant="label-xs" color="subtle" className="hidden md:flex w-20" align="right">
-                        Avg rating
+                        {getTranslation('statistics.rating.colAvgRating')}
                     </Text>
                     <Text variant="label-xs" color="subtle" className="hidden md:flex w-16" align="right">
-                        Win %
+                        {getTranslation('statistics.countries.colWinRate')}
                     </Text>
                     <Text variant="label-xs" color="subtle" className="hidden md:flex w-16" align="right">
-                        Duration
+                        {getTranslation('statistics.countries.colDuration')}
                     </Text>
                     <Text variant="label-xs" color="subtle" className="md:hidden w-24" align="right">
-                        {SORT_LABELS[sort]}
+                        {getTranslation(SORT_LABEL_KEY[sort] as any)}
                     </Text>
                 </View>
                 {rows.map((row, i) => (

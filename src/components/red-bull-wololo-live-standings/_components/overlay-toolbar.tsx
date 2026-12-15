@@ -5,12 +5,14 @@ import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { faBorderBottom, faBorderCenterH, faBorderCenterV, faBorderLeft, faBorderRight, faBorderTop, faClipboard } from '@fortawesome/sharp-solid-svg-icons';
 import cn from 'classnames';
 import { Button } from '@app/components/button';
+import { useTranslation } from '@app/helper/translate';
 
 export type OverlayToolbarOptions = ('horizontal' | 'vertical' | 'scale' | 'padding' | 'count' | 'speed')[];
 
 export const OverlayToolbar: React.FC<{ options: OverlayToolbarOptions }> = ({ options }) => {
     const { hideToolbar, setProps, ...params } = useToolbarProps();
     const { vertical } = params;
+    const getTranslation = useTranslation();
 
     if (hideToolbar) {
         return null;
@@ -24,11 +26,11 @@ export const OverlayToolbar: React.FC<{ options: OverlayToolbarOptions }> = ({ o
             {options.includes('horizontal') && (
                 <AlignmentSelector
                     value="horizontal"
-                    label="Horizontal Align"
+                    label={getTranslation('redbull.overlay.toolbar.horizontal')}
                     options={[
-                        { icon: faBorderLeft, label: 'Left', value: 'left' },
-                        { icon: faBorderCenterV, label: 'Center', value: 'center' },
-                        { icon: faBorderRight, label: 'Right', value: 'right' },
+                        { icon: faBorderLeft, label: getTranslation('redbull.overlay.toolbar.left'), value: 'left' },
+                        { icon: faBorderCenterV, label: getTranslation('redbull.overlay.toolbar.center'), value: 'center' },
+                        { icon: faBorderRight, label: getTranslation('redbull.overlay.toolbar.right'), value: 'right' },
                     ]}
                 />
             )}
@@ -36,23 +38,23 @@ export const OverlayToolbar: React.FC<{ options: OverlayToolbarOptions }> = ({ o
             {options.includes('vertical') && (
                 <AlignmentSelector
                     value="vertical"
-                    label="Vertical Align"
+                    label={getTranslation('redbull.overlay.toolbar.vertical')}
                     options={[
-                        { icon: faBorderTop, label: 'Top', value: 'top' },
-                        { icon: faBorderCenterH, label: 'Center', value: 'center' },
-                        { icon: faBorderBottom, label: 'Bottom', value: 'bottom' },
+                        { icon: faBorderTop, label: getTranslation('redbull.overlay.toolbar.top'), value: 'top' },
+                        { icon: faBorderCenterH, label: getTranslation('redbull.overlay.toolbar.center'), value: 'center' },
+                        { icon: faBorderBottom, label: getTranslation('redbull.overlay.toolbar.bottom'), value: 'bottom' },
                     ]}
                 />
             )}
 
-            {options.includes('scale') && <RangeSelector label="Scale" value="scale" min={0.25} max={5} step={0.25} />}
-            {options.includes('padding') && <RangeSelector label="Padding" value="padding" min={0} max={100} step={1} />}
-            {options.includes('count') && <RangeSelector label="Count" value="count" min={4} max={50} step={1} />}
-            {options.includes('speed') && <RangeSelector label="Speed" value="speed" min={0.25} max={4.75} step={0.25} />}
+            {options.includes('scale') && <RangeSelector label={getTranslation('redbull.overlay.toolbar.scale')} value="scale" min={0.25} max={5} step={0.25} />}
+            {options.includes('padding') && <RangeSelector label={getTranslation('redbull.overlay.toolbar.padding')} value="padding" min={0} max={100} step={1} />}
+            {options.includes('count') && <RangeSelector label={getTranslation('redbull.overlay.toolbar.count')} value="count" min={4} max={50} step={1} />}
+            {options.includes('speed') && <RangeSelector label={getTranslation('redbull.overlay.toolbar.speed')} value="speed" min={0.25} max={4.75} step={0.25} />}
 
             <div className="flex flex-row items-center justify-end flex-1 gap-8 self-stretch">
                 <Button className="bg-transparent! hover:underline" onPress={() => setProps(defaultOverlayToolbarProps)}>
-                    Reset
+                    {getTranslation('redbull.overlay.toolbar.reset')}
                 </Button>
                 <Button
                     icon={faClipboard}
@@ -71,7 +73,7 @@ export const OverlayToolbar: React.FC<{ options: OverlayToolbarOptions }> = ({ o
                         );
                     }}
                 >
-                    Copy Link
+                    {getTranslation('redbull.overlay.toolbar.copyLink')}
                 </Button>
             </div>
         </div>

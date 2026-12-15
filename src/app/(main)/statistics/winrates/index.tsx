@@ -91,7 +91,8 @@ export default function WinratesPage() {
             </View>
 
             <Text variant="body-sm" color="subtle" className="px-4 pb-4 text-center">
-                Ranked 1v1 · last 30 days{data?.matches ? ` · ${data.matches.toLocaleString()} matches` : ''}
+                {getTranslation('statistics.scope.ranked1v1Last30')}
+                {data?.matches ? ` · ${getTranslation('statistics.scope.matchCount', { matches: data.matches.toLocaleString() })}` : ''}
             </Text>
         </ScrollView>
     );

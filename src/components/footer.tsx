@@ -84,7 +84,7 @@ export const Footer: React.FC = () => {
 
             <View className={cn(containerClassName, 'py-4 web:max-w-3xl! justify-center')}>
                 <Text variant="body-sm" color="subtle" align="center" className="inline-block">
-                    Age of Empires II© Microsoft Corporation. {appConfig.hostAoeCompanion} was created under Microsoft's "
+                    {getTranslation('legal.disclaimer.prefix', { app: appConfig.hostAoeCompanion })}
                     <ExpoLink
                         className="text-subtle underline"
                         target="_blank"
@@ -93,11 +93,11 @@ export const Footer: React.FC = () => {
                     >
                         Game Content Usage Rules
                     </ExpoLink>
-                    " using assets from{' '}
+                    {getTranslation('legal.disclaimer.middle')}
                     <ExpoLink className="text-subtle underline" target="_blank" href={appConfig.ms.url as Href} rel="noreferrer noopener">
                         {appConfig.ms.name}
                     </ExpoLink>
-                    , and it is not endorsed by or affiliated with Microsoft.
+                    {getTranslation('legal.disclaimer.suffix')}
                 </Text>
             </View>
         </View>

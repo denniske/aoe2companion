@@ -19,6 +19,25 @@ import { useTranslation } from '@app/helper/translate';
 import { showAlert } from '@app/helper/alert';
 import { AvailableMainPage, availableMainPages } from '@app/helper/routing';
 
+// Route slugs are kept as-is; only the display label in the picker is translated.
+const mainPageLabelKeys: Record<string, string> = {
+    '/': 'home.title',
+    '/matches': 'matches.title',
+    '/matches/lobbies': 'lobbies.title',
+    '/matches/live': 'ongoing.title',
+    '/matches/live/competitive': 'competitive.title',
+    '/explore': 'explore.title',
+    '/explore/civilizations': 'civs.title',
+    '/explore/units': 'explore.units',
+    '/explore/buildings': 'explore.buildings',
+    '/explore/technologies': 'explore.technologies',
+    '/explore/build-orders': 'explore.buildorders',
+    '/explore/tips': 'tips.title',
+    '/statistics': 'statistics.title',
+    '/competitive': 'competitive.title',
+    '/competitive/tournaments': 'tournaments.title',
+};
+
 // Throwing directly inside a try/catch makes React Compiler bail out on the whole
 // component. Raising from a helper behaves identically — the catch still handles
 // it — while staying compilable.
@@ -284,15 +303,16 @@ export default function SettingsPage() {
                             divider={divider}
                             value={account?.mainPage || '/'}
                             values={availableMainPages as any}
-                            formatter={(value) =>
-                                value === '/'
-                                    ? 'Home'
+                            formatter={(value) => {
+                                const labelKey = mainPageLabelKeys[value];
+                                return labelKey
+                                    ? getTranslation(labelKey as any)
                                     : value
                                           .split('/')
                                           .map((segment) => capitalize(segment.replace('-', ' ')))
                                           .filter((segment) => segment)
-                                          .join(' > ')
-                            }
+                                          .join(' > ');
+                            }}
                             onSelect={onMainPageSelected}
                         />
                     </View>

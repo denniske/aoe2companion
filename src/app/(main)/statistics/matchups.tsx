@@ -5,6 +5,7 @@ import { cellLookup, indexBy } from '@app/components/stats-overview/meta-helpers
 import { StatsPage } from '@app/components/stats-overview/stats-page';
 import { BalanceBar, CivIcon, EdgeLegend, EdgeText, MetaPlaceholder, SectionTitle, WinRateHeatmap } from '@app/components/stats-overview/stats-ui';
 import { Text } from '@app/components/text';
+import { useTranslation } from '@app/helper/translate';
 import ButtonPicker from '@app/view/components/button-picker';
 import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
@@ -28,6 +29,7 @@ const MatchupRow: React.FC<{ civ?: MetaCiv; winRate: number; games: number }> = 
 );
 
 export default function MatchupsPage() {
+    const getTranslation = useTranslation();
     const { data, error } = useMeta('matchups');
     const [top, setTop] = useState(10);
     const [search, setSearch] = useState('');
@@ -37,7 +39,7 @@ export default function MatchupsPage() {
 
     if (!data) {
         return (
-            <StatsPage title="Civ Matchups" description="How each civilization does against every other one.">
+            <StatsPage title={getTranslation('statistics.matchups.title')} description={getTranslation('statistics.matchups.description')}>
                 <MetaPlaceholder error={error} height={400} />
             </StatsPage>
         );
@@ -55,7 +57,7 @@ export default function MatchupsPage() {
     const wins = focusGames.reduce((sum, m) => sum + m.wins, 0);
 
     return (
-        <StatsPage title="Civ Matchups" description="How each civilization does against every other one." matches={data.matches}>
+        <StatsPage title={getTranslation('statistics.matchups.title')} description={getTranslation('statistics.matchups.description')} matches={data.matches}>
             <Card direction="vertical" className="gap-4">
                 {/* Reversed column on mobile puts the picker above the chosen civ; from md up it sits to the right. */}
                 <View className="flex-col-reverse gap-4 md:flex-row md:items-center">
@@ -65,17 +67,17 @@ export default function MatchupsPage() {
                             <Text variant="header-sm">{civById.get(focus)?.civName}</Text>
                             <View className="flex-row items-center gap-2">
                                 <Text variant="body-sm" color="subtle">
-                                    Overall
+                                    {getTranslation('statistics.matchups.overall')}
                                 </Text>
                                 {games > 0 && <EdgeText winRate={wins / games} />}
                                 <Text variant="body-sm" color="subtle">
-                                    · {games.toLocaleString()} games
+                                    {getTranslation('statistics.matchups.gamesCount', { games: games.toLocaleString() })}
                                 </Text>
                             </View>
                         </View>
                     </View>
                     <View className="w-full md:w-72">
-                        <Field value={search} onChangeText={setSearch} placeholder="Pick another civilization" type="search" />
+                        <Field value={search} onChangeText={setSearch} placeholder={getTranslation('statistics.matchups.pickAnother')} type="search" />
                         {matches.length > 0 && (
                             <View className="flex-row flex-wrap gap-1 mt-2">
                                 {matches.map((civ) => (
@@ -98,7 +100,7 @@ export default function MatchupsPage() {
                 <View className="gap-6 md:flex-row">
                     <View className="flex-1">
                         <Text variant="label-xs" color="subtle" className="uppercase mb-1">
-                            Favoured against
+                            {getTranslation('statistics.matchups.favouredAgainst')}
                         </Text>
                         {ranked.slice(0, 6).map((m) => (
                             <MatchupRow key={m.opponent} civ={civById.get(m.opponent)} winRate={m.winRate} games={m.games} />
@@ -106,7 +108,7 @@ export default function MatchupsPage() {
                     </View>
                     <View className="flex-1">
                         <Text variant="label-xs" color="subtle" className="uppercase mb-1">
-                            Struggles against
+                            {getTranslation('statistics.matchups.strugglesAgainst')}
                         </Text>
                         {ranked
                             .slice(-6)
@@ -118,15 +120,19 @@ export default function MatchupsPage() {
                 </View>
             </Card>
 
-            <SectionTitle title="Matchup table" />
+            <SectionTitle title={getTranslation('statistics.matchups.table')} />
             <View className="flex-row flex-wrap gap-3 items-center justify-between">
-                <ButtonPicker value={top} values={TOP_OPTIONS} formatter={(value) => (value === 0 ? 'All civs' : `${value} civs`)} onSelect={setTop} />
+                <ButtonPicker
+                    value={top}
+                    values={TOP_OPTIONS}
+                    formatter={(value) => (value === 0 ? getTranslation('statistics.matchups.allCivs') : getTranslation('statistics.matchups.civsCount', { value }))}
+                    onSelect={setTop}
+                />
                 <EdgeLegend />
             </View>
             <Card direction="vertical">
                 <Text variant="body-xs" color="subtle">
-                    Rows are the player's civ, columns the opponent's. Tap a row to put that civ in the spotlight. Empty cells have fewer than{' '}
-                    {MIN_CELL_GAMES} games.
+                    {getTranslation('statistics.matchups.tableHint', { n: MIN_CELL_GAMES })}
                 </Text>
                 <WinRateHeatmap<string, string>
                     rows={civs}

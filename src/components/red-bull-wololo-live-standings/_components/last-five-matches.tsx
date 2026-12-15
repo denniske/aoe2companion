@@ -5,11 +5,13 @@ import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { clone, reverse } from 'lodash';
 import { MatchCard } from './match-card';
 import { useMemo } from 'react';
+import { getTranslationInternal } from '@app/helper/translate';
 
 export const formatStreak = (streak: number) => {
-    const streakText = streak > 0 ? 'Win' : 'Loss';
-
-    return `${Math.abs(streak)} ${streakText} Streak`;
+    const abs = Math.abs(streak);
+    return streak > 0
+        ? getTranslationInternal('profilecard.streak.winning', { count: abs })
+        : getTranslationInternal('profilecard.streak.losing', { count: abs });
 };
 
 export const formatStreakShort = (streak: number) => (streak > 0 ? `+${streak}` : `${streak}`);

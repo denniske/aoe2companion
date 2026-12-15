@@ -412,13 +412,13 @@ export default function TournamentDetail() {
 
                                 {!!(tournament.prizePool) && (
                                     <Text variant="label-lg" align="center">
-                                        Prize Pool - {formatPrizePool(tournament.prizePool)}
+                                        {getTranslation('tournaments.prizepool')} - {formatPrizePool(tournament.prizePool)}
                                     </Text>
                                 )}
 
                                 {!!(tournament.tier) && (
                                     <Text variant="label-lg" align="center">
-                                        Tier - {formatTier(tournament.tier)}
+                                        {getTranslation('tournaments.tier.heading')} - {formatTier(tournament.tier)}
                                     </Text>
                                 )}
 

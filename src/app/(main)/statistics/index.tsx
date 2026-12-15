@@ -38,10 +38,10 @@ export default function StatisticsPage() {
             </View>
 
             <SectionTitle
-                title="Meta"
+                title={getTranslation('statistics.meta.title')}
                 right={
                     <Text variant="body-xs" color="subtle">
-                        Ranked 1v1 · last 30 days
+                        {getTranslation('statistics.scope.ranked1v1Last30')}
                     </Text>
                 }
             />

@@ -63,6 +63,7 @@ const mappingIconName: Record<string, IconDefinition> = {
 
 function LeaderboardRow1({ data }: ILeaderboardRowProps) {
     const theme = useAppTheme();
+    const getTranslation = useTranslation();
     const [streakWidth, setStreakWidth] = useState(0)
 
     const leaderboardInfo = data;
@@ -101,20 +102,20 @@ function LeaderboardRow1({ data }: ILeaderboardRowProps) {
             <View className="flex-col min-w-12">
                 <Text variant="label" color="brand">{leaderboardInfo.rating}</Text>
                 <Text variant="body-xs" numberOfLines={1}>
-                    max {leaderboardInfo.maxRating}
+                    {getTranslation('main.profile.heading.max')} {leaderboardInfo.maxRating}
                 </Text>
             </View>
 
             <View className="flex-col min-w-10">
                 <Text variant="body">{leaderboardInfo.games}</Text>
                 <Text variant="body-xs" numberOfLines={1}>
-                    games
+                    {getTranslation('main.profile.heading.games')}
                 </Text>
             </View>
 
             <View className="flex-col min-w-9">
                 <Text variant="body">{((leaderboardInfo?.wins / leaderboardInfo?.games) * 100).toFixed(0)} %</Text>
-                <Text variant="body-xs">wins</Text>
+                <Text variant="body-xs">{getTranslation('main.profile.heading.won')}</Text>
             </View>
 
             <View className="flex-row flex-1">
