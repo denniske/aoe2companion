@@ -267,17 +267,17 @@ export function getAttackBonuses(params: GetDataParams) {
     const data = getData(params);
     const eliteData = params.unitId ? getEliteData(getUnitLineIdForUnit(params.unitId)) : null;
 
-    const attackBonuses = data.Attacks.filter((a) => a.Amount !== 0 && !attackClasses.includes(getUnitClassName(a.Class as UnitClassNumber))).map(
+    const attackBonuses = data.Attacks.filter((a) => a.Amount !== 0 && !attackClasses.includes(a.Class)).map(
         (a) => a.Class
     );
     const attackBonusesElite =
-        eliteData?.Attacks.filter((a) => a.Amount !== 0 && !attackClasses.includes(getUnitClassName(a.Class as UnitClassNumber))).map(
+        eliteData?.Attacks.filter((a) => a.Amount !== 0 && !attackClasses.includes(a.Class)).map(
             (a) => a.Class
         ) ?? [];
 
     const upgradeByAgeData = getUpgradeByAgeData(params);
     const ageUpgradeAttackBonuses = (age: Age) =>
-        upgradeByAgeData?.[age]?.Attacks?.filter((a) => a.Amount > 0 && !attackClasses.includes(getUnitClassName(a.Class as UnitClassNumber))).map(
+        upgradeByAgeData?.[age]?.Attacks?.filter((a) => a.Amount > 0 && !attackClasses.includes(a.Class)).map(
             (a) => a.Class
         ) || [];
 
@@ -292,7 +292,7 @@ export function getAttackBonuses(params: GetDataParams) {
 
 export function getArmourClasses(params: GetDataParams) {
     const data = getData(params);
-    return data.Armours.filter((a) => !hiddenArmourClasses.includes(getUnitClassName(a.Class as UnitClassNumber)));
+    return data.Armours.filter((a) => !hiddenArmourClasses.includes(a.Class));
 }
 
 function formatChargeType(getTranslation: IGetTranslation, chargeType: number) {

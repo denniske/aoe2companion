@@ -4117,20 +4117,20 @@ const unitClasses = {
     60: 'longrangewarship',
 } as const;
 
-export const attackClasses = [
-    'Melee',
-    'Pierce',
+export const attackClasses: number[] = [
+    4, // melee
+    3, // pierce
 ];
 
-export const hiddenArmourClasses = [
-    'Melee',
-    'Pierce',
-    'FE Predator Animals',
-    'Trees',
-    'Boars',
-    'Anti-Leitis',
-    'Organ Gun Damage',
-    'Heroes and Kings',
+export const hiddenArmourClasses: number[] = [
+    4, // melee
+    3, // pierce
+    14, // fepredatoranimals
+    18, // trees
+    24, // boars
+    31, // antileitis
+    33, // organgundamage
+    36, // heroesandkings
 ];
 
 export type UnitClassNumber = keyof typeof unitClasses;
