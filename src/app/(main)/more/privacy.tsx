@@ -23,171 +23,185 @@ export default function PrivacyPage() {
             <Stack.Screen options={{ title: getTranslation('privacy.title') }} />
 
             <Text className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                {getTranslation('privacy.effectiveDate')}
+                Effective date: October 03, 2019
             </Text>
 
             <Text className="text-base text-gray-800 dark:text-gray-300 mb-4">
-                {getTranslation('privacy.intro', { GAME })}
+                {GAME} ("us", "we", or "our") operates the {GAME} mobile application
+                (hereinafter referred to as the "Service").
             </Text>
 
             <Text className="text-base text-gray-800 dark:text-gray-300 mb-4">
-                {getTranslation('privacy.inform.before', { GAME })}
-                <LinkText url="https://www.termsfeed.com/">TermsFeed</LinkText>
-                {getTranslation('privacy.inform.after')}
+                This page informs you of our policies regarding the collection, use, and
+                disclosure of personal data when you use our Service and the choices you
+                have associated with that data. The Privacy Policy for {GAME} has been
+                created with the help of{" "}
+                <LinkText url="https://www.termsfeed.com/">TermsFeed</LinkText>.
             </Text>
 
             <Text className="text-base text-gray-800 dark:text-gray-300 mb-6">
-                {getTranslation('privacy.useData')}
+                We use your data to provide and improve the Service. By using the Service,
+                you agree to the collection and use of information in accordance with this
+                policy.
             </Text>
 
             {/* Definitions */}
-            <Text className="text-black dark:text-white text-xl font-bold mb-3">{getTranslation('privacy.definitions.title')}</Text>
+            <Text className="text-black dark:text-white text-xl font-bold mb-3">Definitions</Text>
 
             <View className="mb-4 space-y-2">
-                <Text className="text-black dark:text-white font-semibold">{getTranslation('privacy.def.service.title')}</Text>
+                <Text className="text-black dark:text-white font-semibold">Service</Text>
                 <Text className="text-gray-700 dark:text-gray-300">
-                    {getTranslation('privacy.def.service.body', { GAME })}
+                    Service is the {GAME} mobile application operated by {GAME}
                 </Text>
 
-                <Text className="text-black dark:text-white font-semibold">{getTranslation('privacy.def.personal.title')}</Text>
+                <Text className="text-black dark:text-white font-semibold">Personal Data</Text>
                 <Text className="text-gray-700 dark:text-gray-300">
-                    {getTranslation('privacy.def.personal.body')}
+                    Personal Data means data about a living individual who can be identified
+                    from those data.
                 </Text>
 
-                <Text className="text-black dark:text-white font-semibold">{getTranslation('privacy.def.usage.title')}</Text>
+                <Text className="text-black dark:text-white font-semibold">Usage Data</Text>
                 <Text className="text-gray-700 dark:text-gray-300">
-                    {getTranslation('privacy.def.usage.body')}
+                    Usage Data is data collected automatically from the Service.
                 </Text>
 
-                <Text className="text-black dark:text-white font-semibold">{getTranslation('privacy.def.cookies.title')}</Text>
+                <Text className="text-black dark:text-white font-semibold">Cookies</Text>
                 <Text className="text-gray-700 dark:text-gray-300">
-                    {getTranslation('privacy.def.cookies.body')}
+                    Cookies are small files stored on your device.
                 </Text>
             </View>
 
             {/* Information Collection */}
             <Text className="text-black dark:text-white text-xl font-bold mb-3">
-                {getTranslation('privacy.collection.title')}
+                Information Collection and Use
             </Text>
 
             <Text className="text-base text-gray-800 dark:text-gray-300 mb-4">
-                {getTranslation('privacy.collection.intro')}
+                We collect several different types of information for various purposes to
+                provide and improve our Service.
             </Text>
 
             <Text className="text-black dark:text-white text-lg font-semibold mb-2">
-                {getTranslation('privacy.collection.types')}
+                Types of Data Collected
             </Text>
 
-            <Text className="text-black dark:text-white text-base font-semibold mb-1">{getTranslation('privacy.collection.personal.title')}</Text>
+            <Text className="text-black dark:text-white text-base font-semibold mb-1">Personal Data</Text>
             <Text className="text-gray-700 dark:text-gray-300 mb-2">
-                {getTranslation('privacy.collection.personal.body')}
+                While using our Service, we may ask you to provide certain personally
+                identifiable information.
             </Text>
 
             <Text className="ml-2 text-gray-700 dark:text-gray-300 mb-4">
-                {getTranslation('privacy.collection.cookiesUsage')}
+                • Cookies and Usage Data
             </Text>
 
-            <Text className="text-black dark:text-white text-base font-semibold mb-1">{getTranslation('privacy.collection.usage.title')}</Text>
+            <Text className="text-black dark:text-white text-base font-semibold mb-1">Usage Data</Text>
             <Text className="text-gray-700 dark:text-gray-300 mb-4">
-                {getTranslation('privacy.collection.usage.body')}
+                We may collect information such as device type, unique device ID, IP
+                address, operating system, and diagnostics.
             </Text>
 
             {/* Cookies */}
             <Text className="text-black dark:text-white text-base font-semibold mb-1">
-                {getTranslation('privacy.collection.tracking.title')}
+                Tracking & Cookies Data
             </Text>
             <Text className="text-gray-700 dark:text-gray-300 mb-2">
-                {getTranslation('privacy.collection.tracking.body')}
+                We use cookies and similar tracking technologies to track activity on our
+                Service.
             </Text>
 
             <Text className="text-gray-700 dark:text-gray-300 mb-2">
-                {getTranslation('privacy.collection.cookieExamples')}
+                Examples of Cookies we use:
             </Text>
 
-            <Text className="ml-2 text-gray-700 dark:text-gray-300">{getTranslation('privacy.cookie.session')}</Text>
-            <Text className="ml-2 text-gray-700 dark:text-gray-300">{getTranslation('privacy.cookie.preference')}</Text>
-            <Text className="ml-2 text-gray-700 dark:text-gray-300 mb-4">{getTranslation('privacy.cookie.security')}</Text>
+            <Text className="ml-2 text-gray-700 dark:text-gray-300">• Session Cookies</Text>
+            <Text className="ml-2 text-gray-700 dark:text-gray-300">• Preference Cookies</Text>
+            <Text className="ml-2 text-gray-700 dark:text-gray-300 mb-4">• Security Cookies</Text>
 
             {/* Google OAuth */}
             <Text className="text-black dark:text-white text-base font-semibold mb-1">
-                {getTranslation('privacy.google.title')}
+                Google OAuth / YouTube Account
             </Text>
             <Text className="text-gray-700 dark:text-gray-300 mb-4">
-                {getTranslation('privacy.google.body')}
+                The Service allows users to optionally connect their Google account to
+                display a YouTube badge and channel link.
             </Text>
 
-            <Text className="text-black dark:text-white font-semibold mb-1">{getTranslation('privacy.google.accessed.title')}</Text>
-            <Text className="ml-2 text-gray-700 dark:text-gray-300">{getTranslation('privacy.google.accessed.id')}</Text>
-            <Text className="ml-2 text-gray-700 dark:text-gray-300">{getTranslation('privacy.google.accessed.name')}</Text>
+            <Text className="text-black dark:text-white font-semibold mb-1">Data Accessed from Google</Text>
+            <Text className="ml-2 text-gray-700 dark:text-gray-300">• YouTube channel ID</Text>
+            <Text className="ml-2 text-gray-700 dark:text-gray-300">• YouTube channel name</Text>
             <Text className="ml-2 text-gray-700 dark:text-gray-300 mb-4">
-                {getTranslation('privacy.google.accessed.url')}
+                • Public YouTube channel URL
             </Text>
 
-            <Text className="text-black dark:text-white font-semibold mb-1">{getTranslation('privacy.google.use.title')}</Text>
+            <Text className="text-black dark:text-white font-semibold mb-1">Use of Google / YouTube Data</Text>
             <Text className="text-gray-700 dark:text-gray-300 mb-4">
-                {getTranslation('privacy.google.use.body')}
+                Data is used exclusively to display a YouTube badge and profile link.
             </Text>
 
-            <Text className="text-black dark:text-white font-semibold mb-1">{getTranslation('privacy.google.retention.title')}</Text>
+            <Text className="text-black dark:text-white font-semibold mb-1">Data Retention</Text>
             <Text className="text-gray-700 dark:text-gray-300 mb-4">
-                {getTranslation('privacy.google.retention.body')}
+                YouTube data is stored only while the account connection is active.
             </Text>
 
-            <Text className="text-black dark:text-white font-semibold mb-1">{getTranslation('privacy.google.deletion.title')}</Text>
+            <Text className="text-black dark:text-white font-semibold mb-1">Data Deletion</Text>
             <Text className="text-gray-700 dark:text-gray-300 mb-4">
-                {getTranslation('privacy.google.deletion.body')}
+                Users may delete their Google / YouTube data at any time by clicking the "Unlink Youtube Account" button in the Account Page.
             </Text>
 
-            <Text className="text-black dark:text-white font-semibold mb-1">{getTranslation('privacy.google.sharing.title')}</Text>
+            <Text className="text-black dark:text-white font-semibold mb-1">Sharing and Disclosure of Google User Data</Text>
             <Text className="text-gray-700 dark:text-gray-300 mb-4">
-                {getTranslation('privacy.google.sharing.body')}
+                We do not transfer or disclose your information to third parties for purposes other than the ones provided.
             </Text>
 
-            <Text className="text-black dark:text-white font-semibold mb-1">{getTranslation('privacy.protection.title')}</Text>
+            <Text className="text-black dark:text-white font-semibold mb-1">Protection of your information</Text>
             <Text className="text-gray-700 dark:text-gray-300 mb-4">
-                {getTranslation('privacy.protection.body')}
+                Security procedures are in place to protect the confidentiality of your data
             </Text>
 
             {/* Use of Data */}
-            <Text className="text-black dark:text-white text-xl font-bold mb-3">{getTranslation('privacy.use.title')}</Text>
-            <Text className="ml-2 text-gray-700 dark:text-gray-300">{getTranslation('privacy.use.provide')}</Text>
-            <Text className="ml-2 text-gray-700 dark:text-gray-300">{getTranslation('privacy.use.support')}</Text>
-            <Text className="ml-2 text-gray-700 dark:text-gray-300">{getTranslation('privacy.use.improve')}</Text>
+            <Text className="text-black dark:text-white text-xl font-bold mb-3">Use of Data</Text>
+            <Text className="ml-2 text-gray-700 dark:text-gray-300">• Provide and maintain the Service</Text>
+            <Text className="ml-2 text-gray-700 dark:text-gray-300">• Customer support</Text>
+            <Text className="ml-2 text-gray-700 dark:text-gray-300">• Improve the Service</Text>
             <Text className="ml-2 text-gray-700 dark:text-gray-300 mb-4">
-                {getTranslation('privacy.use.detect')}
+                • Detect and prevent technical issues
             </Text>
 
             {/* Security */}
-            <Text className="text-black dark:text-white text-xl font-bold mb-3">{getTranslation('privacy.security.title')}</Text>
+            <Text className="text-black dark:text-white text-xl font-bold mb-3">Security of Data</Text>
             <Text className="text-gray-700 dark:text-gray-300 mb-4">
-                {getTranslation('privacy.security.body')}
+                While we strive to protect your data, no method of transmission is 100%
+                secure.
             </Text>
 
             {/* Links */}
-            <Text className="text-black dark:text-white text-xl font-bold mb-3">{getTranslation('privacy.links.title')}</Text>
+            <Text className="text-black dark:text-white text-xl font-bold mb-3">Links to Other Sites</Text>
             <Text className="text-gray-700 dark:text-gray-300 mb-4">
-                {getTranslation('privacy.links.body')}
+                We are not responsible for the privacy practices of third-party sites.
             </Text>
 
             {/* Children */}
-            <Text className="text-black dark:text-white text-xl font-bold mb-3">{getTranslation('privacy.children.title')}</Text>
+            <Text className="text-black dark:text-white text-xl font-bold mb-3">Children's Privacy</Text>
             <Text className="text-gray-700 dark:text-gray-300 mb-4">
-                {getTranslation('privacy.children.body')}
+                Our Service does not address anyone under the age of 18.
             </Text>
 
             {/* Changes */}
             <Text className="text-black dark:text-white text-xl font-bold mb-3">
-                {getTranslation('privacy.changes.title')}
+                Changes to This Privacy Policy
             </Text>
             <Text className="text-gray-700 dark:text-gray-300 mb-4">
-                {getTranslation('privacy.changes.body')}
+                We may update this policy from time to time.
             </Text>
 
             {/* Contact */}
-            <Text className="text-black dark:text-white text-xl font-bold mb-3">{getTranslation('privacy.contact.title')}</Text>
+            <Text className="text-black dark:text-white text-xl font-bold mb-3">Contact Us</Text>
             <Text className="text-gray-700 dark:text-gray-300">
-                {getTranslation('privacy.contact.body', { GAME })}
+                By email: hello@{GAME}.com
             </Text>
         </ScrollView>
     );
 }
+
+

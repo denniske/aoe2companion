@@ -8,7 +8,7 @@ import React from 'react';
 import { View } from 'react-native';
 import { MetaCiv, MIN_CELL_GAMES, useMeta } from '@app/api/meta';
 import { format } from 'date-fns';
-import zhCN from 'date-fns/locale/zh-CN';
+import { zhCN, zhTW } from 'date-fns/locale';
 import { getLanguage } from '@nex/data';
 import { useTranslation } from '@app/helper/translate';
 import { cellLookup, indexBy, MIN_RANKED_GAMES, ratingGroupLabel } from './meta-helpers';
@@ -87,7 +87,8 @@ const ActivityBars: React.FC<{ values: number[]; labels: string[]; fromZero?: bo
 
 export const StatsTotals: React.FC = () => {
     const getTranslation = useTranslation();
-    const weekdayLocale = getLanguage().startsWith('zh') ? zhCN : undefined;
+    const language = getLanguage();
+    const weekdayLocale = language === 'zh-hans' ? zhCN : language === 'zh-hant' ? zhTW : undefined;
     const { data, error } = useMeta('activity');
     if (!data) {
         return (

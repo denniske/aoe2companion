@@ -10,8 +10,6 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import { FlatList } from '@app/components/flat-list';
 import { useTranslation } from '@app/helper/translate';
 import { changelog, changelog4, IChange } from '@app/changelog';
-import { changelogZh } from '@app/changelog.zh';
-import { getLanguage } from '@nex/data';
 import { Text } from '@app/components/text';
 
 interface IChangelogEntry {
@@ -86,14 +84,17 @@ export default function ChangelogPage() {
                         <View className="flex-1">
                             <Text variant="label">{formatTitle(change.title)}</Text>
                             {!!change.content && <Text>{formatTitle(change.content)}</Text>}
-                            {
-                                !!change.author && (
+                            {!!change.author && (() => {
+                                // Split the template around the placeholder: the author can contain markdown links.
+                                const [before = '', after = ''] = getTranslation('changelog.by').split('{author}');
+                                return (
                                     <Text className="italic">
-                                        {getTranslation('changelog.by', { author: '' })}
+                                        {before}
                                         {formatTitle(change.author)}
+                                        {after}
                                     </Text>
-                                )}
-                            }
+                                );
+                            })()}
                         </View>
                     </View>
                 ))}
@@ -101,14 +102,7 @@ export default function ChangelogPage() {
         </View>
     );
 
-    const isZh = appConfig.game === 'aoe2' && getLanguage() === 'zh-hans';
-    const changelogEntries = Object.entries(appConfig.game === 'aoe2' ? changelog : changelog4).map(([version, changes]) => ({
-        version,
-        changes:
-            isZh && changelogZh[version]
-                ? changes.map((change, index) => ({ ...change, ...(changelogZh[version][index] ?? {}) }))
-                : changes,
-    }));
+    const changelogEntries = Object.entries(appConfig.game === 'aoe2' ? changelog : changelog4).map(([version, changes]) => ({ version, changes }));
     const filteredChangelogEntries = changelogEntries.filter((e) => !e.version.includes('+'));
 
     return (

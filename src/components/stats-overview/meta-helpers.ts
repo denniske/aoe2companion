@@ -31,7 +31,7 @@ const GROUP_KEYS: Record<string, string> = {
 export function ratingGroupLabel(group: Pick<MetaRatingGroup, 'key' | 'min' | 'max'>) {
     const groupKey = GROUP_KEYS[group.key];
     return {
-        name: groupKey ? getTranslationInternal(groupKey as any) : group.key,
+        name: (groupKey && getTranslationInternal(groupKey as any)) || group.key,
         range:
             group.max == null
                 ? getTranslationInternal('statistics.rating.rangeMinPlus', { min: group.min })

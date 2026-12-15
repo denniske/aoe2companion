@@ -66,7 +66,7 @@ export const tournamentAbbreviation = (string: string) =>
 export const formatPrizePool = (prizePool: NonNullable<Tournament['prizePool']>) =>
     formatCurrency({ ...prizePool, amount: Math.round(prizePool.amount) })[0].replace(/(,\d{3})/i, 'K');
 
-export const formatTier = (tier: TournamentCategory) => getTranslationInternal(tierKeys[tier] as any) ?? tier;
+export const formatTier = (tier: TournamentCategory) => getTranslationInternal(tierKeys[tier] as any) || tier;
 
 export const getMatches = (playoffs: Playoff[] | undefined) =>
     orderBy(
@@ -115,7 +115,7 @@ export const findTournamentMatch = (match: Omit<Match, 'tournament'>, tournament
     );
 };
 
-export const formatTierShort = (tier: TournamentCategory) => getTranslationInternal(tierShortKeys[tier] as any) ?? tier;
+export const formatTierShort = (tier: TournamentCategory) => getTranslationInternal(tierShortKeys[tier] as any) || tier;
 
 export const tournamentStatus = (tournament: Tournament): 'ongoing' | 'upcoming' | 'past' => timeStatus(tournament.start, tournament.end);
 
