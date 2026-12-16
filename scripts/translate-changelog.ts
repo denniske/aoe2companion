@@ -343,14 +343,15 @@ async function runLanguage(lang: string) {
 }
 
 async function main() {
-    if (!DRY_RUN) {
-        claudeBin = findClaude();
-        const problem = claudeBin ? subscriptionProblem(claudeBin) : 'no Claude Code CLI (`claude`) found';
-        if (problem) {
-            console.warn(`⚠️  Skipping changelog translation: ${problem}.`);
-            console.warn('   Log the CLI in to a Claude subscription (`claude`, then /login, or `claude setup-token`) to translate new entries.');
-            return;
-        }
+    // Checked on a dry run too, so the dry run answers "would a real run translate?".
+    claudeBin = findClaude();
+    const problem = claudeBin ? subscriptionProblem(claudeBin) : 'no Claude Code CLI (`claude`) found';
+    if (problem) {
+        console.warn(`⚠️  ${DRY_RUN ? 'A real run would skip' : 'Skipping'} changelog translation: ${problem}.`);
+        console.warn('   Log the CLI in to a Claude subscription (`claude`, then /login, or `claude setup-token`) to translate new entries.');
+        if (!DRY_RUN) return;
+    } else if (DRY_RUN) {
+        console.log(`Claude Code CLI: ${claudeBin} (subscription login)`);
     }
     console.log(`${DRY_RUN ? '[dry run] ' : ''}Translating the changelog of ${games.join(', ')} into ${languages.join(', ')}`);
     const queue = [...languages];
