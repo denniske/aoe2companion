@@ -24,7 +24,10 @@
  * with an API key rather than a subscription, the script warns and exits 0, so
  * `yarn upload:translations` still uploads what is already translated.
  * Log in with `claude` then `/login` (or `claude setup-token`) to a Claude
- * subscription. CLAUDE_BIN overrides where the CLI is looked for.
+ * subscription. A setup-token can also live in doppler as CLAUDE_CODE_OAUTH_TOKEN
+ * (DOPPLER_PROJECT / DOPPLER_CONFIG, default aoecompanion / dev_aoe2, as in
+ * upload-translations.sh); it is read from there when the shell does not set it.
+ * CLAUDE_BIN overrides where the CLI is looked for.
  */
 import { execFileSync, spawn } from 'node:child_process';
 import os from 'node:os';
@@ -181,6 +184,20 @@ function cleanEnv(): NodeJS.ProcessEnv {
         if (k === 'CLAUDE_CODE_OAUTH_TOKEN' || !/^(ANTHROPIC_|CLAUDE_CODE_|CLAUDECODE$|CLAUDE_AGENT_SDK_)/.test(k)) env[k] = v;
     }
     return env;
+}
+
+/** CLAUDE_CODE_OAUTH_TOKEN from doppler, when the shell has none. Missing doppler or secret: no token, no error. */
+function loadTokenFromDoppler() {
+    if (process.env.CLAUDE_CODE_OAUTH_TOKEN) return;
+    const project = process.env.DOPPLER_PROJECT || 'aoecompanion';
+    const config = process.env.DOPPLER_CONFIG || 'dev_aoe2';
+    try {
+        const token = execFileSync('doppler', ['secrets', 'get', 'CLAUDE_CODE_OAUTH_TOKEN', '-p', project, '-c', config, '--plain'], {
+            encoding: 'utf8',
+            stdio: ['ignore', 'pipe', 'ignore'],
+        }).trim();
+        if (token) process.env.CLAUDE_CODE_OAUTH_TOKEN = token;
+    } catch {}
 }
 
 /** Why the CLI cannot translate on a subscription, or undefined when it can. */
@@ -344,11 +361,12 @@ async function runLanguage(lang: string) {
 
 async function main() {
     // Checked on a dry run too, so the dry run answers "would a real run translate?".
+    loadTokenFromDoppler();
     claudeBin = findClaude();
     const problem = claudeBin ? subscriptionProblem(claudeBin) : 'no Claude Code CLI (`claude`) found';
     if (problem) {
         console.warn(`⚠️  ${DRY_RUN ? 'A real run would skip' : 'Skipping'} changelog translation: ${problem}.`);
-        console.warn('   Log the CLI in to a Claude subscription (`claude`, then /login, or `claude setup-token`) to translate new entries.');
+        console.warn('   Log the CLI in to a Claude subscription (`claude`, then /login, or `claude setup-token` into doppler as CLAUDE_CODE_OAUTH_TOKEN) to translate new entries.');
         if (!DRY_RUN) return;
     } else if (DRY_RUN) {
         console.log(`Claude Code CLI: ${claudeBin} (subscription login)`);
