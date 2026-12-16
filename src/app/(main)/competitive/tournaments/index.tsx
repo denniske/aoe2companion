@@ -10,6 +10,7 @@ import { DismissKeyboard } from '@app/view/components/dismiss-keyboard';
 import RefreshControlThemed from '@app/view/components/refresh-control-themed';
 import { TournamentCard } from '@app/view/tournaments/tournament-card';
 import { LadderFeaturedCard } from '@app/view/ladder-tournament/ladder-featured-card';
+import { ladderSeasonPhase, ladderTournamentEnabled, LadderSeason, useLadderTournament } from '@app/api/ladder-tournament';
 import { Stack } from 'expo-router';
 import { Tournament } from '@app/api/liquipedia.types';
 import { orderBy } from 'lodash';
@@ -17,6 +18,16 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from '@app/helper/translate';
 
+type ListItem = Tournament & { isLadder?: boolean };
+
+/** A stand-in with the dates the sections sort by: ladder start to end (registration comes before the ladder). */
+const ladderItem = (season: LadderSeason): ListItem =>
+    ({
+        path: 'ladder-tournament',
+        isLadder: true,
+        start: season.ladderStart ? new Date(season.ladderStart) : undefined,
+        end: season.ladderEnd ? new Date(season.ladderEnd) : undefined,
+    }) as ListItem;
 
 export default function TournamentsList() {
     const getTranslation = useTranslation();
@@ -33,10 +44,16 @@ export default function TournamentsList() {
         [upcomingTitle]: getTranslation('tournaments.sortedbydate'),
         [recentTitle]: getTranslation('tournaments.sortedbydate'),
     };
-    const sections: { title: string; data: Tournament[] }[] = [];
-    const ongoing: Tournament[] = [];
-    const upcoming: Tournament[] = [];
-    const past: Tournament[] = [];
+    // The Ladder Tournament is not on Liquipedia, so it joins the list as its own card, in the section its
+    // featured season's phase puts it in.
+    const { data: ladderData } = useLadderTournament();
+    const ladderSeason = ladderData?.seasons.find((season) => season.id === ladderData.featuredSeasonId);
+    const ladderTitle = getTranslation('ladderTournament.title');
+
+    const sections: { title: string; data: ListItem[] }[] = [];
+    const ongoing: ListItem[] = [];
+    const upcoming: ListItem[] = [];
+    const past: ListItem[] = [];
 
     const matchingTournaments = allTournaments.filter((tournament) => {
         return (
@@ -56,6 +73,22 @@ export default function TournamentsList() {
             past.push(tournament);
         }
     });
+
+    if (
+        ladderTournamentEnabled &&
+        ladderSeason &&
+        (transformSearch(ladderTitle).includes(transformSearch(search)) || tournamentAbbreviation(ladderTitle).includes(transformSearch(search)))
+    ) {
+        const phase = ladderSeasonPhase(ladderSeason);
+        const item = ladderItem(ladderSeason);
+        if (phase === 'ladder' || phase === 'playoffs') {
+            ongoing.push(item);
+        } else if (phase === 'finished') {
+            past.push(item);
+        } else {
+            upcoming.push(item);
+        }
+    }
 
     if (ongoing.length > 0) {
         sections.push({
@@ -89,7 +122,6 @@ export default function TournamentsList() {
 
     const listHeader = (
         <View style={styles.container}>
-            <LadderFeaturedCard />
             <View style={styles.searchContainer}>
                 <Field type="search" value={search} onChangeText={setSearch} placeholder={getTranslation('tournaments.search')} />
             </View>
@@ -129,7 +161,7 @@ export default function TournamentsList() {
                         </View>
                     )}
                     keyExtractor={(item) => item.path}
-                    renderItem={({ item: tournament }) => <TournamentCard {...tournament} />}
+                    renderItem={({ item }) => (item.isLadder ? <LadderFeaturedCard /> : <TournamentCard {...item} />)}
                 />
             </DismissKeyboard>
         </KeyboardAvoidingView>

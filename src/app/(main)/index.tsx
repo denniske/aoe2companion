@@ -10,6 +10,7 @@ import { Text } from '@app/components/text';
 import { useFollowedTournaments } from '@app/service/favorite-tournaments';
 import { useAccountMostRecentMatches } from '@app/utils/match';
 import { TournamentCardLarge } from '@app/view/tournaments/tournament-card-large';
+import { LadderFeaturedCard } from '@app/view/ladder-tournament/ladder-featured-card';
 import { Href, Stack } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
@@ -367,6 +368,7 @@ export default function IndexPage() {
                               </View>
                           ))}
                 </View>
+                <LadderFeaturedCard />
             </View>
 
             <View className="gap-2 pb-5 lg:pb-8">

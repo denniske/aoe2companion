@@ -11,6 +11,10 @@ export const ladderTournamentEnabled = appConfig.game === 'aoe2';
 
 export const LADDER_TOURNAMENT_URL = 'https://laddertournament.com.br';
 export const LADDER_TOURNAMENT_DISCORD_URL = 'https://discord.com/invite/HQxUnjcrNd';
+// The season 1 trailer the organizer embeds on their homepage.
+export const LADDER_TOURNAMENT_TRAILER_URL = 'https://www.youtube.com/watch?v=U4ST_yP-B7I';
+// 640x480 with the 16:9 frame letterboxed inside; crop it with contentFit="cover" in a 16:9 box.
+export const LADDER_TOURNAMENT_TRAILER_THUMBNAIL = 'https://i.ytimg.com/vi/U4ST_yP-B7I/sddefault.jpg';
 
 export type LadderBadge = 'ladderwinner' | 'thelegend' | 'liquipedia' | 'paganini' | 'discord';
 

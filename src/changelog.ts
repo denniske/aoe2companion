@@ -456,8 +456,37 @@ export const changelog4: IChangelog = {
 export const changelog: IChangelog = {
     '229.0.0': [
         {
+            type: 'feature',
+            title: 'Ladder Tournament',
+            content: 'Seasons, standings, casts and medals of the Ladder Tournament, with the season trailer on the home and competitive pages',
+        },
+        {
             type: 'minor',
             title: 'Show Krepost and Donjon icons on the match analysis map',
+        },
+        {
+            type: 'minor',
+            title: 'Show the map seed on the match page after match analysis',
+        },
+        {
+            type: 'minor',
+            title: 'Changelog is now translated into all app languages',
+        },
+        {
+            type: 'minor',
+            title: 'Improve Chinese translations',
+        },
+        {
+            type: 'bugfix',
+            title: 'Fix hidden armour and attack classes showing on units in languages other than English',
+        },
+        {
+            type: 'bugfix',
+            title: 'Fix Fereters, Aznauri Cavalry and Counterweights showing in the wrong age',
+        },
+        {
+            type: 'bugfix',
+            title: 'Fix overlapping text on the featured tournament cards (Web)',
         },
     ],
     '228.0.0': [

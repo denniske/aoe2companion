@@ -40,11 +40,13 @@ export const TournamentCard: React.FC<Tournament & { subtitle?: string; directio
                     contentFit="contain"
                 />
             </View>
-            <View className={direction === 'horizontal' ? 'flex-1 gap-0.5' : 'items-center'}>
-                <Text variant={direction === 'horizontal' ? 'header-sm' : 'header-xs'} numberOfLines={1}>
+            {/* Vertical: stretch to the card's width, or on web the text sizes to its content and
+                numberOfLines has no width to truncate against, so it spills into the next card. */}
+            <View className={direction === 'horizontal' ? 'flex-1 gap-0.5' : 'items-center self-stretch'}>
+                <Text variant={direction === 'horizontal' ? 'header-sm' : 'header-xs'} numberOfLines={1} align={direction === 'horizontal' ? undefined : 'center'}>
                     {tournament.name.replace(tournament.game, '').trim()}
                 </Text>
-                <Text variant={direction === 'horizontal' ? 'body-sm' : 'body-xs'} numberOfLines={1}>
+                <Text variant={direction === 'horizontal' ? 'body-sm' : 'body-xs'} numberOfLines={direction === 'horizontal' ? 1 : 2} align={direction === 'horizontal' ? undefined : 'center'}>
                     {!!(tournament.tier) && formatTier(tournament.tier)} • {getTranslation(`tournaments.${status}date`, { start, end })} •{' '}
                     {!!(tournament.prizePool) && formatPrizePool(tournament.prizePool)}
                 </Text>

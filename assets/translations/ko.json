@@ -1076,6 +1076,7 @@
     "ladderTournament.title": "Ladder Tournament",
     "ladderTournament.description": "커뮤니티 도전형 래더: 플레이어는 더 높은 순위의 상대에게 도전해 순위를 올리고, 래더 상위권은 플레이오프에 진출하며, 주요 경기는 중계됩니다.",
     "ladderTournament.officialSite": "공식 사이트",
+    "ladderTournament.watchTrailer": "트레일러 보기",
     "ladderTournament.source": "데이터 출처: laddertournament.com.br",
     "ladderTournament.unavailable": "지금은 Ladder Tournament 데이터를 불러올 수 없습니다.",
     "ladderTournament.currentSeason": "현재 시즌",

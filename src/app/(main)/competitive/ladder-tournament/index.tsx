@@ -1,4 +1,4 @@
-import { LADDER_TOURNAMENT_DISCORD_URL, LADDER_TOURNAMENT_URL, ladderSeasonPhase, useLadderTournament } from '@app/api/ladder-tournament';
+import { LADDER_TOURNAMENT_DISCORD_URL, LADDER_TOURNAMENT_TRAILER_URL, LADDER_TOURNAMENT_URL, ladderSeasonPhase, useLadderTournament } from '@app/api/ladder-tournament';
 import { Button } from '@app/components/button';
 import { Card } from '@app/components/card';
 import { Link } from '@app/components/link';
@@ -53,6 +53,9 @@ export default function LadderTournamentPage() {
                         </Link>
                         <Link href={LADDER_TOURNAMENT_DISCORD_URL} target="_blank">
                             Discord
+                        </Link>
+                        <Link href={LADDER_TOURNAMENT_TRAILER_URL} target="_blank">
+                            {getTranslation('ladderTournament.watchTrailer')}
                         </Link>
                     </View>
                 </View>
