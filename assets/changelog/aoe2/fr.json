@@ -2,12 +2,12 @@
   "rkc9bvo0as": "Ladder Tournament",
   "n0cjhncv6s": "Saisons, classements, casts et médailles du Ladder Tournament, avec la bande-annonce de la saison sur les pages d'accueil et compétitive",
   "275kwac633": "Affichage des icônes Krepost et Donjon sur la carte de l'analyse de partie",
-  "ppozsckqpp": "Affichage de la seed de la carte sur la page du match",
+  "1l04ys48yi6": "Affichage de la seed de la carte sur la page du match après l'analyse du match",
   "23f59jndpdf": "Le changelog est désormais traduit dans toutes les langues de l'app",
-  "ycccfdpz3h": "Amélioration des traductions en chinois simplifié",
+  "gyjfkuc8fp": "Amélioration des traductions en chinois",
   "sfdbow73su": "Correction des classes d'armure et d'attaque masquées affichées sur les unités dans les langues autres que l'anglais",
   "q17fv1c9cv": "Correction de Fereters, Cavalerie aznauri et Contrepoids affichés dans le mauvais âge",
-  "14zld8230qx": "Correction du texte qui se chevauchait sur les cartes des tournois à la une sur le web",
+  "106c0wgrk4t": "Correction du texte qui se chevauchait sur les cartes des tournois à la une (Web)",
   "1pent9hce8t": "Correction du chargement des données sur Android",
   "290caeipj5w": "Toucher une notification ouvre désormais la partie",
   "2dm70kidldt": "Nouvelles statistiques globales",
@@ -510,5 +510,8 @@
   "ujrthgod6h": "Ajout du coût et du temps de recherche sur la page des technologies",
   "q1gqennr1p": "Ajout de Tactique parthe à l'arbre technologique",
   "1fbag9f4v3b": "Ajout du lancier des steppes, de l'éléphant de guerre et de la lignée aigle à l'arbre technologique",
-  "1lzrwyoloug": "Correction de la page de civilisation des Indiens"
+  "1lzrwyoloug": "Correction de la page de civilisation des Indiens",
+  "ppozsckqpp": "Affichage de la seed de la carte sur la page du match",
+  "ycccfdpz3h": "Amélioration des traductions en chinois simplifié",
+  "14zld8230qx": "Correction du texte qui se chevauchait sur les cartes des tournois à la une sur le web"
 }

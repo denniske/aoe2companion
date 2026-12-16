@@ -79,6 +79,25 @@ eas submit --profile "production-${GAME}" -p $PLATFORM --no-wait --non-interacti
 
 echo "✅ ${PLATFORM} app for ${GAME} submitted successfully!"
 
+# Publish the translations that go with this release.
+#
+# The app reads UI and changelog translations from i18n.cdn.aoe2companion.com at runtime, not from
+# the bundle, so a release whose new strings were committed but never uploaded shows them in English
+# (v229 did exactly that). upload:translations first runs translate:changelog for any changelog
+# entry that is still untranslated, then pushes only the files that differ from what is live, so a
+# second run (publish:all builds both platforms) is a no-op.
+#
+# Non-fatal: the build is already submitted by this point. A non-additive change still aborts the
+# upload, as it would when run by hand, and has to be resolved with --force deliberately.
+echo "🌍 Uploading translations..."
+if yarn upload:translations; then
+    if [[ -n "$(git status --porcelain -- assets/changelog)" ]]; then
+        echo "⚠️  translate:changelog wrote new changelog translations -- commit assets/changelog."
+    fi
+else
+    echo "⚠️  Translation upload failed -- the build itself is fine. Re-run: yarn upload:translations"
+fi
+
 # Tell Sentry which commits went into this build.
 #
 # The @sentry/react-native expo plugin already created the release during the build and uploaded

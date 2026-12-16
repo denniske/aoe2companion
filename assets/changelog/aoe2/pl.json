@@ -2,12 +2,12 @@
   "rkc9bvo0as": "Ladder Tournament",
   "n0cjhncv6s": "Sezony, tabele, transmisje i medale Ladder Tournament oraz zwiastun sezonu na stronie głównej i stronie rozgrywek rankingowych",
   "275kwac633": "Ikony Krepostu i Donżonu na mapie analizy meczu",
-  "ppozsckqpp": "Wyświetlanie seeda mapy na stronie meczu",
+  "1l04ys48yi6": "Wyświetlanie ziarna mapy na stronie meczu po analizie meczu",
   "23f59jndpdf": "Lista zmian jest teraz przetłumaczona na wszystkie języki aplikacji",
-  "ycccfdpz3h": "Ulepszono tłumaczenia na chiński uproszczony",
+  "gyjfkuc8fp": "Ulepszenie chińskich tłumaczeń",
   "sfdbow73su": "Naprawiono wyświetlanie ukrytych klas pancerza i ataku jednostek w językach innych niż angielski",
   "q17fv1c9cv": "Naprawiono wyświetlanie Fereters, Kawalerii Aznauri i Przeciwwag w niewłaściwej epoce",
-  "14zld8230qx": "Naprawiono nachodzący na siebie tekst na kartach wyróżnionych turniejów w wersji webowej",
+  "106c0wgrk4t": "Naprawa nachodzącego na siebie tekstu na kartach wyróżnionych turniejów (Web)",
   "1pent9hce8t": "Naprawiono ładowanie danych na Androidzie",
   "290caeipj5w": "Stuknięcie powiadomienia otwiera teraz mecz",
   "2dm70kidldt": "Nowe statystyki globalne",
@@ -510,5 +510,8 @@
   "ujrthgod6h": "Dodano koszt i czas badania na stronie technologii",
   "q1gqennr1p": "Dodano Taktykę partyjską do drzewka technologii",
   "1fbag9f4v3b": "Dodano Lansjera stepowego, Słonia bojowego i linię orłów do drzewka technologii",
-  "1lzrwyoloug": "Naprawiono stronę cywilizacji Hindusów"
+  "1lzrwyoloug": "Naprawiono stronę cywilizacji Hindusów",
+  "ppozsckqpp": "Wyświetlanie seeda mapy na stronie meczu",
+  "ycccfdpz3h": "Ulepszono tłumaczenia na chiński uproszczony",
+  "14zld8230qx": "Naprawiono nachodzący na siebie tekst na kartach wyróżnionych turniejów w wersji webowej"
 }

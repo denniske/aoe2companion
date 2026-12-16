@@ -2,12 +2,12 @@
   "rkc9bvo0as": "Ladder Tournament",
   "n0cjhncv6s": "Temporadas, clasificaciones, retransmisiones y medallas del Ladder Tournament, con el tráiler de la temporada en las páginas de inicio y competitivo",
   "275kwac633": "Se muestran los iconos de Krepost y Donjon en el mapa del análisis de partida",
-  "ppozsckqpp": "Se muestra la semilla del mapa en la página de la partida",
+  "1l04ys48yi6": "Mostrar la semilla del mapa en la página de la partida tras el análisis de la partida",
   "23f59jndpdf": "El registro de cambios ahora está traducido a todos los idiomas de la app",
-  "ycccfdpz3h": "Mejoras en las traducciones al chino simplificado",
+  "gyjfkuc8fp": "Mejoras en las traducciones al chino",
   "sfdbow73su": "Corregido que se mostraran clases ocultas de armadura y ataque en las unidades en idiomas distintos del inglés",
   "q17fv1c9cv": "Corregido que los Fereters, la Caballería aznauri y los Contrapesos aparecieran en la edad incorrecta",
-  "14zld8230qx": "Corregido el texto superpuesto en las tarjetas de torneos destacados en la web",
+  "106c0wgrk4t": "Corregido el texto superpuesto en las tarjetas de torneos destacados (Web)",
   "1pent9hce8t": "Corregida la carga de datos en Android",
   "290caeipj5w": "Tocar una notificación ahora abre la partida",
   "2dm70kidldt": "Nuevas estadísticas globales",
@@ -510,5 +510,8 @@
   "ujrthgod6h": "Añadidos el coste y el tiempo de investigación en la página de tecnología",
   "q1gqennr1p": "Añadidas las Tácticas partas al árbol tecnológico",
   "1fbag9f4v3b": "Añadidos el lancero de las estepas, el elefante de batalla y la línea águila al árbol tecnológico",
-  "1lzrwyoloug": "Corregida la página de civilización de los indios"
+  "1lzrwyoloug": "Corregida la página de civilización de los indios",
+  "ppozsckqpp": "Se muestra la semilla del mapa en la página de la partida",
+  "ycccfdpz3h": "Mejoras en las traducciones al chino simplificado",
+  "14zld8230qx": "Corregido el texto superpuesto en las tarjetas de torneos destacados en la web"
 }

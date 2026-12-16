@@ -2,12 +2,12 @@
   "rkc9bvo0as": "Ladder Tournament",
   "n0cjhncv6s": "Seasons, Tabellen, Casts und Medaillen des Ladder Tournament, mit dem Season-Trailer auf der Start- und der Wettkampfseite",
   "275kwac633": "Krepost- und Donjon-Symbole auf der Karte der Spielanalyse anzeigen",
-  "ppozsckqpp": "Karten-Seed auf der Matchseite anzeigen",
+  "1l04ys48yi6": "Karten-Seed nach der Spielanalyse auf der Spielseite anzeigen",
   "23f59jndpdf": "Das Changelog ist jetzt in alle Sprachen der App übersetzt",
-  "ycccfdpz3h": "Vereinfachte chinesische Übersetzungen verbessert",
+  "gyjfkuc8fp": "Chinesische Übersetzungen verbessert",
   "sfdbow73su": "Behoben: Versteckte Rüstungs- und Angriffsklassen wurden in anderen Sprachen als Englisch bei Einheiten angezeigt",
   "q17fv1c9cv": "Behoben: Fereters, Aznauri-Kavallerie und Gegengewichte wurden im falschen Zeitalter angezeigt",
-  "14zld8230qx": "Behoben: Überlappender Text auf den hervorgehobenen Turnierkarten im Web",
+  "106c0wgrk4t": "Überlappender Text auf den Karten der vorgestellten Turniere behoben (Web)",
   "1pent9hce8t": "Daten werden auf Android wieder geladen",
   "290caeipj5w": "Tippen auf eine Benachrichtigung öffnet jetzt das Spiel",
   "2dm70kidldt": "Neue globale Statistiken",
@@ -510,5 +510,8 @@
   "ujrthgod6h": "Kosten und Forschungszeit auf der Technologieseite hinzugefügt",
   "q1gqennr1p": "Parthische Taktik zum Technologiebaum hinzugefügt",
   "1fbag9f4v3b": "Steppenlanzenreiter, Kriegselefant und Adlerkrieger-Linie zum Technologiebaum hinzugefügt",
-  "1lzrwyoloug": "Zivilisationsseite der Inder repariert"
+  "1lzrwyoloug": "Zivilisationsseite der Inder repariert",
+  "ppozsckqpp": "Karten-Seed auf der Matchseite anzeigen",
+  "ycccfdpz3h": "Vereinfachte chinesische Übersetzungen verbessert",
+  "14zld8230qx": "Behoben: Überlappender Text auf den hervorgehobenen Turnierkarten im Web"
 }

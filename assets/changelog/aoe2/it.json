@@ -2,12 +2,12 @@
   "rkc9bvo0as": "Ladder Tournament",
   "n0cjhncv6s": "Stagioni, classifiche, cast e medaglie del Ladder Tournament, con il trailer della stagione nelle pagine Home e Competitivo",
   "275kwac633": "Icone di Krepost e Donjon sulla mappa dell'analisi della partita",
-  "ppozsckqpp": "Mostra il seed della mappa nella pagina della partita",
+  "1l04ys48yi6": "Mostra il seed della mappa nella pagina della partita dopo l'analisi della partita",
   "23f59jndpdf": "Il changelog è ora tradotto in tutte le lingue dell'app",
-  "ycccfdpz3h": "Migliorate le traduzioni in cinese semplificato",
+  "gyjfkuc8fp": "Migliorate le traduzioni in cinese",
   "sfdbow73su": "Corretta la visualizzazione delle classi di armatura e attacco nascoste sulle unità nelle lingue diverse dall'inglese",
   "q17fv1c9cv": "Corretti Fereters, Cavalleria aznauri e Contrappesi mostrati nell'età sbagliata",
-  "14zld8230qx": "Corretta la sovrapposizione del testo nelle schede dei tornei in evidenza sul web",
+  "106c0wgrk4t": "Corretto il testo sovrapposto nelle schede dei tornei in evidenza (Web)",
   "1pent9hce8t": "Corretto il caricamento dei dati su Android",
   "290caeipj5w": "Toccare una notifica ora apre la partita",
   "2dm70kidldt": "Nuove statistiche globali",
@@ -510,5 +510,8 @@
   "ujrthgod6h": "Aggiunti costo e tempo di ricerca nella pagina della tecnologia",
   "q1gqennr1p": "Aggiunta Tattiche partiche all'albero tecnologico",
   "1fbag9f4v3b": "Aggiunti Lanciere delle steppe, Elefante da battaglia e linea dell'Aquila all'albero tecnologico",
-  "1lzrwyoloug": "Corretta la pagina della civiltà degli Indiani"
+  "1lzrwyoloug": "Corretta la pagina della civiltà degli Indiani",
+  "ppozsckqpp": "Mostra il seed della mappa nella pagina della partita",
+  "ycccfdpz3h": "Migliorate le traduzioni in cinese semplificato",
+  "14zld8230qx": "Corretta la sovrapposizione del testo nelle schede dei tornei in evidenza sul web"
 }
