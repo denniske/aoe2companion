@@ -39,6 +39,11 @@ for arg in "$@"; do
 done
 
 BUCKET=${BUCKET:-aoe2companion-i18n}
+# Without a Cache-Control header, clients fall back to heuristic freshness (10% of the time since
+# Last-Modified): Android's OkHttp cache and browsers then reuse an old file for days without
+# asking, so translation fixes never show up until the user clears the app cache. 5 minutes bounds
+# that staleness while still sparing a request per navigation (the app refetches every 10s).
+CACHE_CONTROL="public, max-age=300"
 # <local dir>:<bucket prefix>. Every set is a directory of flat {key: string} JSON
 # files and gets the same additive check. The changelog files are keyed by a hash
 # of the English text (src/changelog-hash.ts), so they are additive too unless
@@ -189,7 +194,8 @@ for entry in "${ACTIVE[@]}"; do
   while IFS= read -r file; do
     [ -n "$file" ] || continue
     lang=$(basename "$file" .json)
-    s3 cp "$dir/$file" "s3://$BUCKET/$prefix/$lang.json" --content-type application/json --only-show-errors
+    s3 cp "$dir/$file" "s3://$BUCKET/$prefix/$lang.json" --content-type application/json \
+      --cache-control "$CACHE_CONTROL" --only-show-errors
     echo "  uploaded $prefix/$lang"
   done < "$TMP/upload-$i.txt"
 done
