@@ -151,5 +151,8 @@
         "typescript": "~6.0.3"
     },
     "private": true,
-    "packageManager": "yarn@4.17.0"
+    "packageManager": "yarn@4.17.0",
+    "resolutions": {
+        "@expo/cli@npm:^58.1.21": "patch:@expo/cli@npm%3A58.1.21#~/.yarn/patches/@expo-cli-npm-58.1.21-91ad56a2fe.patch"
+    }
 }

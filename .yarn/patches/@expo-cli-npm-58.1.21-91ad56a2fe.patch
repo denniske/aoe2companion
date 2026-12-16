@@ -1,0 +1,18 @@
+diff --git a/build/src/start/server/getStaticRenderFunctions.js b/build/src/start/server/getStaticRenderFunctions.js
+index 6bd60f53791ba743a196e8ed86a15cd5cb8d14f9..cb2cffcbdeeb04b1bee19f9d0a361a3003cfda04 100644
+--- a/build/src/start/server/getStaticRenderFunctions.js
++++ b/build/src/start/server/getStaticRenderFunctions.js
+@@ -182,7 +182,12 @@ function evalMetroNoHandling(projectRoot, src, filename, sourceMap) {
+             ..._nodemodule().default._nodeModulePaths(projectRoot)
+         ],
+         cache: false,
+-        sourceMap: sourceMap && toFlatSourceMap(sourceMap)
++        // PATCH(aoe2companion): Node 26 keeps every parsed source map of a discarded module, and
++        // require-utils forces that parse on each eval, so the dev server retained the ~400 MB parsed
++        // map of the 22 MB render bundle on every SSR request and ran out of heap within one page
++        // load. Stack frames are still symbolicated through Metro by logMetroError.
++        // Set EXPO_SSR_SOURCE_MAPS=1 to get Node's source-mapped stack traces back.
++        sourceMap: sourceMap && process.env.EXPO_SSR_SOURCE_MAPS === '1' ? toFlatSourceMap(sourceMap) : undefined
+     });
+ }
+ // NOTE(@robhogan): Node can't load an index map (with `sections`), which Metro emits for
