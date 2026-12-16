@@ -82,7 +82,9 @@ if (mmkvLanguage) {
     const translations = mmkvDefaultInstance.getString('translations');
     if (translations) {
         try {
-            setTranslations(mmkvLanguage, JSON.parse(translations));
+            // updatedAt: 0 marks the saved copy as stale: screens still render from it right away,
+            // but the first one to mount refetches in the background instead of waiting out staleTime.
+            queryClient.setQueryData(['translations', mmkvLanguage], JSON.parse(translations), { updatedAt: 0 });
         }
         catch (error) {
             console.error('Failed to parse cached translations for language', mmkvLanguage, error);
