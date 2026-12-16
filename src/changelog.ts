@@ -10,6 +10,33 @@ export interface IChangelog {
 }
 
 export const changelog4: IChangelog = {
+    '48.0.0': [
+        {
+            type: 'feature',
+            title: 'New Global Stats',
+            content: 'Stats for all civilizations, maps and skill levels',
+        },
+        {
+            type: 'feature',
+            title: 'Show queueing players in the personal, following and pro players dashboards',
+        },
+        {
+            type: 'minor',
+            title: 'Show the map name on match-found cards',
+        },
+        {
+            type: 'minor',
+            title: 'Changelog is now translated into all app languages',
+        },
+        {
+            type: 'bugfix',
+            title: 'Fix data not loading on android',
+        },
+        {
+            type: 'bugfix',
+            title: 'Fix notification tap should redirect to match',
+        },
+    ],
     '47.0.0': [
         {
             type: 'feature',
