@@ -2,9 +2,11 @@ import { useQuery } from '@tanstack/react-query';
 import { View } from 'react-native';
 import { fetchSupporters, ISupporter } from '@app/api/support';
 import { Text } from '@app/components/text';
+import { Image } from '@app/components/uniwind/image';
 import { Icon } from '@app/components/icon';
 import { useTranslation } from '@app/helper/translate';
-import { faCrown, faHeart, faMugHot, faReply } from '@fortawesome/sharp-solid-svg-icons';
+import { dataset } from '@nex/dataset';
+import { faCrown, faHeart, faMugHot } from '@fortawesome/sharp-solid-svg-icons';
 
 export const supportersQueryKey = ['support', 'supporters'];
 
@@ -99,16 +101,15 @@ function SupporterBox({ supporter }: { supporter: ISupporter }) {
                     </Text>
                 )}
             </View>
-            {!!supporter.message && <Text>{supporter.message}</Text>}
+            {!!supporter.message && <Text className="pl-10.5">{supporter.message}</Text>}
             {!!supporter.reply && (
-                <View className="flex-row gap-2 pl-2 border-l-2 border-gray-300 dark:border-gray-700">
-                    <Icon icon={faReply} color="subtle" size={12} />
-                    <View className="flex-1 gap-0.5">
-                        <Text variant="label-sm" color="subtle">
-                            {getTranslation('support.reply')}
-                        </Text>
-                        <Text>{supporter.reply}</Text>
-                    </View>
+                <View className="flex-row gap-2.5 pl-10.5">
+                    <Image
+                        source={dataset.appIconData}
+                        className="w-6 h-6 rounded-full"
+                        accessibilityLabel={getTranslation('support.reply')}
+                    />
+                    <Text className="flex-1 pt-0.5">{supporter.reply}</Text>
                 </View>
             )}
         </View>

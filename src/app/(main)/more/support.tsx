@@ -53,8 +53,8 @@ export default function SupportPage() {
     });
 
     const all = packages ? [...packages.oneTime, ...packages.monthly] : [];
-    // The big coffee is preselected: the middle option, and the one most people pick.
-    const selected = all.find((p) => p.identifier === selectedId) ?? packages?.oneTime[1] ?? all[0];
+    // The small coffee is preselected: the cheapest one-time option comes first.
+    const selected = all.find((p) => p.identifier === selectedId) ?? all[0];
 
     const buy = async (pkg: PurchasesPackage) => {
         if (buying) return;
