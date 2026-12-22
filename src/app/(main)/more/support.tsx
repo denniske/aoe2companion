@@ -19,6 +19,22 @@ import { showAlert } from '@app/helper/alert';
 import { postSupportIntent, postSupportSync } from '@app/api/support';
 import { getSupportAppUserId, getSupportPackages, isSupportAvailable, purchaseSupportPackage, supportProductId } from '@app/service/purchases';
 
+type PurchaseResult = { status: 'bought'; appUserId: string } | { status: 'cancelled' } | { status: 'failed'; message?: string };
+
+// Outside the component: React Compiler cannot compile this try/catch and would skip the whole page.
+async function purchase(pkg: PurchasesPackage, from: { name?: string; message?: string; anonymous: boolean }): Promise<PurchaseResult> {
+    try {
+        const appUserId = await getSupportAppUserId();
+        // Sent first, so the name and message are waiting when RevenueCat reports the purchase.
+        // A failure here should not block the purchase itself.
+        await postSupportIntent({ appUserId, productId: supportProductId(pkg), ...from }).catch((e) => console.warn('support intent failed', e));
+
+        return (await purchaseSupportPackage(pkg)) ? { status: 'bought', appUserId } : { status: 'cancelled' };
+    } catch (e: any) {
+        return { status: 'failed', message: e?.message };
+    }
+}
+
 export default function SupportPage() {
     const getTranslation = useTranslation();
     const queryClient = useQueryClient();
@@ -43,35 +59,22 @@ export default function SupportPage() {
     const buy = async (pkg: PurchasesPackage) => {
         if (buying) return;
         setBuying(true);
-        try {
-            const appUserId = await getSupportAppUserId();
-            // Sent first, so the name and message are waiting when RevenueCat reports the purchase.
-            // A failure here should not block the purchase itself.
-            await postSupportIntent({
-                appUserId,
-                productId: supportProductId(pkg),
-                name: name.trim() || undefined,
-                message: message.trim() || undefined,
-                anonymous,
-            }).catch((e) => console.warn('support intent failed', e));
+        const result = await purchase(pkg, { name: name.trim() || undefined, message: message.trim() || undefined, anonymous });
+        setBuying(false);
 
-            const bought = await purchaseSupportPackage(pkg);
-            if (!bought) return;
-
+        if (result.status === 'failed') {
+            showAlert(getTranslation('support.error'), result.message);
+        } else if (result.status === 'bought') {
             setMessage('');
             showAlert(getTranslation('support.thanks.title'), getTranslation('support.thanks.message'));
             // The backend learns about purchases by asking RevenueCat; a failure here is caught up
             // by its scheduled resync, so it is not worth bothering the supporter with.
-            postSupportSync(appUserId)
+            postSupportSync(result.appUserId)
                 .catch((e) => console.warn('support sync failed', e))
                 .finally(() => {
                     queryClient.invalidateQueries({ queryKey: supportGoalQueryKey });
                     queryClient.invalidateQueries({ queryKey: supportersQueryKey });
                 });
-        } catch (e: any) {
-            showAlert(getTranslation('support.error'), e?.message);
-        } finally {
-            setBuying(false);
         }
     };
 
