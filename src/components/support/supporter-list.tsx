@@ -44,8 +44,13 @@ export function SupporterList({ variant }: { variant: 'names' | 'feed' }) {
         );
     }
 
-    const named = supporters.filter((s) => s.name);
-    const anonymousCount = supporters.length - named.length;
+    const withName = supporters.filter((s) => s.name);
+    const anonymousCount = supporters.length - withName.length;
+    // Everyone once, however often they supported; an active subscription wins, for its badge.
+    const named = withName.filter((s) => {
+        const same = withName.filter((other) => other.name === s.name);
+        return s === (same.find((other) => other.activeSubscriber) ?? same[0]);
+    });
 
     return (
         <View className="w-full max-w-xl items-center gap-y-1">
