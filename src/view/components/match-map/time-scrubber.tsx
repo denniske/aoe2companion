@@ -111,6 +111,8 @@ export default function TimeScrubber({time, duration} : Props) {
                 </PressableOpacity>
                 <AnimatedTextInput
                     editable={false}
+                    // The animated text is only written once `time` changes, so the first paint needs its own.
+                    defaultValue={`${formatTimeFromMs(0)} / ${formatTimeFromMs(duration)}`}
                     animatedProps={animatedProps as any}
                     style={{
                         fontSize: 16,
