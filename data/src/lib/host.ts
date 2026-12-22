@@ -12,7 +12,8 @@ export type Host =
     | 'aoe2companion-graphql'
     | 'aoe2companion-data'
     | 'aoe2companion-socket'
-    | 'aoe2companion-tournament';
+    | 'aoe2companion-tournament'
+    | 'aoe2companion-support';
 export type OS = 'windows' | 'macos' | 'android' | 'ios' | 'web';
 export type Environment = 'development' | 'production';
 
@@ -71,6 +72,14 @@ export function getHost(host: Host) {
                 return `http://${platformHost}:3332/`;
             }
             return `wss://socket.${appConfig.hostAoeCompanion}/`;
+        }
+        case 'aoe2companion-support': {
+            // The supporter list and monthly goal are shared by aoe2 and aoe4 and live in the aoe2
+            // database only, so both apps read them from the aoe2 api.
+            if (dev) {
+                return `http://${platformHost}:3332/`;
+            }
+            return `https://api.aoe2companion.com/`;
         }
         case 'aoe2companion-tournament': {
             if (dev) {

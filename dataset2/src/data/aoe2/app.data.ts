@@ -35,6 +35,13 @@ export const appConfig = {
     sentry: {
         dsn: 'https://9081bd9af23c4367b6023a6b62d48164@o329359.ingest.sentry.io/5382944',
     },
+    // Public RevenueCat SDK keys (safe to ship). One RevenueCat project holds both apps; the web
+    // billing app is shared. An empty key hides the support page on that platform.
+    revenueCat: {
+        ios: 'appl_kOclOwIXEyXVRYYmCPGyRtMxXsH',
+        android: 'goog_zplywHQQpwVFHSSxskZzKlRuwZO',
+        web: 'rcb_XUiLsdNPamcoxkubLPgVhzsrtPYr',
+    },
     oauth: {
         patreonClientId: 'jsn5ztplpiU4BZ1PxAzOnK5ZyXti69KhEFGQpZSNCt2ahACRi1LMo6kMKmxLFVmn',
         youtubeClientId: '33910465739-ra9373kllq6espu9khdea9930s7qmf16.apps.googleusercontent.com',

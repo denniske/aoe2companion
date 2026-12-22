@@ -1,4 +1,5 @@
 import { Platform, Pressable, View } from 'react-native';
+import { isSupportAvailable } from '@app/service/purchases';
 import cn from 'classnames';
 import { containerClassName } from '@app/styles';
 import { Text } from './text';
@@ -7,6 +8,7 @@ import { appConfig, dataset } from '@nex/dataset';
 import { Link } from './link';
 import { useTranslation } from '@app/helper/translate';
 import { Image } from './uniwind/image';
+import { SupportGoalRing } from './support/support-goal';
 
 export const Footer: React.FC = () => {
     const getTranslation = useTranslation();
@@ -45,9 +47,19 @@ export const Footer: React.FC = () => {
                         <a href="https://discord.gg/gCunWKx" target="_blank">
                             <img src="https://img.shields.io/discord/727175083977736262.svg?label=Discord&logo=discord&logoColor=ffffff&labelColor=7289DA&color=2c2f33" />
                         </a>
-                        <a href="https://www.buymeacoffee.com/denniskeil" target="_blank">
-                            <img src="https://img.shields.io/endpoint.svg?url=https%3A%2F%2Fshields-io-buymeacoffee.vercel.app%2Fapi%3Fusername%3Ddenniskeil" />
-                        </a>
+                        {/* Buy Me a Coffee stays until RevenueCat Web Billing is set up. */}
+                        {isSupportAvailable() ? (
+                            <View className="flex-row items-center gap-2">
+                                <SupportGoalRing size={30} />
+                                <Link color="subtle" href="/more/support">
+                                    {getTranslation('support.title')}
+                                </Link>
+                            </View>
+                        ) : (
+                            <a href="https://www.buymeacoffee.com/denniskeil" target="_blank">
+                                <img src="https://img.shields.io/endpoint.svg?url=https%3A%2F%2Fshields-io-buymeacoffee.vercel.app%2Fapi%3Fusername%3Ddenniskeil" />
+                            </a>
+                        )}
                         <a href="https://github.com/denniske/aoe2companion" target="_blank">
                             <img src={`https://img.shields.io/badge/github-aoe2companion-brightgreen?label=Github&logo=github`} />
                         </a>

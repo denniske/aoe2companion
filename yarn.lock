@@ -3607,6 +3607,29 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@revenuecat/purchases-js-hybrid-mappings@npm:20.7.0":
+  version: 20.7.0
+  resolution: "@revenuecat/purchases-js-hybrid-mappings@npm:20.7.0"
+  dependencies:
+    "@revenuecat/purchases-js": "npm:1.74.0"
+  checksum: 10/6d6fe79fed9248e3326d56d4e48fd05b08348ea86d842adde80ccb354641430cebc7c6f70400af3d749df4ade58f5267f9ec5aa6014ceeecb9c05b4ec55dbc5a
+  languageName: node
+  linkType: hard
+
+"@revenuecat/purchases-js@npm:1.74.0":
+  version: 1.74.0
+  resolution: "@revenuecat/purchases-js@npm:1.74.0"
+  checksum: 10/827b0bf4a2d68afef019753ca2776b5703b6f7965bf75fc92df4d50c3e52d6fcf5ac86c3ef8c9fd8b5eec2e773b2bd0f0da01b10626594015772fb889d500ff4
+  languageName: node
+  linkType: hard
+
+"@revenuecat/purchases-typescript-internal@npm:20.7.0":
+  version: 20.7.0
+  resolution: "@revenuecat/purchases-typescript-internal@npm:20.7.0"
+  checksum: 10/3c4fe673780bf6241db0fd2a832b5c63cd735938d526be6ed8918e53f7494b994a4b4659fea35e78487f61bd9d2350c154cb4e89662ad3c64d8237b401234540
+  languageName: node
+  linkType: hard
+
 "@rtsao/scc@npm:^1.1.0":
   version: 1.1.0
   resolution: "@rtsao/scc@npm:1.1.0"
@@ -5273,6 +5296,7 @@ __metadata:
     react-native-markdown-display: "npm:^7.0.2"
     react-native-mmkv: "npm:^3.3.1"
     react-native-pager-view: "npm:9.0.7"
+    react-native-purchases: "npm:11.0.2"
     react-native-reanimated: "npm:4.7.1"
     react-native-render-html: "npm:^6.3.4"
     react-native-safe-area-context: "npm:~5.11.1"
@@ -11609,6 +11633,23 @@ __metadata:
     react: "*"
     react-native: "*"
   checksum: 10/90ff666167e27c1256cd3a5493049b06f0c231ed2525909fdbcee79a54f1496b35db09ef9e60dbfb275ec21eb459e36c2b9ccd04b77a77e3f54d886ff013e100
+  languageName: node
+  linkType: hard
+
+"react-native-purchases@npm:11.0.2":
+  version: 11.0.2
+  resolution: "react-native-purchases@npm:11.0.2"
+  dependencies:
+    "@revenuecat/purchases-js-hybrid-mappings": "npm:20.7.0"
+    "@revenuecat/purchases-typescript-internal": "npm:20.7.0"
+  peerDependencies:
+    react: ">= 16.6.3"
+    react-native: ">= 0.80.0"
+    react-native-web: "*"
+  peerDependenciesMeta:
+    react-native-web:
+      optional: true
+  checksum: 10/8a57a8a461ac8e275516de1f7933212229f45d6a596a8f061af91170edbbaaca6d795d3dc08502483ffc09869ec5840a311372ec2cd1e32508b8aaa2d327d883
   languageName: node
   linkType: hard
 

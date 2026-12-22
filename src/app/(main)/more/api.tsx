@@ -6,6 +6,8 @@ import { ScrollView } from '@app/components/scroll-view';
 import { appConfig } from '@nex/dataset';
 import { Link } from '@app/components/link';
 import { Text } from '@app/components/text';
+import { SupportGoal } from '@app/components/support/support-goal';
+import { isSupportAvailable } from '@app/service/purchases';
 
 export default function ApiPage() {
     const getTranslation = useTranslation();
@@ -14,6 +16,15 @@ export default function ApiPage() {
         <View>
             <Stack.Screen options={{ title: getTranslation('api.title') }} />
             <ScrollView contentContainerClassName='px-4 py-6'>
+                {isSupportAvailable() && (
+                    <View className="max-w-xl gap-2 mb-4">
+                        <Text className="text-base">
+                            The API is free to use. If your project relies on it, supporting the app helps keep the servers running.
+                        </Text>
+                        <SupportGoal linkToSupport />
+                    </View>
+                )}
+
                 <View className="text-lg my-6">
                     Usage Notes
                 </View>

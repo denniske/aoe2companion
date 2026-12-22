@@ -36,6 +36,8 @@ import { Image } from '@app/components/uniwind/image';
 import { useShowTabBar } from '@app/hooks/use-show-tab-bar';
 import { useBreakpoints } from '@app/hooks/use-breakpoints';
 import Head from 'expo-router/head';
+import { SupportGoalRing } from '@app/components/support/support-goal';
+import { isSupportAvailable } from '@app/service/purchases';
 
 // import { after, type LiveActivity } from 'expo-widgets';
 // import { widgetGroupDir } from '@app/service/storage';
@@ -223,10 +225,15 @@ export default function IndexPage() {
                               )
                             : undefined,
                     headerRight: () =>
-                        Platform.OS !== 'web' && (
-                            <Button href={'/players/search'} icon={faSearch}>
-                                {getTranslation('home.findPlayer')}
-                            </Button>
+                        Platform.OS === 'web' ? (
+                            isSupportAvailable() && <SupportGoalRing size={40} />
+                        ) : (
+                            <View className="flex-row items-center gap-3">
+                                {isSupportAvailable() && <SupportGoalRing size={32} />}
+                                <Button href={'/players/search'} icon={faSearch}>
+                                    {getTranslation('home.findPlayer')}
+                                </Button>
+                            </View>
                         ),
                     title: getTranslation('home.title'),
                 }}

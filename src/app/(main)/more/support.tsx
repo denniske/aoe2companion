@@ -1,0 +1,201 @@
+import { useState } from 'react';
+import { ActivityIndicator, View } from 'react-native';
+import { Stack } from 'expo-router';
+import Constants from 'expo-constants';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { PurchasesPackage } from 'react-native-purchases';
+import { faHeart, faMugHot } from '@fortawesome/sharp-solid-svg-icons';
+import { ScrollView } from '@app/components/scroll-view';
+import { Text } from '@app/components/text';
+import { Card } from '@app/components/card';
+import { Field } from '@app/components/field';
+import { Checkbox } from '@app/components/checkbox';
+import { Button } from '@app/components/button';
+import { SupportGoal, supportGoalQueryKey } from '@app/components/support/support-goal';
+import { SupporterList, supportersQueryKey } from '@app/components/support/supporter-list';
+import { isMonthly, SupportTier } from '@app/components/support/support-tier';
+import { useTranslation } from '@app/helper/translate';
+import { showAlert } from '@app/helper/alert';
+import { postSupportIntent, postSupportSync } from '@app/api/support';
+import { getSupportAppUserId, getSupportPackages, isSupportAvailable, purchaseSupportPackage, supportProductId } from '@app/service/purchases';
+
+export default function SupportPage() {
+    const getTranslation = useTranslation();
+    const queryClient = useQueryClient();
+    const [name, setName] = useState('');
+    const [message, setMessage] = useState('');
+    const [anonymous, setAnonymous] = useState(false);
+    const [selectedId, setSelectedId] = useState<string | null>(null);
+    const [buying, setBuying] = useState(false);
+
+    const available = isSupportAvailable();
+    const { data: packages, error: packagesError } = useQuery({
+        queryKey: ['support', 'packages'],
+        queryFn: getSupportPackages,
+        enabled: available,
+        staleTime: Infinity,
+    });
+
+    const all = packages ? [...packages.oneTime, ...packages.monthly] : [];
+    // The big coffee is preselected: the middle option, and the one most people pick.
+    const selected = all.find((p) => p.identifier === selectedId) ?? packages?.oneTime[1] ?? all[0];
+
+    const buy = async (pkg: PurchasesPackage) => {
+        if (buying) return;
+        setBuying(true);
+        try {
+            const appUserId = await getSupportAppUserId();
+            // Sent first, so the name and message are waiting when RevenueCat reports the purchase.
+            // A failure here should not block the purchase itself.
+            await postSupportIntent({
+                appUserId,
+                productId: supportProductId(pkg),
+                name: name.trim() || undefined,
+                message: message.trim() || undefined,
+                anonymous,
+            }).catch((e) => console.warn('support intent failed', e));
+
+            const bought = await purchaseSupportPackage(pkg);
+            if (!bought) return;
+
+            setMessage('');
+            showAlert(getTranslation('support.thanks.title'), getTranslation('support.thanks.message'));
+            // The backend learns about purchases by asking RevenueCat; a failure here is caught up
+            // by its scheduled resync, so it is not worth bothering the supporter with.
+            postSupportSync(appUserId)
+                .catch((e) => console.warn('support sync failed', e))
+                .finally(() => {
+                    queryClient.invalidateQueries({ queryKey: supportGoalQueryKey });
+                    queryClient.invalidateQueries({ queryKey: supportersQueryKey });
+                });
+        } catch (e: any) {
+            showAlert(getTranslation('support.error'), e?.message);
+        } finally {
+            setBuying(false);
+        }
+    };
+
+    // Both rows get the same number of columns, so the monthly tiles line up under the one-time ones.
+    const columns = Math.max(packages?.oneTime.length ?? 0, packages?.monthly.length ?? 0);
+
+    const appName = Constants.expoConfig?.name ?? '';
+    const selectedPrice = selected
+        ? isMonthly(selected)
+            ? getTranslation('support.permonth', { price: selected.product.priceString })
+            : selected.product.priceString
+        : '';
+
+    return (
+        <ScrollView contentContainerClassName="min-h-full items-center p-5 gap-y-6">
+            <Stack.Screen options={{ title: getTranslation('support.title') }} />
+
+            <View className="w-full max-w-xl gap-y-5">
+                <Text>{getTranslation('support.intro', { app: appName })}</Text>
+
+                <SupportGoal />
+
+                {!available || packagesError ? (
+                    <Text color="subtle">{getTranslation('support.unavailable')}</Text>
+                ) : !packages ? (
+                    <ActivityIndicator />
+                ) : (
+                    <Card direction="vertical" className="gap-4">
+                        <TierRow
+                            title={getTranslation('support.onetime')}
+                            packages={packages.oneTime}
+                            columns={columns}
+                            selected={selected}
+                            disabled={buying}
+                            onSelect={setSelectedId}
+                        />
+                        <TierRow
+                            title={getTranslation('support.monthly')}
+                            packages={packages.monthly}
+                            columns={columns}
+                            selected={selected}
+                            disabled={buying}
+                            onSelect={setSelectedId}
+                        />
+
+                        <View className="gap-2 pt-1">
+                            <Text variant="label" color="subtle" className="uppercase">
+                                {getTranslation('support.message.title')}
+                            </Text>
+                            <Field placeholder={getTranslation('support.name')} value={name} onChangeText={setName} maxLength={60} />
+                            <Field
+                                placeholder={getTranslation('support.message')}
+                                value={message}
+                                onChangeText={setMessage}
+                                maxLength={500}
+                                multiline
+                                numberOfLines={3}
+                                style={{ minHeight: 72 }}
+                            />
+                            <Checkbox checked={anonymous} onPress={() => setAnonymous(!anonymous)} text={getTranslation('support.anonymous')} />
+                        </View>
+
+                        {buying ? (
+                            <View className="h-10 items-center justify-center">
+                                <ActivityIndicator />
+                            </View>
+                        ) : (
+                            <Button
+                                size="large"
+                                align="center"
+                                icon={selected && isMonthly(selected) ? faHeart : faMugHot}
+                                disabled={!selected}
+                                onPress={selected ? () => buy(selected) : undefined}
+                            >
+                                {getTranslation('support.button', { amount: selectedPrice })}
+                            </Button>
+                        )}
+                    </Card>
+                )}
+            </View>
+
+            <View className="items-center gap-y-3 w-full">
+                <Text variant="header-xs">{getTranslation('about.heading.supporters')}</Text>
+                <SupporterList variant="feed" />
+            </View>
+        </ScrollView>
+    );
+}
+
+function TierRow({
+    title,
+    packages,
+    columns,
+    selected,
+    disabled,
+    onSelect,
+}: {
+    title: string;
+    packages: PurchasesPackage[];
+    columns: number;
+    selected?: PurchasesPackage;
+    disabled: boolean;
+    onSelect: (identifier: string) => void;
+}) {
+    if (!packages.length) return null;
+    return (
+        <View className="gap-1.5" accessibilityRole="radiogroup">
+            <Text variant="label" color="subtle" className="uppercase">
+                {title}
+            </Text>
+            <View className="flex-row flex-wrap gap-2">
+                {packages.map((pkg) => (
+                    <SupportTier
+                        key={pkg.identifier}
+                        pkg={pkg}
+                        selected={selected?.identifier === pkg.identifier}
+                        disabled={disabled}
+                        onPress={() => onSelect(pkg.identifier)}
+                    />
+                ))}
+                {Array.from({ length: columns - packages.length }, (_, i) => (
+                    <View key={i} className="flex-1 basis-0 min-w-[80px] px-2 border border-transparent" />
+                ))}
+            </View>
+        </View>
+    );
+}

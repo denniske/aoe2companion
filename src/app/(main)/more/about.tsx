@@ -24,6 +24,7 @@ import { Text } from '@app/components/text';
 import { ExpoUpdatesManifest } from 'expo-manifests';
 import { useShowTabBar } from '@app/hooks/use-show-tab-bar';
 import { Link } from '@app/components/link';
+import { SupporterList } from '@app/components/support/supporter-list';
 
 export default function AboutPage() {
     const getTranslation = useTranslation();
@@ -203,94 +204,7 @@ export default function AboutPage() {
 
             <View className="items-center gap-y-1">
                 <Text variant="header-xs">{getTranslation('about.heading.supporters')}</Text>
-                <MyText>Akita_AoE</MyText>
-                <MyText>Ak-guy</MyText>
-                <MyText>AnziehenOnMe</MyText>
-                <MyText>Amberk</MyText>
-                <MyText>Andreas Teppe</MyText>
-                <MyText>axør</MyText>
-                <MyText>BananaBenito</MyText>
-                <MyText>Babou08</MyText>
-                <MyText>Bytcniko</MyText>
-                <MyText>Chillingsith</MyText>
-                <MyText>Christian Jimenez</MyText>
-                <MyText>Colin</MyText>
-                <MyText>colonelotto</MyText>
-                <MyText>crosser4711</MyText>
-                <MyText>Darkwest</MyText>
-                <MyText>ddk_deepak</MyText>
-                <MyText>Dr. Bounty</MyText>
-                <MyText>duct_ape</MyText>
-                <MyText>Dumb Ian</MyText>
-                <MyText>edvorg</MyText>
-                <MyText>EhBahSuper</MyText>
-                <MyText>El Alejandro campeador</MyText>
-                <MyText>elite4seth</MyText>
-                <MyText>eltrevador</MyText>
-                <MyText>Fabian Riebe</MyText>
-                <MyText>Firestormhand</MyText>
-                <MyText>Freddy Rayes</MyText>
-                <MyText>Gareth Deacon</MyText>
-                <MyText>Ghost of 6am</MyText>
-                <MyText>GWig</MyText>
-                <MyText>|GZ| tAMe</MyText>
-                <MyText>Hans</MyText>
-                <MyText>Hellequinn</MyText>
-                <MyText>Hestia</MyText>
-                <MyText>Jannis V</MyText>
-                <MyText>John</MyText>
-                <MyText>Jolann</MyText>
-                <MyText>Jonas</MyText>
-                <MyText>JJ_Ronda</MyText>
-                <MyText>Kloakan</MyText>
-                <MyText>kobukguille</MyText>
-                <MyText>Laurens</MyText>
-                <MyText>leo</MyText>
-                <MyText>LiterallyPicasso</MyText>
-                <MyText>Lorenz Wimmer</MyText>
-                <MyText>Lukas</MyText>
-                <MyText>Lucas Clement</MyText>
-                <MyText>Maritos</MyText>
-                <MyText>Markus</MyText>
-                <MyText>Martin</MyText>
-                <MyText>Maxifruité</MyText>
-                <MyText>Maximilian Moschner</MyText>
-                <MyText>maxkorpinen</MyText>
-                <MyText>Mikael Laukkanen</MyText>
-                <MyText>moleMTL</MyText>
-                <MyText>momobo96</MyText>
-                <MyText>Mrandreagalassi</MyText>
-                <MyText>Noel</MyText>
-                <MyText>Noorulhuda Paleja</MyText>
-                <MyText>Pedro Bessone Bessone Tepedino</MyText>
-                <MyText>Pikmans030</MyText>
-                <MyText>pseudovictor</MyText>
-                <MyText>Radu</MyText>
-                <MyText>Ray</MyText>
-                <MyText>Riccardo Pilotti</MyText>
-                <MyText>Ron</MyText>
-                <MyText>Samuel Monarrez</MyText>
-                <MyText>Sihing Mo</MyText>
-                <MyText>S1nglecut</MyText>
-                <MyText>Sebastian Janus</MyText>
-                <MyText>Sebastiaan Van Hoorebeke</MyText>
-                <MyText>Spirit Airlinez</MyText>
-                <MyText>Stormtrooper</MyText>
-                <MyText>The Lag Monster</MyText>
-                <MyText>TheLochster</MyText>
-                <MyText>Toby Bates</MyText>
-                <MyText>Tom B</MyText>
-                <MyText>Triftransbar</MyText>
-                <MyText>Ultima Gaina</MyText>
-                <MyText>Vianney</MyText>
-                <MyText>Zachary Bird</MyText>
-                <MyText>@compumaster</MyText>
-                <MyText>@cooljoe</MyText>
-                <MyText>@gloorfindel</MyText>
-                <MyText>@hend0s</MyText>
-                <MyText>@qotile</MyText>
-                <MyText>@wired14</MyText>
-                <MyText>+ {getTranslation('about.anonymoussupporters')}</MyText>
+                <SupporterList variant="names" />
             </View>
 
             <View className="items-center gap-y-1">

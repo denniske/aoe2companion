@@ -109,6 +109,7 @@
         "react-native-markdown-display": "^7.0.2",
         "react-native-mmkv": "^3.3.1",
         "react-native-pager-view": "9.0.7",
+        "react-native-purchases": "11.0.2",
         "react-native-reanimated": "4.7.1",
         "react-native-render-html": "^6.3.4",
         "react-native-safe-area-context": "~5.11.1",
