@@ -454,7 +454,7 @@ export const changelog4: IChangelog = {
 };
 
 export const changelog: IChangelog = {
-    '230.0.0': [
+    '231.0.0': [
         {
             type: 'feature',
             title: 'Support the app',
