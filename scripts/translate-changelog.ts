@@ -163,6 +163,8 @@ function findClaude(): string | undefined {
     if (fs.existsSync(desktop)) {
         const versions = fs.readdirSync(desktop).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
         for (const v of versions) {
+            // The app also keeps plain files here (predownload-version).
+            if (!fs.statSync(path.join(desktop, v)).isDirectory()) continue;
             for (const build of fs.readdirSync(path.join(desktop, v))) {
                 candidates.push(path.join(desktop, v, build, 'claude.app/Contents/MacOS/claude'));
             }

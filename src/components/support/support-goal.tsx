@@ -31,41 +31,46 @@ function goalFraction(goal: { totalEur: number; goalEur: number }) {
  */
 export function SupportGoal({ linkToSupport }: { linkToSupport?: boolean }) {
     const getTranslation = useTranslation();
-    const { data: goal } = useSupportGoal();
+    const { data: goal, isError } = useSupportGoal();
 
-    if (!goal) {
+    if (!goal && !isError) {
         return <View style={{ height: 122 }} />;
     }
 
     return (
         <Card className="gap-4" href={linkToSupport ? '/more/support' : undefined}>
-            <ProgressRing fraction={goalFraction(goal)} size={88} stroke={9} />
+            <ProgressRing fraction={goal ? goalFraction(goal) : 0} size={88} stroke={9} />
             <View className="flex-1 gap-0.5">
                 <Text variant="label-sm" color="subtle" className="uppercase">
                     {getTranslation('support.goal.title')}
                 </Text>
-                <View className="flex-row items-baseline gap-1.5 flex-wrap">
-                    <Text variant="header-lg">{Math.round(goal.totalEur)} €</Text>
-                    <Text color="subtle">{getTranslation('support.goal.of', { goal: goal.goalEur })}</Text>
-                </View>
-                <View className="flex-row flex-wrap gap-x-3 gap-y-0.5 mt-1">
-                    <View className="flex-row items-center gap-1">
-                        <Icon icon={faHeart} size={11} color="subtle" />
-                        <Text variant="body-sm" color="subtle">
-                            {getTranslation('support.goal.subscribers', { count: goal.subscribers })}
-                        </Text>
-                    </View>
-                    <View className="flex-row items-center gap-1">
-                        <Icon icon={faMugHot} size={11} color="subtle" />
-                        <Text variant="body-sm" color="subtle">
-                            {getTranslation('support.goal.onetime', { amount: Math.round(goal.oneTimeEur) })}
-                        </Text>
-                    </View>
-                </View>
+                {/* Without the amounts the card still leads to the support page. */}
+                {!!goal && (
+                    <>
+                        <View className="flex-row items-baseline gap-1.5 flex-wrap">
+                            <Text variant="header-lg">{Math.round(goal.totalEur)} €</Text>
+                            <Text color="subtle">{getTranslation('support.goal.of', { goal: goal.goalEur })}</Text>
+                        </View>
+                        <View className="flex-row flex-wrap gap-x-3 gap-y-0.5 mt-1">
+                            <View className="flex-row items-center gap-1">
+                                <Icon icon={faHeart} size={11} color="subtle" />
+                                <Text variant="body-sm" color="subtle">
+                                    {getTranslation('support.goal.subscribers', { count: goal.subscribers })}
+                                </Text>
+                            </View>
+                            <View className="flex-row items-center gap-1">
+                                <Icon icon={faMugHot} size={11} color="subtle" />
+                                <Text variant="body-sm" color="subtle">
+                                    {getTranslation('support.goal.onetime', { amount: Math.round(goal.oneTimeEur) })}
+                                </Text>
+                            </View>
+                        </View>
+                    </>
+                )}
                 {!!linkToSupport && (
                     <View className="flex-row items-center gap-1 mt-1.5">
                         <Text variant="label" color="brand">
-                            {getTranslation('support.goal.cta')}
+                            {getTranslation('footer.buymeacoffee')}
                         </Text>
                         <Icon icon={faAngleRight} size={12} color="brand" />
                     </View>
@@ -78,17 +83,17 @@ export function SupportGoal({ linkToSupport }: { linkToSupport?: boolean }) {
 /** Just the ring, linking to the support page. For headers and the footer. */
 export function SupportGoalRing({ size = 34 }: { size?: number }) {
     const getTranslation = useTranslation();
-    const { data: goal } = useSupportGoal();
+    const { data: goal, isError } = useSupportGoal();
 
-    if (!goal) {
+    if (!goal && !isError) {
         return <View style={{ width: size, height: size }} />;
     }
 
-    const fraction = goalFraction(goal);
+    const fraction = goal ? goalFraction(goal) : 0;
 
     return (
         <Link href="/more/support" asChild>
-            <PressableOpacity accessibilityLabel={`${getTranslation('support.goal.title')}: ${Math.round(fraction * 100)}%`} hitSlop={8}>
+            <PressableOpacity accessibilityLabel={goal ? `${getTranslation('support.goal.title')}: ${Math.round(fraction * 100)}%` : getTranslation('footer.buymeacoffee')} hitSlop={8}>
                 <ProgressRing fraction={fraction} size={size} stroke={Math.max(3, Math.round(size / 9))} />
             </PressableOpacity>
         </Link>

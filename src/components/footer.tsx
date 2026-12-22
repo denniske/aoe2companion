@@ -52,7 +52,7 @@ export const Footer: React.FC = () => {
                             <View className="flex-row items-center gap-2">
                                 <SupportGoalRing size={30} />
                                 <Link color="subtle" href="/more/support">
-                                    {getTranslation('support.title')}
+                                    {getTranslation('footer.buymeacoffee')}
                                 </Link>
                             </View>
                         ) : (

@@ -73,7 +73,7 @@ export default function More() {
                 )}
                 {Platform.OS === 'web' && (
                     // Side by side when they fit, stacked on very narrow screens.
-                    <View className="flex-row flex-wrap justify-center gap-3 pt-4">
+                    <View className="flex-row flex-wrap justify-center gap-3 pt-4 pb-6">
                         <Link href={`https://play.google.com/store/apps/details?id=${appConfig.app.android.bundleId}`} target="_blank">
                             <Image source={require('../../../../assets/app-button-play-store.png')} className="h-12 w-40" contentFit="contain" />
                         </Link>

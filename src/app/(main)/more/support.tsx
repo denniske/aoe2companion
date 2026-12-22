@@ -87,7 +87,7 @@ export default function SupportPage() {
 
     return (
         <ScrollView contentContainerClassName="min-h-full items-center p-5 gap-y-6">
-            <Stack.Screen options={{ title: getTranslation('support.title') }} />
+            <Stack.Screen options={{ title: getTranslation('footer.buymeacoffee') }} />
 
             <View className="w-full max-w-xl gap-y-5">
                 <Text>{getTranslation('support.intro', { app: appName })}</Text>
