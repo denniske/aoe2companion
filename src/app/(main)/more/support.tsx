@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { ActivityIndicator, Linking, Platform, View } from 'react-native';
 import { Stack } from 'expo-router';
 import Constants from 'expo-constants';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -11,6 +11,7 @@ import { Card } from '@app/components/card';
 import { Field } from '@app/components/field';
 import { Checkbox } from '@app/components/checkbox';
 import { Button } from '@app/components/button';
+import { Link } from '@app/components/link';
 import { SupportGoal, supportGoalQueryKey } from '@app/components/support/support-goal';
 import { SupporterList, supportersQueryKey } from '@app/components/support/supporter-list';
 import { isMonthly, SupportTier } from '@app/components/support/support-tier';
@@ -18,6 +19,9 @@ import { useTranslation } from '@app/helper/translate';
 import { showAlert } from '@app/helper/alert';
 import { postSupportIntent, postSupportSync } from '@app/api/support';
 import { getSupportAppUserId, getSupportPackages, isSupportAvailable, purchaseSupportPackage, supportProductId } from '@app/service/purchases';
+
+// Apple's standard licence agreement: it applies because App Store Connect has no custom one.
+const APPLE_TERMS_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 
 type PurchaseResult = { status: 'bought'; appUserId: string } | { status: 'cancelled' } | { status: 'failed'; message?: string };
 
@@ -152,6 +156,18 @@ export default function SupportPage() {
                                 {getTranslation('support.button', { amount: selectedPrice })}
                             </Button>
                         )}
+
+                        {/* App Review wants both links where subscriptions are sold. */}
+                        <View className="flex-row flex-wrap items-center justify-center gap-x-4 gap-y-1">
+                            {Platform.OS === 'ios' && (
+                                <Link alt onPress={() => Linking.openURL(APPLE_TERMS_URL)}>
+                                    {getTranslation('about.legal.termsofuse')}
+                                </Link>
+                            )}
+                            <Link alt href="/more/privacy">
+                                {getTranslation('about.legal.privacypolicy')}
+                            </Link>
+                        </View>
                     </Card>
                 )}
             </View>
