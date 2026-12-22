@@ -215,7 +215,6 @@ export default function Competitive() {
                     </View>
 
                     <PlayerList
-                        hideIcons
                         list={
                             activePlayers.length > 0
                                 ? activePlayers
@@ -238,7 +237,6 @@ export default function Competitive() {
                                     <Text color="subtle" variant="body-xs" numberOfLines={1}>
                                         {player.match.mapName}
                                     </Text>
-                                    {player.isLive ? <View className="top-1 right-1 w-2 h-2 rounded-full bg-red-600 absolute" /> : null}
                                 </>
                             ) : (
                                 <>

@@ -27,3 +27,6 @@ export const AvatarBadge: React.FC<AvatarBadgeProps> = ({ isMe, verified, size, 
         </View>
     );
 };
+
+/** The red "streaming now" ring around a profile picture. Its parent wraps just the picture; render it before the badge, which sits on top. */
+export const AvatarLiveRing: React.FC = () => <View className="absolute -inset-1 rounded-full border-2 border-red-600" />;

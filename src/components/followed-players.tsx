@@ -11,6 +11,7 @@ import { containerClassName } from '@app/styles';
 import { UserLoginWrapper } from './user-login-wrapper';
 import { QueryBoundary } from '@app/components/query-boundary';
 import { IProfilesResultProfile } from '@app/api/helper/api.types';
+import { useIsLiveOnTwitch } from '@app/api/twitch';
 
 type ProfileIdListStr = 'select' | 'follow' | 'loading';
 
@@ -29,7 +30,13 @@ const FollowedPlayersSection = () => {
         queries: [profileFastQueryOptions(authProfileId, language), profilesByProfileIdsQueryOptions(followedIds, language)],
     });
 
-    const profileIdList = [authProfileId ? authProfile! : 'select', ...followedProfiles, 'follow'];
+    const isLiveOnTwitch = useIsLiveOnTwitch();
+    const withLive = <T extends { socialTwitchChannel?: string }>(profile: T) => ({
+        ...profile,
+        isLive: isLiveOnTwitch(profile.socialTwitchChannel),
+    });
+
+    const profileIdList = [authProfileId ? withLive(authProfile!) : 'select', ...followedProfiles.map(withLive), 'follow'];
 
     return <FollowedPlayersList list={profileIdList as any} />;
 };

@@ -20,3 +20,12 @@ export const useLiveTwitchAccounts = () => {
 
     return { ...rest, liveTwitchAccounts };
 };
+
+/** Tells whether a player's Twitch channel is streaming the game right now. */
+export const useIsLiveOnTwitch = () => {
+    const { liveTwitchAccounts } = useLiveTwitchAccounts();
+    const liveChannels = new Set(liveTwitchAccounts?.map((twitch) => twitch.user_login));
+
+    // Twitch logins are lowercase, the stored channel is not always.
+    return (channel?: string) => !!channel && liveChannels.has(channel.toLowerCase());
+};

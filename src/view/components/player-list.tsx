@@ -1,5 +1,5 @@
 import { PressableOpacity } from '@app/components/pressable-opacity';
-import { AvatarBadge } from '@app/components/avatar-badge';
+import { AvatarBadge, AvatarLiveRing } from '@app/components/avatar-badge';
 import { Button } from '@app/components/button';
 import { Card } from '@app/components/card';
 import { FlatList, FlatListProps, FlatListRef } from '@app/components/flat-list';
@@ -26,6 +26,8 @@ export interface IPlayerListPlayer {
     steamId?: string;
     verified?: boolean;
     avatarMediumUrl?: string;
+    /** Streaming on Twitch right now. */
+    isLive?: boolean;
 }
 
 /** 999 -> "999", 1620 -> "1.6k", 12019 -> "12k": the player boxes are too narrow for more. */
@@ -45,7 +47,6 @@ interface IPlayerProps<PlayerType extends IPlayerListPlayer> {
     image?: (player?: PlayerType) => React.ReactNode;
     variant?: 'vertical' | 'horizontal';
     wrap?: boolean;
-    hideIcons?: boolean;
     playerStyle?: ViewStyle;
     shouldLink: boolean;
 }
@@ -59,7 +60,6 @@ function Player<PlayerType extends IPlayerListPlayer>({
     wrap,
     footer,
     image,
-    hideIcons,
     playerStyle,
     shouldLink,
 }: IPlayerProps<PlayerType>) {
@@ -155,7 +155,8 @@ function Player<PlayerType extends IPlayerListPlayer>({
                 ) : (
                     <View className="mb-1">
                         <Image source={{ uri: player.avatarMediumUrl }} className="w-7 h-7 md:w-12 md:h-12 rounded-full" />
-                        {!hideIcons && <AvatarBadge isMe={isMe} verified={!!player.profileId && player.verified} size={isMedium ? 14 : 11} surface="card" />}
+                        {player.isLive && <AvatarLiveRing />}
+                        <AvatarBadge isMe={isMe} verified={!!player.profileId && player.verified} size={isMedium ? 14 : 11} surface="card" />
                     </View>
                 )}
                 {!!player.name && (
@@ -190,8 +191,8 @@ function Player<PlayerType extends IPlayerListPlayer>({
                         <Text numberOfLines={1} variant="label">
                             {player.name}
                         </Text>
-                        {isMe && !hideIcons && <Icon className="shrink-0" color="brand" icon={faUser} size={12} />}
-                        {!isMe && !hideIcons && player.profileId && player.verified && <Icon className="shrink-0" color="brand" icon={faCircleCheck} size={12} />}
+                        {isMe && <Icon className="shrink-0" color="brand" icon={faUser} size={12} />}
+                        {!isMe && player.profileId && player.verified && <Icon className="shrink-0" color="brand" icon={faCircleCheck} size={12} />}
                     </View>
                     {footer ? (
                         footer(player)
@@ -229,7 +230,6 @@ interface ISearchProps<PlayerType extends IPlayerListPlayer>
     /** In wrap mode, only render this many cards until the user presses "show more". */
     collapseAfter?: number;
     flatListRef?: FlatListRef<PlayerType | 'select' | 'follow' | 'loading'>;
-    hideIcons?: boolean;
     shouldLink?: boolean;
     playerStyle?: ViewStyle;
 }
@@ -245,7 +245,6 @@ export default function PlayerList<PlayerType extends IPlayerListPlayer>({
     flatListRef,
     footer,
     image,
-    hideIcons,
     playerStyle,
     shouldLink = true,
     ...props
@@ -264,7 +263,6 @@ export default function PlayerList<PlayerType extends IPlayerListPlayer>({
             image={image}
             variant={variant}
             wrap={wrap}
-            hideIcons={hideIcons}
             playerStyle={playerStyle}
             shouldLink={shouldLink}
         />

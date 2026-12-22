@@ -1,6 +1,7 @@
 import { PressableOpacity } from '@app/components/pressable-opacity';
 import { IProfileResult, IProfilesResultProfile } from '@app/api/helper/api.types';
-import { AvatarBadge } from '@app/components/avatar-badge';
+import { useIsLiveOnTwitch } from '@app/api/twitch';
+import { AvatarBadge, AvatarLiveRing } from '@app/components/avatar-badge';
 import { Icon } from '@app/components/icon';
 import { Link, useRouter } from 'expo-router';
 import React, { useState } from 'react';
@@ -207,11 +208,12 @@ export function UserMenu({ profile, fullProfile }: UserMenuProps) {
 }
 
 /**
- * The profile picture with its badge. Pressing it opens a verified player's Liquipedia info, and for everyone else
+ * The profile picture with its badge, and a ring while the player is streaming. Pressing it opens a verified player's Liquipedia info, and for everyone else
  * (or when Liquipedia has no such player) the picture in full size.
  */
 function ProfilePicture({ profile }: { profile: IProfilesResultProfile }) {
     const authProfileId = useAuthProfileId();
+    const isLiveOnTwitch = useIsLiveOnTwitch();
     const [isPopupVisible, setIsPopupVisible] = useState(false);
     const liquipediaId = profile.verified ? profile.socialLiquipedia : undefined;
     const { isError } = useTournamentPlayer(liquipediaId);
@@ -227,6 +229,7 @@ function ProfilePicture({ profile }: { profile: IProfilesResultProfile }) {
                 accessibilityLabel={profile.name}
             >
                 <Image source={{ uri: profile.avatarFullUrl }} className="rounded-full w-[38px] h-[38px]" />
+                {isLiveOnTwitch(profile.socialTwitchChannel) && <AvatarLiveRing />}
                 <AvatarBadge isMe={profile.profileId === authProfileId} verified={profile.verified} size={14} surface="page" />
             </PressableOpacity>
 
