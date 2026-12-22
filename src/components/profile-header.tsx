@@ -3,6 +3,7 @@ import { IProfileResult, IProfilesResultProfile } from '@app/api/helper/api.type
 import { useIsLiveOnTwitch } from '@app/api/twitch';
 import { AvatarBadge, AvatarLiveRing } from '@app/components/avatar-badge';
 import { Icon } from '@app/components/icon';
+import { OutlinedIcon } from '@app/components/outlined-icon';
 import { Link, useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { View } from 'react-native';
@@ -29,7 +30,7 @@ import { LinkedAoEAccount, LinkedAoECompanionAccount, LinkedPlatformAccount } fr
 import { UserLoginWrapper } from '@app/components/user-login-wrapper';
 import { Skeleton } from '@app/components/skeleton';
 
-import { faCheckCircle, faFamily, faHeart as faHeartSolid, faLink, faUserTimes } from '@fortawesome/sharp-solid-svg-icons';
+import { faBell, faBellSlash, faCheckCircle, faFamily, faHeart as faHeartSolid, faLink, faUserTimes } from '@fortawesome/sharp-solid-svg-icons';
 import { faHeart as faHeartRegular } from '@fortawesome/sharp-regular-svg-icons';
 
 interface UserMenuProps {
@@ -48,10 +49,26 @@ export function UserMenu({ profile, fullProfile }: UserMenuProps) {
 
     const { data: account } = useAccount();
 
-    const followingThisUser = !!account?.followedPlayers.find((f) => f.profileId === profileId);
+    const followEntry = account?.followedPlayers.find((f) => f.profileId === profileId);
+    const followingThisUser = !!followEntry;
+    const subscribedToThisUser = followEntry?.subscribed ?? false;
 
     const followMutation = useFollowMutation();
     const unfollowMutation = useUnfollowMutation();
+
+    // Tapping the heart cycles through three states:
+    // 1. not following        -> follow + subscribe to match notifications
+    // 2. following + subscribed -> keep following but unsubscribe
+    // 3. following + unsubscribed -> unfollow
+    const onPressFollow = () => {
+        if (!followingThisUser) {
+            followMutation.mutate({ profileIds: [profileId!], subscribed: true });
+        } else if (subscribedToThisUser) {
+            followMutation.mutate({ profileIds: [profileId!], subscribed: false });
+        } else {
+            unfollowMutation.mutate([profileId!]);
+        }
+    };
 
     const saveAccountMutation = useSaveAccountMutation();
     const unlinkSteamMutation = useUnlinkSteamMutation();
@@ -198,9 +215,21 @@ export function UserMenu({ profile, fullProfile }: UserMenuProps) {
                     Component={PressableOpacity}
                     className="w-8 items-center justify-center"
                     hitSlop={10}
-                    onPress={followingThisUser ? () => unfollowMutation.mutate([profileId]) : () => followMutation.mutate([profileId])}
+                    onPress={onPressFollow}
                 >
-                    <Icon icon={followingThisUser ? faHeartSolid : faHeartRegular} size={20} color="accent-[#ef4444]" />
+                    <View className="relative">
+                        <Icon icon={followingThisUser ? faHeartSolid : faHeartRegular} size={20} color="accent-[#ef4444]" />
+                        {followingThisUser && (
+                            <View className="absolute -bottom-[3px] -right-[3px] h-3.5 w-3.5 items-center justify-center">
+                                <OutlinedIcon
+                                    icon={subscribedToThisUser ? faBell : faBellSlash}
+                                    size={9}
+                                    colorClassName="accent-black dark:accent-white"
+                                    outlineColorClassName="accent-gold-50 dark:accent-blue-950"
+                                />
+                            </View>
+                        )}
+                    </View>
                 </UserLoginWrapper>
             )}
         </View>

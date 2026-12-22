@@ -19,6 +19,7 @@ export interface IAccountFollowedPlayer {
     name?: string;
     country?: string;
     games?: number;
+    subscribed?: boolean;
 }
 
 export interface IAccount {
@@ -142,7 +143,7 @@ export async function fetchAccount(): Promise<IAccount> {
         }
 
         await saveAccount(accountData);
-        await followV2(following.map((f: IFollowingEntry) => f.profileId));
+        await followV2({ profileIds: following.map((f: IFollowingEntry) => f.profileId) });
     }
 
     return await fetchJson(url, {
@@ -204,11 +205,19 @@ export async function saveAccount(account: PartialAccountWithPartialPrefs): Prom
 //     return;
 // }
 
-export async function followV2(profileIds: number[]): Promise<IResult> {
+export interface IFollowParams {
+    profileIds: number[];
+    // When following a player the user is automatically subscribed to match
+    // notifications. Passing `false` keeps the follow but stops notifications.
+    subscribed?: boolean;
+}
+
+export async function followV2({ profileIds, subscribed = true }: IFollowParams): Promise<IResult> {
     const url = getHost('aoe2companion-api') + `v2/follow`;
 
     const data = {
         profileIds,
+        subscribed,
     };
 
     return await fetchJson(url, {

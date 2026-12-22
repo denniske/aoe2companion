@@ -38,7 +38,7 @@ function FeedAction({ user }: { user: IPlayerListPlayer }) {
             if (followingThisUser) {
                 await unfollowMutation.mutateAsync([user.profileId]);
             } else {
-                await followMutation.mutateAsync([user.profileId]);
+                await followMutation.mutateAsync({ profileIds: [user.profileId] });
             }
         } catch (e) {
             console.error(e);

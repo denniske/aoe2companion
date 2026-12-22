@@ -11,7 +11,7 @@ export const useFollowMutation = () => {
     return useMutation({
         mutationKey: ['follow'],
         mutationFn: followV2,
-        onMutate: async (_profileIds) => {
+        onMutate: async ({ profileIds, subscribed = true }) => {
             const allQueries = queryClient.getQueryCache().findAll();
             if (allQueries.length === 0) {
                 throw new Error('No queries found in the cache. Did you do HMR?');
@@ -21,18 +21,25 @@ export const useFollowMutation = () => {
             const previousAccount = queryClient.getQueryData(QUERY_KEY_ACCOUNT());
 
             const newAccount = produce(previousAccount, (draft: IAccount) => {
-                draft.followedPlayers.push(..._profileIds.map(profileId => ({ profileId })));
-                draft.followedPlayers = uniqBy(draft.followedPlayers, p => p.profileId);
+                // Update the subscription state for players that are already followed...
+                draft.followedPlayers.forEach((p) => {
+                    if (profileIds.includes(p.profileId)) {
+                        p.subscribed = subscribed;
+                    }
+                });
+                // ...and add any newly followed players.
+                draft.followedPlayers.push(...profileIds.map((profileId) => ({ profileId, subscribed })));
+                draft.followedPlayers = uniqBy(draft.followedPlayers, (p) => p.profileId);
             });
 
             queryClient.setQueryData(QUERY_KEY_ACCOUNT(), newAccount);
 
-            return { previousAccount, _profileIds };
+            return { previousAccount, profileIds };
         },
-        onError: (err, _profileIds, context) => {
+        onError: (err, _variables, context) => {
             queryClient.setQueryData(QUERY_KEY_ACCOUNT(), context?.previousAccount);
         },
-        onSettled: async (_profileIds) => {
+        onSettled: async () => {
             if ((queryClient.isMutating({ mutationKey: ['follow'] }) + queryClient.isMutating({ mutationKey: ['unfollow'] })) === 1) {
                 await queryClient.invalidateQueries({ queryKey: QUERY_KEY_ACCOUNT(), refetchType: 'all' });
             }
