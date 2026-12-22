@@ -1,3 +1,4 @@
+import { Player } from '@app/api/liquipedia.types';
 import { useTournamentPlayer } from '@app/api/tournaments';
 import { Card } from '@app/components/card';
 import { Text } from '@app/components/text';
@@ -10,6 +11,9 @@ import {BottomSheet, BottomSheetProps} from '../bottom-sheet';
 import { formatCustom } from '@nex/data';
 import { useTranslation } from '@app/helper/translate';
 
+export const formatWinnings = (total: Player['totalWinnings']) =>
+    total && formatCurrency({ ...total, amount: Math.round(total.amount) })[0].replace(/(,\d{3})/i, 'K');
+
 const Attribute: React.FC<{ label: string; value?: string }> = ({ label, value }) =>
     value && (
         <View className="flex-row justify-between items-center">
@@ -21,7 +25,6 @@ const Attribute: React.FC<{ label: string; value?: string }> = ({ label, value }
 export const TournamentPlayerPopup: React.FC<{ id: string; title: string } & Pick<BottomSheetProps, 'isActive' | 'onClose'>> = ({ id, ...props }) => {
     const getTranslation = useTranslation();
     const { data: player, isLoading } = useTournamentPlayer(id);
-    const total = player?.totalWinnings;
 
     return (
         <BottomSheet {...props} closeButton>
@@ -32,7 +35,8 @@ export const TournamentPlayerPopup: React.FC<{ id: string; title: string } & Pic
                     <View className="mt-4 gap-4">
                         <Card direction="horizontal" className="px-3 gap-3">
                             {!!(player.image) && (
-                                <Image source={{ uri: player.image }} className="w-28" style={{ aspectRatio: 0.66 }} contentFit="contain" />
+                                // Everything in style: next to a className, expo-image drops the style on web.
+                                <Image source={{ uri: player.image }} style={{ width: 112, aspectRatio: 0.66 }} contentFit="contain" />
                             )}
                             <View className="gap-0.5 flex-1">
                                 <Attribute label={getTranslation('tournaments.player.name')} value={player.fullName} />
@@ -42,7 +46,7 @@ export const TournamentPlayerPopup: React.FC<{ id: string; title: string } & Pic
                                 />
                                 <Attribute
                                     label={getTranslation('tournaments.player.totalwinnings')}
-                                    value={total && formatCurrency({ ...total, amount: Math.round(total.amount) })[0].replace(/(,\d{3})/i, 'K')}
+                                    value={formatWinnings(player.totalWinnings)}
                                 />
                                 <Attribute label={getTranslation('tournaments.player.status')} value={player.status} />
                                 <Attribute label={getTranslation('tournaments.player.yearsactive')} value={player.yearsActive} />

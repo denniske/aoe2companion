@@ -23,6 +23,7 @@ import NotFound from '@app/app/(main)/+not-found';
 import { useTranslation } from '@app/helper/translate';
 import { Translated } from '@app/components/translated';
 import { LadderProfileSection } from '@app/view/ladder-tournament/ladder-profile-section';
+import { TournamentPlayerCard } from '@app/view/tournaments/player-card';
 
 type UserPageParams = {
     profileId: string;
@@ -156,6 +157,8 @@ export default function ProfilePage() {
                     <Skeleton alt className="w-48 h-11" />
                 )}
             </View>
+
+            <TournamentPlayerCard profileId={profileId} className="px-4 pt-4" />
 
             <AnimateIn skipFirstAnimation>
                 <ProfileLeaderboards profile={fullProfile} leaderboardIds={leaderboardIds} />

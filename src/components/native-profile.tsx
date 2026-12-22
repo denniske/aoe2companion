@@ -13,6 +13,7 @@ import { MyText } from '@app/view/components/my-text';
 import Profile from '@app/view/components/profile';
 import { ProfileLeaderboards } from '@app/components/profile-leaderboards';
 import { LadderProfileSection } from '@app/view/ladder-tournament/ladder-profile-section';
+import { TournamentPlayerCard } from '@app/view/tournaments/player-card';
 import { Match } from '@app/components/match/match';
 import { Card } from '@app/components/card';
 import { PressableOpacity } from '@app/components/pressable-opacity';
@@ -79,6 +80,8 @@ export default function MainProfile() {
                         <Profile data={profile} profileId={profileId} ready={profile != null} showLeaderboardRows={false} />
                     )}
                 </View>
+
+                <TournamentPlayerCard profileId={profileId} className="px-4 pt-3" />
 
                 <ProfileLeaderboards
                     profile={profile ?? undefined}

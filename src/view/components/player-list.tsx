@@ -1,4 +1,5 @@
 import { PressableOpacity } from '@app/components/pressable-opacity';
+import { AvatarBadge } from '@app/components/avatar-badge';
 import { Button } from '@app/components/button';
 import { Card } from '@app/components/card';
 import { FlatList, FlatListProps, FlatListRef } from '@app/components/flat-list';
@@ -25,6 +26,14 @@ export interface IPlayerListPlayer {
     steamId?: string;
     verified?: boolean;
     avatarMediumUrl?: string;
+}
+
+/** 999 -> "999", 1620 -> "1.6k", 12019 -> "12k": the player boxes are too narrow for more. */
+function formatGames(games?: number) {
+    if (!games) return '<10';
+    if (games < 1000) return games.toString();
+    const thousands = games / 1000;
+    return `${thousands < 10 ? Math.round(thousands * 10) / 10 : Math.round(thousands)}k`;
 }
 
 interface IPlayerProps<PlayerType extends IPlayerListPlayer> {
@@ -73,7 +82,7 @@ function Player<PlayerType extends IPlayerListPlayer>({
 
     if (player === 'loading') {
         return (
-            <Card direction="vertical" className="items-center justify-center gap-1! py-2 px-2.5 w-20 md:w-32 md:py-4" style={playerStyle}>
+            <Card direction="vertical" className="items-center justify-center gap-1! py-2 px-1.5! w-20 md:w-32 md:py-4" style={playerStyle}>
                 {FullSkeleton}
             </Card>
         );
@@ -84,7 +93,7 @@ function Player<PlayerType extends IPlayerListPlayer>({
             <UserLoginWrapper
                 Component={Card}
                 direction="vertical"
-                className="items-center justify-center gap-1! py-2 px-2.5 w-20 md:w-32 md:py-4 relative"
+                className="items-center justify-center gap-1! py-2 px-1.5! w-20 md:w-32 md:py-4 relative"
                 href="/players/select"
                 style={playerStyle}
             >
@@ -105,7 +114,7 @@ function Player<PlayerType extends IPlayerListPlayer>({
             <UserLoginWrapper
                 Component={Card}
                 direction="vertical"
-                className="items-center justify-center gap-1! py-2 px-2.5 w-20 md:w-32 md:py-4 relative"
+                className="items-center justify-center gap-1! py-2 px-1.5! w-20 md:w-32 md:py-4 relative"
                 href="/players/follow"
                 style={playerStyle}
             >
@@ -136,27 +145,30 @@ function Player<PlayerType extends IPlayerListPlayer>({
         return (
             <Card
                 direction="vertical"
-                className={cn('items-center justify-center gap-1! py-2 px-2.5 md:py-4', cardWidthClassName ?? 'md:min-w-32')}
+                className={cn('items-center justify-center gap-1! py-2 px-1.5! md:py-4', cardWidthClassName ?? 'md:min-w-32')}
                 style={playerStyle}
                 onPress={selectedUser ? () => selectedUser?.(player) : undefined}
                 href={href}
             >
-                {image ? image(player) : <Image source={{ uri: player.avatarMediumUrl }} className="w-7 h-7 md:w-12 md:h-12 rounded-full" />}
-                {!!player.name && (
-                    <View className="flex-row gap-1 max-w-full items-center">
-                        {isMe && !hideIcons && <Icon className="shrink-0" color="brand" icon={faUser} size={12} />}
-                        <Text numberOfLines={1} variant={isMedium ? 'label' : 'body-sm'} allowFontScaling={false}>
-                            {player.name}
-                        </Text>
-                        {!isMe && !hideIcons && player.profileId && player.verified && <Icon className="shrink-0" color="brand" icon={faCircleCheck} size={12} />}
+                {image ? (
+                    image(player)
+                ) : (
+                    <View className="mb-1">
+                        <Image source={{ uri: player.avatarMediumUrl }} className="w-7 h-7 md:w-12 md:h-12 rounded-full" />
+                        {!hideIcons && <AvatarBadge isMe={isMe} verified={!!player.profileId && player.verified} size={isMedium ? 14 : 11} surface="card" />}
                     </View>
+                )}
+                {!!player.name && (
+                    <Text numberOfLines={1} className="max-w-full" variant={isMedium ? 'label' : 'body-sm'} allowFontScaling={false}>
+                        {player.name}
+                    </Text>
                 )}
 
                 {footer ? (
                     footer(player)
                 ) : (
                     <Text color="subtle" variant={isMedium ? 'body-sm' : 'body-xs'} numberOfLines={1} allowFontScaling={false}>
-                        {getTranslation('profilecard.matches', { games: player.games || '<10', count: player.games || undefined })}
+                        {getTranslation('profilecard.matches', { games: formatGames(player.games), count: player.games || undefined })}
                     </Text>
                 )}
             </Card>
@@ -185,7 +197,7 @@ function Player<PlayerType extends IPlayerListPlayer>({
                         footer(player)
                     ) : (
                         <Text variant="body-sm" color="subtle">
-                            {getTranslation('profilecard.matches', { games: player.games || '<10', count: player.games || undefined })}
+                            {getTranslation('profilecard.matches', { games: formatGames(player.games), count: player.games || undefined })}
                         </Text>
                     )}
                 </View>

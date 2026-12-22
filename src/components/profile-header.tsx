@@ -1,5 +1,6 @@
 import { PressableOpacity } from '@app/components/pressable-opacity';
 import { IProfileResult, IProfilesResultProfile } from '@app/api/helper/api.types';
+import { AvatarBadge } from '@app/components/avatar-badge';
 import { Icon } from '@app/components/icon';
 import { Link, useRouter } from 'expo-router';
 import React, { useState } from 'react';
@@ -15,6 +16,7 @@ import { useSaveAccountMutation } from '@app/mutations/save-account';
 import { useUnlinkSteamMutation } from '@app/mutations/unlink-steam';
 import { useTournamentPlayer } from '@app/api/tournaments';
 import { TournamentPlayerPopup } from '@app/view/tournaments/player-popup';
+import { BottomSheet } from '@app/view/bottom-sheet';
 import { MyText } from '@app/view/components/my-text';
 import { Link as StyledLink } from '@app/components/link';
 import { Image } from '@/src/components/uniwind/image';
@@ -55,8 +57,6 @@ export function UserMenu({ profile, fullProfile }: UserMenuProps) {
 
     const router = useRouter();
 
-    const { data: liquipediaProfile } = useTournamentPlayer(profile?.socialLiquipedia);
-
     const showResetOrUnlinkDialog = () => {
         if (account?.steamId || account?.authRelicId) {
             showAlert(
@@ -90,8 +90,6 @@ export function UserMenu({ profile, fullProfile }: UserMenuProps) {
         saveAccountMutation.mutate({ profileId: null });
         router.replace('/players/select');
     };
-
-    const [showTournamentPlayer, setShowTournamentPlayer] = useState(false);
 
     if (!profileId || !profile || !fullProfile) {
         return (
@@ -165,26 +163,6 @@ export function UserMenu({ profile, fullProfile }: UserMenuProps) {
                 </MenuNew>
             )}
 
-            {!!(liquipediaProfile) && (
-                <TournamentPlayerPopup
-                    id={profile.socialLiquipedia!}
-                    title={liquipediaProfile.name}
-                    isActive={showTournamentPlayer}
-                    onClose={() => setShowTournamentPlayer(false)}
-                />
-            )}
-
-            {!!(profile.verified) && (
-                <PressableOpacity
-                    className="w-8 items-center justify-center"
-                    onPress={() => setShowTournamentPlayer(true)}
-                    disabled={!liquipediaProfile}
-                    hitSlop={10}
-                >
-                    <Icon icon={faCheckCircle} color="brand" size={20} />
-                </PressableOpacity>
-            )}
-
             <MenuNew
                 contentStyle={{
                     padding: 15,
@@ -228,6 +206,47 @@ export function UserMenu({ profile, fullProfile }: UserMenuProps) {
     );
 }
 
+/**
+ * The profile picture with its badge. Pressing it opens a verified player's Liquipedia info, and for everyone else
+ * (or when Liquipedia has no such player) the picture in full size.
+ */
+function ProfilePicture({ profile }: { profile: IProfilesResultProfile }) {
+    const authProfileId = useAuthProfileId();
+    const [isPopupVisible, setIsPopupVisible] = useState(false);
+    const liquipediaId = profile.verified ? profile.socialLiquipedia : undefined;
+    const { isError } = useTournamentPlayer(liquipediaId);
+    const popupProps = { title: profile.name, isActive: isPopupVisible, onClose: () => setIsPopupVisible(false) };
+
+    return (
+        <>
+            <PressableOpacity
+                onPress={() => setIsPopupVisible(true)}
+                disabled={!liquipediaId && !profile.avatarFullUrl}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel={profile.name}
+            >
+                <Image source={{ uri: profile.avatarFullUrl }} className="rounded-full w-[38px] h-[38px]" />
+                <AvatarBadge isMe={profile.profileId === authProfileId} verified={profile.verified} size={14} surface="page" />
+            </PressableOpacity>
+
+            {liquipediaId && !isError ? (
+                <TournamentPlayerPopup id={liquipediaId} {...popupProps} />
+            ) : (
+                <BottomSheet {...popupProps} closeButton>
+                    <View className="items-center pt-6 pb-2">
+                        <Image
+                            source={{ uri: profile.avatarFullUrl }}
+                            style={{ width: '100%', maxWidth: 320, aspectRatio: 1, borderRadius: 8 }}
+                            contentFit="contain"
+                        />
+                    </View>
+                </BottomSheet>
+            )}
+        </>
+    );
+}
+
 export function UserTitle({ profile }: UserMenuProps) {
     const getTranslation = useTranslation();
 
@@ -235,7 +254,7 @@ export function UserTitle({ profile }: UserMenuProps) {
         <HeaderTitle
             iconComponent={
                 profile ? (
-                    <Image source={{ uri: profile?.avatarFullUrl }} className="rounded-full w-[38px] h-[38px]" />
+                    <ProfilePicture key={profile.profileId} profile={profile} />
                 ) : (
                     <Skeleton alt className="rounded-full w-[38px] h-[38px]" />
                 )

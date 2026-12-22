@@ -41,7 +41,8 @@ export const MapCard: React.FC<{ map: Map }> = ({ map }) => {
             <BottomSheet closeButton isActive={isVisible} onClose={() => setIsVisible(false)} title={map.name}>
                 <View className="mt-4 gap-4">
                     <View className="flex-row items-center gap-4">
-                        {!!map.image && <Image source={{ uri: map.image }} contentFit="contain" className="w-36" style={{ aspectRatio: 2 }} />}
+                        {/* Everything in style: next to a className, expo-image drops the style on web. */}
+                        {!!map.image && <Image source={{ uri: map.image }} contentFit="contain" style={{ width: 144, aspectRatio: 2 }} />}
                         <View className="flex-1">
                             <MapAttribute label={getTranslation('tournaments.map.creator')} value={map.creator} />
                             <MapAttribute label={getTranslation('tournaments.map.type')} value={map.category} />

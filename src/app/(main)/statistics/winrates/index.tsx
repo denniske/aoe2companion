@@ -1,99 +1,100 @@
-import { useMeta } from '@app/api/meta';
-import { ScrollView } from '@app/components/scroll-view';
-import { MIN_RANKED_GAMES } from '@app/components/stats-overview/meta-helpers';
+import { MetaCivsResponse, useMeta } from '@app/api/meta';
+import { Card } from '@app/components/card';
+import { Icon } from '@app/components/icon';
+import { PressableOpacity } from '@app/components/pressable-opacity';
+import { StatsPage } from '@app/components/stats-overview/stats-page';
+import { BalanceBar, CivIcon, EdgeText, MetaPlaceholder, pct, ShareBar } from '@app/components/stats-overview/stats-ui';
 import { Text } from '@app/components/text';
-import { CivWinrateCard, CivWinrateCardData } from '@app/components/winrates/civ-card';
-import { Slider2 } from '@app/view/components/slider2';
-import { Stack } from 'expo-router';
-import { sortBy } from 'lodash';
-import React from 'react';
-import { View } from 'react-native';
 import { useTranslation } from '@app/helper/translate';
+import { useBreakpoints } from '@app/hooks/use-breakpoints';
+import { faCaretDown, faCaretUp } from '@fortawesome/sharp-solid-svg-icons';
+import { Link } from 'expo-router';
+import { orderBy } from 'lodash';
+import React, { useState } from 'react';
+import { View } from 'react-native';
 
-// Our own /api/meta civ stats (ranked 1v1, last 30 days), mapped into the shape
-// CivWinrateCard takes. Civs under MIN_RANKED_GAMES are left out, as on the other
-// stats pages: a handful of games gives a meaningless extreme win rate.
+type CivStats = MetaCivsResponse['civs'][number];
+type SortKey = 'winRate' | 'playRate';
+
+const NAME_CLASS = 'w-24 md:w-40';
+// Two bars plus their values do not fit side by side on a phone, so there the value sits above its bar.
+const RATE_CLASS = 'flex-col-reverse gap-1 md:flex-row md:items-center md:gap-2';
+// Extra space between the two rate columns, on top of the row's gap.
+const PLAY_RATE_MARGIN = 12;
+const VALUE_CLASS = 'items-end md:w-12';
+
+const CivRow: React.FC<{ civ: CivStats; maxPlayRate: number; playRateWidth: number }> = ({ civ, maxPlayRate, playRateWidth }) => (
+    <Link asChild href={`/statistics/winrates/${civ.civ}`}>
+        <PressableOpacity className="flex-row items-center gap-3 md:gap-4 px-4 py-2 hover:bg-gray-50 hover:dark:bg-blue-800">
+            <CivIcon civ={civ} size={24} />
+            <Text variant="label-sm" className={NAME_CLASS} numberOfLines={1}>
+                {civ.civName}
+            </Text>
+            <View className={`flex-1 ${RATE_CLASS}`}>
+                <BalanceBar winRate={civ.winRate} className="md:flex-1" />
+                <View className={VALUE_CLASS}>
+                    <EdgeText winRate={civ.winRate} />
+                </View>
+            </View>
+            <View className={RATE_CLASS} style={{ width: playRateWidth, marginLeft: PLAY_RATE_MARGIN }}>
+                <ShareBar fraction={civ.playRate / maxPlayRate} className="md:flex-1" />
+                <View className={VALUE_CLASS}>
+                    <Text variant="label-sm" className="tabular-nums">
+                        {pct(civ.playRate)}
+                    </Text>
+                </View>
+            </View>
+        </PressableOpacity>
+    </Link>
+);
+
 export default function WinratesPage() {
     const getTranslation = useTranslation();
-    const { data } = useMeta('civs');
-    const civs: CivWinrateCardData[] | undefined = data?.civs
-        .filter((c) => c.games >= MIN_RANKED_GAMES)
-        .map((c) => ({ civ_name: c.civ, civName: c.civName, civImageUrl: c.civImageUrl, win_rate: c.winRate, play_rate: c.playRate, num_games: c.games }));
-    const sortedWinrates = civs ? sortBy(civs, 'win_rate') : Array(5).fill(null);
-    const sortedPlayrates = civs ? sortBy(civs, 'play_rate') : Array(5).fill(null);
-    // Bars run to the most played civ, at least 8%: aoe4 has fewer civs, so its top play
-    // rates pass the fixed 8% aoe2 used and the bar overflowed the card.
-    const maxPlayrate = Math.max(8, Math.ceil(Math.max(0, ...(civs ?? []).map((c) => c.play_rate)) * 100));
+    const { isMedium } = useBreakpoints();
+    const { data, error } = useMeta('civs');
+    const [sort, setSort] = useState<{ key: SortKey; direction: 'asc' | 'desc' }>({ key: 'winRate', direction: 'desc' });
+
+    const civs = orderBy(data?.civs ?? [], sort.key, sort.direction);
+    // Play rate bars run to the most played civ, so they use the full width in both games.
+    const maxPlayRate = Math.max(...civs.map((c) => c.playRate));
+
+    // The win rate bar takes the space that is left; the play rate needs less precision.
+    const playRateWidth = isMedium ? 192 : 52;
+
+    const sortHeader = (key: SortKey, label: string) => (
+        <PressableOpacity
+            className={key === 'winRate' ? 'flex-1 flex-row items-center gap-1' : 'flex-row items-center gap-1'}
+            // On a phone the label is wider than its column; aligned right, it runs into the free space on its left.
+            style={key === 'playRate' && { width: playRateWidth, marginLeft: PLAY_RATE_MARGIN, justifyContent: isMedium ? 'flex-start' : 'flex-end' }}
+            accessibilityRole="button"
+            onPress={() => setSort({ key, direction: sort.key === key && sort.direction === 'desc' ? 'asc' : 'desc' })}
+        >
+            <Text variant="label-xs" color={sort.key === key ? 'default' : 'subtle'} className="uppercase shrink-0" numberOfLines={1}>
+                {label}
+            </Text>
+            {sort.key === key && <Icon className="shrink-0" icon={sort.direction === 'desc' ? faCaretDown : faCaretUp} size={10} />}
+        </PressableOpacity>
+    );
 
     return (
-        <ScrollView className="flex-1" contentContainerClassName="gap-5">
-            <Stack.Screen
-                options={{
-                    title: getTranslation('winrates.title'),
-                }}
-            />
-            <View className="gap-2 py-4">
-                <View className="flex-row justify-between items-center px-4">
-                    <Text variant="header-lg">{getTranslation('winrates.highestwinrates')}</Text>
-                </View>
-                <Slider2
-                    className="pb-6"
-                    paginationStyle={{ bottom: 0 }}
-                    slides={[...sortedWinrates]
-                        .reverse()
-                        .slice(0, 5)
-                        .map((civ, index) => (
-                            <CivWinrateCard civ={civ} maxPlayrate={maxPlayrate} key={civ?.civ_name ?? index} />
+        <StatsPage title={getTranslation('winrates.title')} matches={data?.matches}>
+            <Card direction="vertical" className="gap-0! px-0! py-2!">
+                {!data ? (
+                    <MetaPlaceholder error={error} height={400} />
+                ) : (
+                    <>
+                        <View className="flex-row items-center gap-3 md:gap-4 px-4 py-2">
+                            <View style={{ width: 24 }} />
+                            <View className={NAME_CLASS} />
+                            {sortHeader('winRate', getTranslation('winrates.winrate'))}
+                            {sortHeader('playRate', getTranslation('winrates.playrate'))}
+                        </View>
+                        {civs.map((civ) => (
+                            <CivRow key={civ.civ} civ={civ} maxPlayRate={maxPlayRate} playRateWidth={playRateWidth} />
                         ))}
-                />
-            </View>
-
-            <View className="gap-2">
-                <View className="flex-row justify-between items-center px-4">
-                    <Text variant="header-lg">{getTranslation('winrates.lowestwinrates')}</Text>
-                </View>
-                <Slider2
-                    className="pb-6"
-                    paginationStyle={{ bottom: 0 }}
-                    slides={[...sortedWinrates].slice(0, 5).map((civ, index) => (
-                        <CivWinrateCard civ={civ} maxPlayrate={maxPlayrate} key={civ?.civ_name ?? index} />
-                    ))}
-                />
-            </View>
-
-            <View className="gap-2">
-                <View className="flex-row justify-between items-center px-4">
-                    <Text variant="header-lg">{getTranslation('winrates.mostplayedcivilizations')}</Text>
-                </View>
-                <Slider2
-                    className="pb-6"
-                    paginationStyle={{ bottom: 0 }}
-                    slides={[...sortedPlayrates]
-                        .reverse()
-                        .slice(0, 5)
-                        .map((civ, index) => (
-                            <CivWinrateCard civ={civ} maxPlayrate={maxPlayrate} key={civ?.civ_name ?? index} />
-                        ))}
-                />
-            </View>
-
-            <View className="gap-2">
-                <View className="flex-row justify-between items-center px-4">
-                    <Text variant="header-lg">{getTranslation('winrates.leastplayedcivilizations')}</Text>
-                </View>
-                <Slider2
-                    className="pb-6"
-                    paginationStyle={{ bottom: 0 }}
-                    slides={[...sortedPlayrates].slice(0, 5).map((civ, index) => (
-                        <CivWinrateCard civ={civ} maxPlayrate={maxPlayrate} key={civ?.civ_name ?? index} />
-                    ))}
-                />
-            </View>
-
-            <Text variant="body-sm" color="subtle" className="px-4 pb-4 text-center">
-                {getTranslation('statistics.scope.ranked1v1Last30')}
-                {data?.matches ? ` · ${getTranslation('statistics.scope.matchCount', { matches: data.matches.toLocaleString() })}` : ''}
-            </Text>
-        </ScrollView>
+                    </>
+                )}
+            </Card>
+        </StatsPage>
     );
 }
