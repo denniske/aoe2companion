@@ -454,6 +454,38 @@ export const changelog4: IChangelog = {
 };
 
 export const changelog: IChangelog = {
+    '230.0.0': [
+        {
+            type: 'feature',
+            title: 'Support the app',
+            content: 'Buy me a coffee once or monthly, leave a message and follow the monthly goal',
+        },
+        {
+            type: 'feature',
+            title: 'Player info on the profile of verified players',
+            content: 'Photo, name, age, total winnings and team from Liquipedia',
+        },
+        {
+            type: 'feature',
+            title: 'Win and play rates of all civilizations in one sortable list',
+        },
+        {
+            type: 'minor',
+            title: 'Show a red ring around the picture of players who are streaming on Twitch',
+        },
+        {
+            type: 'minor',
+            title: 'Tap the picture on a profile to enlarge it',
+        },
+        {
+            type: 'minor',
+            title: 'Show the verified icon on the profile picture',
+        },
+        {
+            type: 'bugfix',
+            title: 'Fix missing playback time in the match analysis before pressing play',
+        },
+    ],
     '229.0.0': [
         {
             type: 'feature',
