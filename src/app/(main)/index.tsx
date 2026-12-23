@@ -79,6 +79,21 @@ const FavoritedBuilds: React.FC<{ favoriteIds: string[] }> = ({ favoriteIds }) =
     );
 };
 
+const storeLinks =
+    appConfig.game === 'aoe2'
+        ? ({
+              title: 'Age of Empires II: Definitive Edition',
+              steam: 'https://store.steampowered.com/app/813780/Age_of_Empires_II_Definitive_Edition/',
+              xbox: 'https://www.xbox.com/en-us/games/store/age-of-empires-ii-definitive-edition/9njdd0jgpp2q',
+              playstation: 'https://store.playstation.com/en-us/product/UP6312-PPSA18654_00-0965895154892062',
+          } as const)
+        : ({
+              title: 'Age of Empires IV: Anniversary Edition',
+              steam: 'https://store.steampowered.com/app/1466860/Age_of_Empires_IV_Anniversary_Edition/',
+              xbox: 'https://www.xbox.com/en-us/games/store/age-of-empires-iv-anniversary-edition/9phh1zwrsz41',
+              playstation: 'https://store.playstation.com/en-us/concept/10012160',
+          } as const);
+
 // console.log('name', appConfig.app.name)
 
 export default function IndexPage() {
@@ -271,26 +286,26 @@ export default function IndexPage() {
                                 <Text variant="header-lg" className="text-center">
                                     {getTranslation('home.buy')}{' '}
                                     <Text variant="header-lg" className="italic">
-                                        Age of Empires II: Definitive Edition
+                                        {storeLinks.title}
                                     </Text>
                                 </Text>
 
                                 <View className="flex-row gap-4">
                                     <Button
                                         icon={faSteam}
-                                        href="https://store.steampowered.com/app/813780/Age_of_Empires_II_Definitive_Edition/"
+                                        href={storeLinks.steam}
                                     >
                                         Steam
                                     </Button>
                                     <Button
                                         icon={faXbox}
-                                        href="https://www.xbox.com/en-us/games/store/age-of-empires-ii-definitive-edition/9njdd0jgpp2q"
+                                        href={storeLinks.xbox}
                                     >
                                         XBox
                                     </Button>
                                     <Button
                                         icon={faPlaystation}
-                                        href="https://store.playstation.com/en-us/product/UP6312-PPSA18654_00-0965895154892062"
+                                        href={storeLinks.playstation}
                                     >
                                         PS5
                                     </Button>
