@@ -1,6 +1,7 @@
 import Purchases, { PurchasesPackage } from 'react-native-purchases';
 import { Platform } from 'react-native';
 import { appConfig } from '@nex/dataset';
+import { getSupabaseClient } from '@nex/data';
 
 /**
  * RevenueCat: App Store and Play Store in-app purchases in the apps, RevenueCat Web Billing on the
@@ -27,8 +28,9 @@ function ensureConfigured() {
     if (!apiKey) {
         throw new Error('RevenueCat is not configured for this platform');
     }
-    // No appUserID: RevenueCat generates an anonymous one. Supporters are identified by the name
-    // they type, not by their account, so there is nothing to log in with.
+    // No appUserID: RevenueCat generates an anonymous one, and the backend matches purchases to
+    // the typed name and message by it. The account is only attached as an attribute, see
+    // setSupportAccount.
     Purchases.configure({ apiKey });
     configured = true;
 }
@@ -53,6 +55,23 @@ export async function getSupportPackages(): Promise<SupportPackages> {
 export async function getSupportAppUserId() {
     ensureConfigured();
     return await Purchases.getAppUserID();
+}
+
+/**
+ * Attaches the account id to the RevenueCat customer, to find the account behind a purchase in
+ * their dashboard. Never shown in the app. Supporters who stay anonymous are not linked, and as
+ * attributes belong to the customer, an id from an earlier purchase is removed for them.
+ */
+export async function setSupportAccount({ anonymous }: { anonymous: boolean }) {
+    ensureConfigured();
+    let accountId: string | undefined;
+    if (!anonymous) {
+        // From the session, not the account query: logged-out web users only have a local id there.
+        const { data } = await getSupabaseClient().auth.getSession();
+        accountId = data.session?.user.id;
+    }
+    // null deletes the attribute.
+    await Purchases.setAttributes({ account_id: accountId ?? null });
 }
 
 /** Resolves true when bought, false when the user cancelled the store sheet; throws otherwise. */

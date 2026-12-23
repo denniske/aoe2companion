@@ -23,7 +23,7 @@ export default function PrivacyPage() {
             <Stack.Screen options={{ title: getTranslation('privacy.title') }} />
 
             <Text className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                Effective date: October 03, 2019
+                Effective date: December 23, 2026
             </Text>
 
             <Text className="text-base text-gray-800 dark:text-gray-300 mb-4">
@@ -157,6 +157,51 @@ export default function PrivacyPage() {
             <Text className="text-black dark:text-white font-semibold mb-1">Protection of your information</Text>
             <Text className="text-gray-700 dark:text-gray-300 mb-4">
                 Security procedures are in place to protect the confidentiality of your data
+            </Text>
+
+            {/* Donations */}
+            <Text className="text-black dark:text-white text-base font-semibold mb-1">
+                Donations and Purchases
+            </Text>
+            <Text className="text-gray-700 dark:text-gray-300 mb-4">
+                Donations and subscriptions are optional. Payments are processed by Apple, Google
+                or, on the web, by our payment providers. We do not receive your full payment
+                details. We use{" "}
+                <LinkText url="https://www.revenuecat.com/privacy">RevenueCat</LinkText> to
+                manage purchases.
+            </Text>
+
+            <Text className="text-black dark:text-white font-semibold mb-1">Data Processed for Purchases</Text>
+            <Text className="ml-2 text-gray-700 dark:text-gray-300">
+                • Product, price, date, store, transaction ID and refund status
+            </Text>
+            <Text className="ml-2 text-gray-700 dark:text-gray-300">
+                • Country, device platform, operating system and app version
+            </Text>
+            <Text className="ml-2 text-gray-700 dark:text-gray-300">
+                • A random customer ID and, unless you choose to stay anonymous, your account ID
+            </Text>
+            <Text className="ml-2 text-gray-700 dark:text-gray-300">
+                • Your email address, if you enter it at the web checkout
+            </Text>
+            <Text className="ml-2 text-gray-700 dark:text-gray-300 mb-4">
+                • The name and message you choose to add
+            </Text>
+
+            <Text className="text-black dark:text-white font-semibold mb-1">Use of Purchase Data</Text>
+            <Text className="text-gray-700 dark:text-gray-300 mb-4">
+                We use this data to process and manage purchases, to help with questions about
+                them, and to show the donation goal and the list of supporters. Your name and
+                message can be shown publicly in that list. If you choose to stay anonymous, your
+                name is not shown and your account ID is not linked to the purchase, but your
+                message can still be shown. Your account ID and email address are never shown
+                publicly.
+            </Text>
+
+            <Text className="text-black dark:text-white font-semibold mb-1">Deletion of Purchase Data</Text>
+            <Text className="text-gray-700 dark:text-gray-300 mb-4">
+                To request deletion of your purchase data, contact us by email. We may have to
+                keep some records for legal reasons, such as tax law.
             </Text>
 
             {/* Use of Data */}
