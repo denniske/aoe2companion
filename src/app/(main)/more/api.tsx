@@ -13,7 +13,7 @@ export default function ApiPage() {
     const getTranslation = useTranslation();
 
     return (
-        <View>
+        <View className="flex-1">
             <Stack.Screen options={{ title: getTranslation('api.title') }} />
             <ScrollView contentContainerClassName='px-4 py-6'>
                 {isSupportAvailable() && (
