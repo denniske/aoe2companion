@@ -4,7 +4,6 @@ import { Image } from '@/src/components/uniwind/image';
 import { IMatchNew } from '@app/api/helper/api.types';
 import { Text } from '@app/components/text';
 import { flatten } from 'lodash';
-import { useTranslation } from '@app/helper/translate';
 import { Card } from '@app/components/card';
 import { ScrollView } from '@app/components/scroll-view';
 import { Icon } from '@app/components/icon';
@@ -24,7 +23,6 @@ interface Props {
 
 export default function MatchInfo(props: Props) {
     const { match } = props;
-    const getTranslation = useTranslation();
     const router = useRouter();
 
     const { data: tournamentMatches } = useUpcomingTournamentMatches();
@@ -70,7 +68,7 @@ export default function MatchInfo(props: Props) {
     if (match.started && match.finished) {
         duration = getDuration(differenceInMilliseconds(match.finished, match.started), match.speedFactor);
     } else if (match.abandoned || matchTimedOut(match)) {
-        duration = getTranslation('match.unknown');
+        duration = '-';
     }
 
     return (
