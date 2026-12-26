@@ -1,3 +1,4 @@
+import { matchEnded } from '@app/components/elapsed-time-or-duration';
 import { Button } from '@app/components/button';
 import { faSearch } from '@fortawesome/sharp-solid-svg-icons';
 import { FlatList } from '@app/components/flat-list';
@@ -204,7 +205,7 @@ export default function MatchesPage() {
                                 const overlapPlayers = uniq([...filteredPlayers, ...previousFilteredPlayers].map((p) => p.profileId));
 
                                 if (
-                                    !!match.finished == !!previousMatch.finished &&
+                                    matchEnded(match) == matchEnded(previousMatch) &&
                                     previousFilteredPlayers.length == filteredPlayers.length &&
                                     overlapPlayers.length == filteredPlayers.length
                                 ) {
@@ -235,7 +236,7 @@ export default function MatchesPage() {
                                                         {formatPlayer(p, i)}
                                                     </Link>
 
-                                                    {!match.finished && (
+                                                    {!matchEnded(match) && (
                                                         // match.match_id == '72116505' &&
                                                         <ProfileLive data={p} />
                                                     )}
@@ -247,7 +248,7 @@ export default function MatchesPage() {
                                             {filteredPlayers[0].profileId === authProfileId && (
                                                 <MyText>
                                                     {' '}
-                                                    {match.finished
+                                                    {matchEnded(match)
                                                         ? getTranslation('feed.following.yplayed')
                                                         : getTranslation('feed.following.yplayingnow')}
                                                 </MyText>
@@ -255,7 +256,7 @@ export default function MatchesPage() {
                                             {filteredPlayers[0].profileId !== authProfileId && filteredPlayers.length == 1 && (
                                                 <MyText>
                                                     {' '}
-                                                    {match.finished
+                                                    {matchEnded(match)
                                                         ? getTranslation('feed.following.played')
                                                         : getTranslation('feed.following.playingnow')}
                                                 </MyText>
@@ -263,12 +264,12 @@ export default function MatchesPage() {
                                             {filteredPlayers[0].profileId !== authProfileId && filteredPlayers.length > 1 && (
                                                 <MyText>
                                                     {' '}
-                                                    {match.finished
+                                                    {matchEnded(match)
                                                         ? getTranslation('feed.following.2played')
                                                         : getTranslation('feed.following.2playingnow')}
                                                 </MyText>
                                             )}
-                                            {Platform.OS === 'web' && !match.finished && appConfig.game === 'aoe2' && (
+                                            {Platform.OS === 'web' && !matchEnded(match) && appConfig.game === 'aoe2' && (
                                                 <Link className="pl-1 whitespace-nowrap" onPress={() => spectate(match.matchId)}>
                                                     {getTranslation('matches.spectate')}
                                                 </Link>

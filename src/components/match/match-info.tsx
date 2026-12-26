@@ -64,12 +64,12 @@ export default function MatchInfo(props: Props) {
 
     const { tournament, format } = tournamentMatch ?? { tournament: undefined, format: undefined };
 
-    let duration: string = '';
-    if (match.started) {
-        const finished = match.finished || new Date();
-        duration = getDuration(differenceInMilliseconds(finished, match.started), match.speedFactor);
-    }
-    if (matchTimedOut(match)) {
+    // Without a finish time the duration of an ended match is unknown, so only a match that is
+    // still running gets the live countdown (duration undefined).
+    let duration: string | undefined;
+    if (match.started && match.finished) {
+        duration = getDuration(differenceInMilliseconds(match.finished, match.started), match.speedFactor);
+    } else if (match.abandoned || matchTimedOut(match)) {
         duration = getTranslation('match.unknown');
     }
 
@@ -93,9 +93,7 @@ export default function MatchInfo(props: Props) {
                 <View className="flex-row items-center gap-1">
                     <Icon icon={faClock} size={14} color="subtle" />
                     <Text color="subtle">
-                        {match.finished ? (
-                            duration
-                        ) : (
+                        {duration ?? (
                             <Countdown date={match.started} renderer={({ total }) => getDuration(total, match.speedFactor)} overtime />
                         )}
                     </Text>

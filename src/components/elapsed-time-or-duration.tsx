@@ -19,6 +19,11 @@ export function matchTimedOut(match: IMatchNew) {
     return false;
 }
 
+// An abandoned match never gets a finish time, so `finished` alone does not tell whether it is over.
+export function matchEnded(match: IMatchNew) {
+    return !!match.finished || !!match.abandoned || matchTimedOut(match);
+}
+
 interface ElapsedTimeOrDurationProps {
     match: IMatchNew;
 }
@@ -38,11 +43,12 @@ export const ElapsedTimeOrDuration: React.FC<ElapsedTimeOrDurationProps> = ({ ma
     if (match.finished) {
         matchState = 'finished';
     }
-    if (match.abandoned) {
-        matchState = 'abandoned';
-    }
     if (matchTimedOut(match)) {
         matchState = 'timedout';
+    }
+    // The server knows the match has ended, which beats our guess based on its age.
+    if (match.abandoned) {
+        matchState = 'abandoned';
     }
 
     return (
