@@ -1,7 +1,7 @@
 import { Text } from '@app/components/text';
 import { useBreakpoints } from '@app/hooks/use-breakpoints';
 import React, { useState } from 'react';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { runOnJS, SharedValue, useAnimatedReaction } from 'react-native-reanimated';
 
 interface IChatMessage {
@@ -70,21 +70,25 @@ export default function Chat({ time, chat }: Props) {
                 left: 0,
                 bottom: 0,
                 width: 150,
+                // Bursts of messages can be taller than the map; scroll instead of growing over the cards above.
+                maxHeight: '100%',
                 display: currentMessages.length > 0 ? 'flex' : 'none',
             }}
-            className="mx-3 bg-gray-800/60 gap-1 p-2"
+            className="mx-3 bg-gray-800/60"
         >
-            {currentMessages.map((message) => (
-                <Text
-                    variant={isLarge ? 'body-lg' : isMedium ? 'body' : 'body-xs'}
-                    key={message.index}
-                    style={{
-                        color: message.color?.toLowerCase(),
-                    }}
-                >
-                    {message.playerName || 'AI'}: {message.message}
-                </Text>
-            ))}
+            <ScrollView nestedScrollEnabled contentContainerClassName="gap-1 p-2">
+                {currentMessages.map((message) => (
+                    <Text
+                        variant={isLarge ? 'body-lg' : isMedium ? 'body' : 'body-xs'}
+                        key={message.index}
+                        style={{
+                            color: message.color?.toLowerCase(),
+                        }}
+                    >
+                        {message.playerName || 'AI'}: {message.message}
+                    </Text>
+                ))}
+            </ScrollView>
         </View>
     );
 }
