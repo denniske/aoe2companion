@@ -1,4 +1,5 @@
 import { ScrollView } from '@app/components/scroll-view';
+import { CrucibleTeaser } from '@app/components/crucible/crucible-teaser';
 import { LeaderboardPreview } from '@app/components/stats-overview/leaderboard-preview';
 import {
     CivWinratesTeaser,
@@ -11,11 +12,13 @@ import {
 import { SectionTitle } from '@app/components/stats-overview/stats-ui';
 import { Text } from '@app/components/text';
 import { useTranslation } from '@app/helper/translate';
+import { appConfig } from '@nex/dataset';
 import { Stack } from 'expo-router';
 import React from 'react';
 import { View } from 'react-native';
 
-// The leaderboard preview reads the leaderboard API; every other card reads /api/meta.
+// The leaderboard preview reads the leaderboard API and the Crucible card /api/crucible; every other
+// card reads /api/meta.
 export default function StatisticsPage() {
     const getTranslation = useTranslation();
 
@@ -36,6 +39,8 @@ export default function StatisticsPage() {
                 <LeaderboardPreview className="md:flex-[2]" />
                 <CountriesTeaser className="md:flex-1" />
             </View>
+
+            {appConfig.game === 'aoe4' && <CrucibleTeaser />}
 
             <SectionTitle
                 title={getTranslation('statistics.meta.title')}
