@@ -18,7 +18,7 @@ import { isMonthly, SupportTier } from '@app/components/support/support-tier';
 import { useTranslation } from '@app/helper/translate';
 import { showAlert } from '@app/helper/alert';
 import { postSupportIntent, postSupportSync } from '@app/api/support';
-import { getSupportAppUserId, getSupportPackages, isSupportAvailable, purchaseSupportPackage, setSupportAccount, supportProductId } from '@app/service/purchases';
+import { getSupportAppUserId, getSupportPackages, isSupportAvailable, purchaseSupportPackage, setSupportAttributes, supportProductId } from '@app/service/purchases';
 
 // Apple's standard licence agreement: it applies because App Store Connect has no custom one.
 const APPLE_TERMS_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
@@ -32,7 +32,7 @@ async function purchase(pkg: PurchasesPackage, from: { name?: string; message?: 
         // Sent first, so the name and message are waiting when RevenueCat reports the purchase.
         // A failure here should not block the purchase itself.
         await postSupportIntent({ appUserId, productId: supportProductId(pkg), ...from }).catch((e) => console.warn('support intent failed', e));
-        await setSupportAccount({ anonymous: from.anonymous }).catch((e) => console.warn('support account failed', e));
+        await setSupportAttributes({ anonymous: from.anonymous }).catch((e) => console.warn('support attributes failed', e));
 
         return (await purchaseSupportPackage(pkg)) ? { status: 'bought', appUserId } : { status: 'cancelled' };
     } catch (e: any) {

@@ -30,7 +30,7 @@ function ensureConfigured() {
     }
     // No appUserID: RevenueCat generates an anonymous one, and the backend matches purchases to
     // the typed name and message by it. The account is only attached as an attribute, see
-    // setSupportAccount.
+    // setSupportAttributes.
     Purchases.configure({ apiKey });
     configured = true;
 }
@@ -58,11 +58,13 @@ export async function getSupportAppUserId() {
 }
 
 /**
- * Attaches the account id to the RevenueCat customer, to find the account behind a purchase in
- * their dashboard. Never shown in the app. Supporters who stay anonymous are not linked, and as
- * attributes belong to the customer, an id from an earlier purchase is removed for them.
+ * Attaches the game and the account id to the RevenueCat customer. The game tells which app a web
+ * purchase came from (both sites sell the same products), the account id is there to find the
+ * account behind a purchase in their dashboard. Neither is shown in the app. Supporters who stay
+ * anonymous are not linked to their account, and as attributes belong to the customer, an id from an
+ * earlier purchase is removed for them.
  */
-export async function setSupportAccount({ anonymous }: { anonymous: boolean }) {
+export async function setSupportAttributes({ anonymous }: { anonymous: boolean }) {
     ensureConfigured();
     let accountId: string | undefined;
     if (!anonymous) {
@@ -71,7 +73,7 @@ export async function setSupportAccount({ anonymous }: { anonymous: boolean }) {
         accountId = data.session?.user.id;
     }
     // null deletes the attribute.
-    await Purchases.setAttributes({ account_id: accountId ?? null });
+    await Purchases.setAttributes({ game: appConfig.game, account_id: accountId ?? null });
 }
 
 /** Resolves true when bought, false when the user cancelled the store sheet; throws otherwise. */
