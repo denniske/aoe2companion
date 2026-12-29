@@ -336,7 +336,7 @@
     "account.management.title": "Hesap Yönetimi",
     "account.action.delete": "Hesabı Sil",
     "account.delete.title": "Hesap silinsin mi?",
-    "account.delete.note": "Hesabının bağlantısını gerçekten kaldırmak istiyor musun?",
+    "account.delete.note": "Hesabın ve verileri kalıcı olarak silinecek. Bu işlem geri alınamaz.",
     "account.delete.action.cancel": "İptal",
     "account.delete.action.delete": "Hesabı Sil",
     "account.privacy.title": "Gizlilik",

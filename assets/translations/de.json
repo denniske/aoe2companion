@@ -343,7 +343,7 @@
     "account.management.title": "Kontoverwaltung",
     "account.action.delete": "Konto löschen",
     "account.delete.title": "Konto löschen?",
-    "account.delete.note": "Möchtest du dein Konto wirklich trennen?",
+    "account.delete.note": "Dein Konto und deine Daten werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden.",
     "account.delete.action.cancel": "Abbrechen",
     "account.delete.action.delete": "Konto löschen",
     "account.privacy.title": "Privatsphäre",

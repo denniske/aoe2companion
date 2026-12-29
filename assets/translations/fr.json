@@ -344,7 +344,7 @@
     "account.management.title": "Gestion du compte",
     "account.action.delete": "Supprimer le compte",
     "account.delete.title": "Supprimer le compte ?",
-    "account.delete.note": "Voulez-vous vraiment dissocier votre compte ?",
+    "account.delete.note": "Votre compte et ses données seront définitivement supprimés. Cette action est irréversible.",
     "account.delete.action.cancel": "Annuler",
     "account.delete.action.delete": "Supprimer le compte",
     "account.privacy.title": "Confidentialité",

@@ -336,7 +336,7 @@
     "account.management.title": "Pengurusan Akaun",
     "account.action.delete": "Padam Akaun",
     "account.delete.title": "Padam Akaun?",
-    "account.delete.note": "Adakah anda benar-benar mahu menyahpaut akaun anda?",
+    "account.delete.note": "Akaun anda dan datanya akan dipadamkan secara kekal. Tindakan ini tidak boleh dibatalkan.",
     "account.delete.action.cancel": "Batal",
     "account.delete.action.delete": "Padam Akaun",
     "account.privacy.title": "Privasi",

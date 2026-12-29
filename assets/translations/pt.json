@@ -344,7 +344,7 @@
     "account.management.title": "Gerenciamento da conta",
     "account.action.delete": "Excluir conta",
     "account.delete.title": "Excluir conta?",
-    "account.delete.note": "Deseja realmente desvincular sua conta?",
+    "account.delete.note": "Sua conta e os dados dela serão excluídos permanentemente. Esta ação não pode ser desfeita.",
     "account.delete.action.cancel": "Cancelar",
     "account.delete.action.delete": "Excluir conta",
     "account.privacy.title": "Privacidade",

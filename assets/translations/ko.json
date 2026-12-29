@@ -336,7 +336,7 @@
     "account.management.title": "계정 관리",
     "account.action.delete": "계정 삭제",
     "account.delete.title": "계정을 삭제할까요?",
-    "account.delete.note": "정말로 계정 연결을 해제하시겠습니까?",
+    "account.delete.note": "계정과 해당 데이터가 영구적으로 삭제됩니다. 이 작업은 취소할 수 없습니다.",
     "account.delete.action.cancel": "취소",
     "account.delete.action.delete": "계정 삭제",
     "account.privacy.title": "개인정보",

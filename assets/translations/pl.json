@@ -363,7 +363,7 @@
     "account.management.title": "Zarządzanie kontem",
     "account.action.delete": "Usuń konto",
     "account.delete.title": "Usunąć konto?",
-    "account.delete.note": "Czy na pewno chcesz usunąć swoje konto?",
+    "account.delete.note": "Twoje konto i jego dane zostaną trwale usunięte. Tej operacji nie można cofnąć.",
     "account.delete.action.cancel": "Anuluj",
     "account.delete.action.delete": "Usuń konto",
     "account.privacy.title": "Prywatność",

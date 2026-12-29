@@ -336,7 +336,7 @@
     "account.management.title": "Quản lý tài khoản",
     "account.action.delete": "Xóa tài khoản",
     "account.delete.title": "Xóa tài khoản?",
-    "account.delete.note": "Bạn có chắc muốn hủy liên kết tài khoản của mình không?",
+    "account.delete.note": "Tài khoản và dữ liệu của bạn sẽ bị xóa vĩnh viễn. Không thể hoàn tác thao tác này.",
     "account.delete.action.cancel": "Hủy",
     "account.delete.action.delete": "Xóa tài khoản",
     "account.privacy.title": "Quyền riêng tư",

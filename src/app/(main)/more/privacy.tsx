@@ -1,6 +1,6 @@
 import React from 'react';
 import Constants from 'expo-constants';
-import { Stack } from 'expo-router';
+import { Link, Stack } from 'expo-router';
 import { useTranslation } from '@app/helper/translate';
 import { Linking, Text, View } from 'react-native';
 import { ScrollView } from '@app/components/scroll-view';
@@ -202,6 +202,17 @@ export default function PrivacyPage() {
             <Text className="text-gray-700 dark:text-gray-300 mb-4">
                 To request deletion of your purchase data, contact us by email. We may have to
                 keep some records for legal reasons, such as tax law.
+            </Text>
+
+            {/* Account deletion */}
+            <Text className="text-black dark:text-white text-base font-semibold mb-1">
+                Account Deletion
+            </Text>
+            <Text className="text-gray-700 dark:text-gray-300 mb-4">
+                You can delete your account and its data at any time.{" "}
+                <Link className="text-blue-500 underline" href="/more/delete-account">
+                    How to delete your account
+                </Link>
             </Text>
 
             {/* Use of Data */}

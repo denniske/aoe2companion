@@ -336,7 +336,7 @@
     "account.management.title": "アカウント管理",
     "account.action.delete": "アカウントを削除",
     "account.delete.title": "アカウントを削除しますか？",
-    "account.delete.note": "本当にアカウントの連携を解除しますか？",
+    "account.delete.note": "アカウントとそのデータは完全に削除されます。この操作は取り消せません。",
     "account.delete.action.cancel": "キャンセル",
     "account.delete.action.delete": "アカウントを削除",
     "account.privacy.title": "プライバシー",

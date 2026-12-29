@@ -354,7 +354,7 @@
     "account.management.title": "Управление аккаунтом",
     "account.action.delete": "Удалить аккаунт",
     "account.delete.title": "Удалить аккаунт?",
-    "account.delete.note": "Вы действительно хотите отвязать свой аккаунт?",
+    "account.delete.note": "Ваш аккаунт и его данные будут удалены навсегда. Это действие нельзя отменить.",
     "account.delete.action.cancel": "Отмена",
     "account.delete.action.delete": "Удалить аккаунт",
     "account.privacy.title": "Конфиденциальность",

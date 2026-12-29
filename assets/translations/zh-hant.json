@@ -336,7 +336,7 @@
     "account.management.title": "帳號管理",
     "account.action.delete": "刪除帳號",
     "account.delete.title": "刪除帳號？",
-    "account.delete.note": "確定要解除你的帳號連結嗎？",
+    "account.delete.note": "你的帳號及其資料將被永久刪除，此操作無法復原。",
     "account.delete.action.cancel": "取消",
     "account.delete.action.delete": "刪除帳號",
     "account.privacy.title": "隱私",

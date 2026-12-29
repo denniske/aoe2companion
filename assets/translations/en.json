@@ -355,7 +355,7 @@
     "account.management.title": "Account Management",
     "account.action.delete": "Delete Account",
     "account.delete.title": "Delete Account?",
-    "account.delete.note": "Do you really want to unlink your account?",
+    "account.delete.note": "Your account and its data will be permanently deleted. This cannot be undone.",
     "account.delete.action.cancel": "Cancel",
     "account.delete.action.delete": "Delete Account",
     "account.privacy.title": "Privacy",

@@ -10,7 +10,6 @@ import Login from '@app/components/login';
 import { openLink } from '@app/helper/url';
 import { useAppTheme } from '@app/theming';
 import {
-    accountDelete,
     accountDiscordInvitation, accountRefreshAvatar,
     accountRelicVerify,
     accountUnlinkDiscord,
@@ -22,6 +21,8 @@ import {
 import { useAccount, useAuthProfileId, useProfileFast } from '@app/queries/all';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Button } from '@app/components/button';
+import { DeleteAccountButton } from '@app/components/delete-account-button';
+import { Link } from '@app/components/link';
 import { Text } from '@app/components/text';
 import { useTranslation } from '@app/helper/translate';
 import { Checkbox as CheckboxNew } from '@app/components/checkbox';
@@ -140,25 +141,6 @@ export default function AccountPage() {
         }
     };
 
-    const deleteAccount = async () => {
-        console.log('deleteAccount');
-
-        await accountDelete();
-        await account.logout();
-    };
-
-    const showDeleteDialog = () => {
-        showAlert(
-            getTranslation('account.delete.title'),
-            getTranslation('account.delete.note'),
-            [
-                { text: getTranslation('account.delete.action.cancel'), style: 'cancel' },
-                { text: getTranslation('account.delete.action.delete'), onPress: deleteAccount },
-            ],
-            { cancelable: false }
-        );
-    };
-
     const linkedGameAccount = Boolean(account.data?.steamId || account.data?.authRelicId);
     const linkedProfile = linkedGameAccount ? authProfile : null;
 
@@ -172,6 +154,9 @@ export default function AccountPage() {
                         An account lets you follow players and save your favorites. Your information syncs automatically across devices.
                     </Text>
                     <Login />
+                    <Link alt href="/more/delete-account" align="center">
+                        How to delete your account
+                    </Link>
                 </View>
             )}
 
@@ -431,9 +416,10 @@ export default function AccountPage() {
 
                     <View className="gap-2">
                         <Text variant="header-sm">{getTranslation('account.management.title')}</Text>
-                        <Button onPress={() => showDeleteDialog()} className={'self-start'}>
-                            {getTranslation('account.action.delete')}
-                        </Button>
+                        <DeleteAccountButton />
+                        <Link alt href="/more/delete-account">
+                            What is deleted?
+                        </Link>
                     </View>
                 </View>
             )}

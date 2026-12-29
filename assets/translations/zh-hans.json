@@ -347,7 +347,7 @@
     "account.management.title": "账号管理",
     "account.action.delete": "删除账号",
     "account.delete.title": "删除账号？",
-    "account.delete.note": "确定要解除你的账号绑定吗？",
+    "account.delete.note": "你的账号及其数据将被永久删除，此操作无法撤销。",
     "account.delete.action.cancel": "取消",
     "account.delete.action.delete": "删除账号",
     "account.privacy.title": "隐私",

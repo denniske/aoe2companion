@@ -336,7 +336,7 @@
     "account.management.title": "खाता प्रबंधन",
     "account.action.delete": "खाता हटाएँ",
     "account.delete.title": "खाता हटाएँ?",
-    "account.delete.note": "क्या आप वाकई अपना खाता अनलिंक करना चाहते हैं?",
+    "account.delete.note": "आपका खाता और उसका डेटा हमेशा के लिए हटा दिया जाएगा। इसे वापस नहीं लाया जा सकता।",
     "account.delete.action.cancel": "रद्द करें",
     "account.delete.action.delete": "खाता हटाएँ",
     "account.privacy.title": "गोपनीयता",
