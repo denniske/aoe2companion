@@ -71,14 +71,15 @@ if (Platform.OS === 'web') {
     // Ignore pointer events deprecation warning probably from react-native-navigation on web
     const originalWarn = console.warn;
     console.warn = (...args) => {
-        if (args[0]?.includes('props.pointerEvents is deprecated')) return;
+        // Not always a string: Express logs the Error itself, and a throw in here ends the server process.
+        if (typeof args[0] === 'string' && args[0].includes('props.pointerEvents is deprecated')) return;
         originalWarn(...args);
     };
 }
 
 console.error = (function (error) {
     return function (message) {
-        if (!/findDOMNode is deprecated/.test(message)) {
+        if (typeof message !== 'string' || !message.includes('findDOMNode is deprecated')) {
             error.apply(console, arguments as any);
         }
     };
