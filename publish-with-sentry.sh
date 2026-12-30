@@ -98,6 +98,12 @@ else
     echo "⚠️  Translation upload failed -- the build itself is fine. Re-run: yarn upload:translations"
 fi
 
+# Give Sentry the symbols of React's prebuilt framework. Non-fatal, the build is already submitted.
+if [[ "$PLATFORM" == "ios" ]]; then
+    echo "🔣 Uploading React symbols..."
+    bash ./scripts/upload-react-dsym.sh || echo "⚠️  React symbol upload failed -- the build itself is fine. Re-run: GAME=$GAME bash scripts/upload-react-dsym.sh"
+fi
+
 # Tell Sentry which commits went into this build.
 #
 # The @sentry/react-native expo plugin already created the release during the build and uploaded
