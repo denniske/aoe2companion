@@ -8,7 +8,7 @@ import { Image } from '@/src/components/uniwind/image';
 import { router } from 'expo-router';
 import { PlayoffMatch as IPlayoffMatch } from '@app/api/liquipedia.types';
 import { Fragment, useEffect } from 'react';
-import { ActivityIndicator, Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { PlayoffParticipant } from './participant';
 import { PlayoffPlayer } from './player';
@@ -19,6 +19,7 @@ import {BottomSheet} from '../../bottom-sheet';
 import { MyText } from '../../components/my-text';
 import { TournamentMarkdown } from '../tournament-markdown';
 import { useTranslation } from '@app/helper/translate';
+import { openLink } from '@app/helper/url';
 import { formatDateAndTime, getTwitchChannel } from '@nex/data';
 
 export const PlayoffPopup: React.FC<{ match: IPlayoffMatch; visible: boolean; setVisible: (visible: boolean) => void; tournamentPath?: string }> = ({
@@ -147,7 +148,7 @@ export const PlayoffPopup: React.FC<{ match: IPlayoffMatch; visible: boolean; se
                         {match.links
                             .filter((link) => link.url)
                             .map((link) => (
-                                <PressableOpacity key={link.text} onPress={() => Linking.openURL(link.url)}>
+                                <PressableOpacity key={link.text} onPress={() => openLink(link.url)}>
                                     {link.image ? (
                                         <Image source={{ uri: link.image }} alt={link.text} contentFit="contain" style={styles.linkImage} />
                                     ) : (

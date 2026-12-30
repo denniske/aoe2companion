@@ -9,6 +9,7 @@ import { ScrollView } from '@app/components/scroll-view';
 import { Text } from '@app/components/text';
 import { flagEmojiDict } from '@app/helper/flags';
 import { formatPrizePool, formatTier, getMatches } from '@app/helper/tournaments';
+import { openLink } from '@app/helper/url';
 import { useFollowedTournament } from '@app/service/favorite-tournaments';
 import PlayerList from '@app/view/components/player-list';
 import RefreshControlThemed from '@app/view/components/refresh-control-themed';
@@ -27,7 +28,7 @@ import { Image } from '@/src/components/uniwind/image';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { TournamentType } from '@app/api/liquipedia.types';
 import { useState } from 'react';
-import { Linking, View } from 'react-native';
+import { View } from 'react-native';
 import { formatCurrency } from 'react-native-format-currency';
 import { useTranslation } from '@app/helper/translate';
 import { useProfilesByLiquipediaNames } from '@app/queries/all';
@@ -473,7 +474,7 @@ function HeaderButtons({ id }: { id: string }) {
     const { toggleFollow, isFollowed } = useFollowedTournament(id);
 
     const openInBrowser = () => {
-        Linking.openURL('https://liquipedia.net/ageofempires/' + id);
+        openLink('https://liquipedia.net/ageofempires/' + id);
     };
 
     return (
