@@ -98,10 +98,10 @@ else
     echo "⚠️  Translation upload failed -- the build itself is fine. Re-run: yarn upload:translations"
 fi
 
-# Give Sentry the symbols of React's prebuilt framework. Non-fatal, the build is already submitted.
+# Give Sentry the symbols of the prebuilt iOS frameworks (React, Hermes, expo-image). Non-fatal, the build is already submitted.
 if [[ "$PLATFORM" == "ios" ]]; then
-    echo "🔣 Uploading React symbols..."
-    bash ./scripts/upload-react-dsym.sh || echo "⚠️  React symbol upload failed -- the build itself is fine. Re-run: GAME=$GAME bash scripts/upload-react-dsym.sh"
+    echo "🔣 Uploading symbols of the prebuilt frameworks..."
+    bash ./scripts/upload-ios-prebuilt-dsyms.sh || echo "⚠️  Symbol upload failed -- the build itself is fine. Re-run: GAME=$GAME bash scripts/upload-ios-prebuilt-dsyms.sh"
 fi
 
 # Tell Sentry which commits went into this build.
